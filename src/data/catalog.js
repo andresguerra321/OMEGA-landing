@@ -191,7 +191,7 @@ export const DRIVE_PRIVACY_MODES = [
     label: 'En la nube',
     headline: 'Opera en minutos con entorno aislado.',
     description:
-      'Cada organización corre en un entorno separado, con consumo predecible y descarte automático al cerrar la sesión.',
+      'Cada organización corre en un espacio separado con acceso restringido y consumo predecible.',
   },
   {
     id: 'private',

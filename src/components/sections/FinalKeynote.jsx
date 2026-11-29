@@ -57,7 +57,7 @@ export function FinalKeynote() {
         />
       </motion.div>
 
-      <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
+      <div className="relative z-10 max-w-6xl mx-auto w-full text-center flex flex-col items-center">
         <h2 className="font-display text-[40px] sm:text-[64px] lg:text-[96px] font-semibold tracking-[-0.04em] leading-[0.98] text-[#F8FAFC]">
           Omega,
           <br />

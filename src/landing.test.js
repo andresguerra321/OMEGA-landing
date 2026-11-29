@@ -149,6 +149,12 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
         ),
       );
     });
+    for (let i = 0; i < 40; i += 1) {
+      if (container.querySelector('footer') && container.querySelector('#planes')) break;
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 40));
+      });
+    }
 
     const fullText = container.textContent || '';
 
@@ -205,6 +211,12 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     await act(async () => {
       detailBtn.click();
     });
+    for (let i = 0; i < 25; i += 1) {
+      if (container.querySelector('[role="dialog"]')) break;
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 30));
+      });
+    }
     assert.equal(Boolean(container.querySelector('[role="dialog"]')), true);
     assert.match(container.textContent || '', /Citas exactas por página/);
 

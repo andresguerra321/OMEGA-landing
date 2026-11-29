@@ -22,6 +22,7 @@ export function SampleReportSection() {
   const reducedMotion = Boolean(useReducedMotion());
   const [isDesktop, setIsDesktop] = useState(false);
   const [typedLength, setTypedLength] = useState(SEAL_HASH.length);
+  const [scoreCount, setScoreCount] = useState(94);
   const [activeStage, setActiveStage] = useState(0);
 
   useEffect(() => {
@@ -51,12 +52,19 @@ export function SampleReportSection() {
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     if (reducedMotion || !isDesktop) {
       if (typedLength !== SEAL_HASH.length) setTypedLength(SEAL_HASH.length);
+      if (scoreCount !== 94) setScoreCount(94);
       return;
     }
 
     const nextStage = latest < 0.35 ? 0 : latest < 0.68 ? 1 : 2;
     if (nextStage !== activeStage) {
       setActiveStage(nextStage);
+    }
+
+    const scoreLocal = Math.max(0, Math.min(1, (latest - 0.35) / 0.33));
+    const nextScore = Math.round(scoreLocal * 94);
+    if (nextScore !== scoreCount) {
+      setScoreCount(nextScore);
     }
 
     const local = Math.max(0, Math.min(1, (latest - 0.68) / 0.22));
@@ -155,7 +163,7 @@ export function SampleReportSection() {
                 <div className="flex items-baseline justify-between gap-4 mb-3">
                   <span className="text-[15px] text-[#94A3B8]">Puntaje de respaldo</span>
                   <span className="font-display text-[24px] font-semibold tracking-[-0.03em] text-[#F8FAFC] tabular-nums">
-                    94 / 100
+                    {activeStatic ? 94 : scoreCount} / 100
                   </span>
                 </div>
                 <div className="h-2.5 w-full rounded-full bg-white/[0.08] overflow-hidden">

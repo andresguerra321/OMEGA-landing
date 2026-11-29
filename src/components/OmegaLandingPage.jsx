@@ -1,17 +1,34 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { useReducedMotion } from 'framer-motion';
 import { LANDING_SECTIONS } from '../data/catalog';
 import { Navbar } from './sections/Navbar';
 import { HeroKeynote } from './sections/HeroKeynote';
-import { DeclarationReveal } from './sections/DeclarationReveal';
-import { SpacesShowcase } from './sections/SpacesShowcase';
-import { SampleReportSection } from './sections/SampleReportSection';
-import { SpaceModal } from './sections/SpaceModal';
-import { DriveModePrivacy } from './sections/DriveModePrivacy';
-import { PricingSection } from './sections/PricingSection';
-import { FinalKeynote } from './sections/FinalKeynote';
-import { Footer } from './sections/Footer';
+
+const DeclarationReveal = lazy(() =>
+  import('./sections/DeclarationReveal').then((m) => ({ default: m.DeclarationReveal })),
+);
+const SpacesShowcase = lazy(() =>
+  import('./sections/SpacesShowcase').then((m) => ({ default: m.SpacesShowcase })),
+);
+const SampleReportSection = lazy(() =>
+  import('./sections/SampleReportSection').then((m) => ({ default: m.SampleReportSection })),
+);
+const DriveModePrivacy = lazy(() =>
+  import('./sections/DriveModePrivacy').then((m) => ({ default: m.DriveModePrivacy })),
+);
+const PricingSection = lazy(() =>
+  import('./sections/PricingSection').then((m) => ({ default: m.PricingSection })),
+);
+const FinalKeynote = lazy(() =>
+  import('./sections/FinalKeynote').then((m) => ({ default: m.FinalKeynote })),
+);
+const Footer = lazy(() =>
+  import('./sections/Footer').then((m) => ({ default: m.Footer })),
+);
+const SpaceModal = lazy(() =>
+  import('./sections/SpaceModal').then((m) => ({ default: m.SpaceModal })),
+);
 
 const VALID_SECTIONS = new Set(LANDING_SECTIONS.map((s) => s.id));
 
@@ -24,6 +41,7 @@ function readSectionFromHash() {
 
 /**
  * Orquestador principal de OMEGA Landing (7 bloques).
+ * Carga diferida (React.lazy) para todo el contenido bajo el pliegue.
  */
 export function OmegaLandingPage() {
   const grainUri =
@@ -190,38 +208,33 @@ export function OmegaLandingPage() {
       />
 
       <main className="relative z-10 flex-1">
-        {/* Bloque 1: Hero */}
+        {/* Bloque 1: Hero (above the fold, eager) */}
         <HeroKeynote onViewSample={() => scrollToSection('informe')} />
 
-        {/* Bloque 2: Declaración */}
-        <DeclarationReveal />
-
-        {/* Bloque 3: Espacios */}
-        <SpacesShowcase onOpenSpace={(space) => setSelectedSpace(space)} />
-
-        {/* Bloque 4: Informe de muestra (firma de la página y única secuencia fija) */}
-        <SampleReportSection />
-
-        {/* Bloque 5: Privacidad */}
-        <DriveModePrivacy />
-
-        {/* Bloque 6: Planes + FAQ */}
-        <PricingSection
-          pricingProfile={pricingProfile}
-          onChangeProfile={setPricingProfile}
-        />
-
-        {/* Bloque 7: Cierre */}
-        <FinalKeynote />
+        {/* Bloques 2-7 bajo el pliegue (carga diferida) */}
+        <Suspense fallback={null}>
+          <DeclarationReveal />
+          <SpacesShowcase onOpenSpace={(space) => setSelectedSpace(space)} />
+          <SampleReportSection />
+          <DriveModePrivacy />
+          <PricingSection
+            pricingProfile={pricingProfile}
+            onChangeProfile={setPricingProfile}
+          />
+          <FinalKeynote />
+        </Suspense>
       </main>
 
-      <Footer />
-
-      <SpaceModal
-        space={selectedSpace}
-        onClose={() => setSelectedSpace(null)}
-        onSelectPlanForSpace={handleSelectPlanForSpace}
-      />
+      <Suspense fallback={null}>
+        <Footer />
+        {selectedSpace && (
+          <SpaceModal
+            space={selectedSpace}
+            onClose={() => setSelectedSpace(null)}
+            onSelectPlanForSpace={handleSelectPlanForSpace}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }
