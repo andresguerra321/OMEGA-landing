@@ -86,11 +86,11 @@ export function HeroKeynote({ lenis, onViewSample }) {
       style={{ '--p': 0 }}
       className="relative overflow-hidden bg-[#05070B] text-[#F8FAFC] pt-28 sm:pt-32 pb-8 px-6"
     >
-      {/* Orbe Three.js suave en plano de fondo (z-0), estrictamente detrás del contenido y la cabina */}
+      {/* Orbe Three.js sólido alineado con el titular en plano de fondo (z-0) */}
       {mountOrb && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[290px] sm:top-[300px] -translate-x-1/2 z-0 w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] opacity-60"
+          className="pointer-events-none absolute left-1/2 top-16 sm:top-14 -translate-x-1/2 z-0 w-[300px] h-[300px] sm:w-[380px] sm:h-[380px]"
         >
           <Suspense fallback={null}>
             <OmegaThreeOrb className="w-full h-full" />

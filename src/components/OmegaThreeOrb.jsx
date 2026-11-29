@@ -43,12 +43,11 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 lightDir = normalize(vec3(0.65, 0.72, 0.5));
     float keyLight = max(dot(normal, lightDir), 0.0);
 
-    vec3 color = mix(uCoreColor, uRimColor, fresnel * 0.85 + keyLight * 0.16);
-    color += uGlowColor * pow(fresnel, 4.0) * 0.75;
-    color += uRimColor * max(vDisplacement, 0.0) * 1.4;
+    vec3 color = mix(uCoreColor, uRimColor, fresnel * 0.92 + keyLight * 0.28);
+    color += uGlowColor * pow(fresnel, 3.0) * 0.85;
+    color += uRimColor * max(vDisplacement, 0.0) * 1.8;
 
-    float alpha = clamp(0.18 + fresnel * 0.82, 0.0, 0.94);
-    gl_FragColor = vec4(color, alpha);
+    gl_FragColor = vec4(color, 1.0);
   }
 `;
 
@@ -92,12 +91,12 @@ export function OmegaThreeOrb({ className = '' }) {
     const material = new THREE.ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
-      transparent: true,
+      transparent: false,
       uniforms: {
         uTime: { value: 0 },
-        uCoreColor: { value: new THREE.Color('#060912') },
-        uRimColor: { value: new THREE.Color('#2F6FED') },
-        uGlowColor: { value: new THREE.Color('#93C5FD') },
+        uCoreColor: { value: new THREE.Color('#0B1733') },
+        uRimColor: { value: new THREE.Color('#3B82F6') },
+        uGlowColor: { value: new THREE.Color('#BFDBFE') },
       },
     });
 

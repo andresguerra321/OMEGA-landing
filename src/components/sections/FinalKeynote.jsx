@@ -47,7 +47,7 @@ export function FinalKeynote() {
         />
         {mountOrb && (
           <Suspense fallback={null}>
-            <OmegaThreeOrb className="relative z-10 w-full h-full opacity-90" />
+            <OmegaThreeOrb className="relative z-10 w-full h-full" />
           </Suspense>
         )}
       </motion.div>
