@@ -12,6 +12,10 @@ const EASE_OUT = [0.22, 1, 0.36, 1];
 export function HeroKeynote({ onViewSample }) {
   const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const isPrerendered =
+    typeof document !== 'undefined' &&
+    document.getElementById('root')?.dataset?.prerendered === 'true';
+  const skipEntrance = Boolean(reducedMotion || isPrerendered);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -33,7 +37,7 @@ export function HeroKeynote({ onViewSample }) {
         className="pointer-events-none absolute -top-[160px] right-[-520px] sm:right-[-360px] lg:right-[-220px] w-[1100px] h-[1100px] select-none"
       >
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
+          initial={skipEntrance ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: EASE_OUT }}
           className="relative w-full h-full"
@@ -79,7 +83,7 @@ export function HeroKeynote({ onViewSample }) {
               <span key={line} className="block overflow-hidden">
                 <motion.span
                   className="block"
-                  initial={reducedMotion ? false : { y: '100%', opacity: 0 }}
+                  initial={skipEntrance ? false : { y: '100%', opacity: 0 }}
                   animate={{ y: '0%', opacity: 1 }}
                   transition={{
                     duration: 0.65,
@@ -94,7 +98,7 @@ export function HeroKeynote({ onViewSample }) {
           </h1>
 
           <motion.p
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+            initial={skipEntrance ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.26, ease: EASE_OUT }}
             className="mt-6 text-[17px] sm:text-[18px] text-[#94A3B8] max-w-[54ch] leading-[1.6]"
@@ -103,7 +107,7 @@ export function HeroKeynote({ onViewSample }) {
           </motion.p>
 
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+            initial={skipEntrance ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.34, ease: EASE_OUT }}
             className="mt-8 flex flex-wrap items-center gap-6"
@@ -134,7 +138,7 @@ export function HeroKeynote({ onViewSample }) {
 
       {/* Primer plano: Panel de producto máx. 760 px anclado a la izquierda, con fade inferior */}
       <motion.div
-        initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+        initial={skipEntrance ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.42, ease: EASE_OUT }}
         className="relative z-10 max-w-6xl mx-auto w-full px-6 pt-4"

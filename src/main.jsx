@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import 'lenis/dist/lenis.css';
 import '@fontsource/sora/latin-400.css';
 import '@fontsource/sora/latin-ext-400.css';
@@ -21,10 +21,21 @@ import './index.css';
 import { MotionConfig } from 'framer-motion';
 import { OmegaLandingPage } from './components/OmegaLandingPage.jsx';
 
-createRoot(document.getElementById('root')).render(
+const rootEl = document.getElementById('root');
+const isPrerendered = Boolean(
+  rootEl?.dataset?.prerendered === 'true' || rootEl?.hasChildNodes(),
+);
+
+const app = (
   <StrictMode>
     <MotionConfig reducedMotion="user">
       <OmegaLandingPage />
     </MotionConfig>
-  </StrictMode>,
+  </StrictMode>
 );
+
+if (isPrerendered) {
+  hydrateRoot(rootEl, app);
+} else {
+  createRoot(rootEl).render(app);
+}
