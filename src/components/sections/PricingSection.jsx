@@ -78,7 +78,7 @@ export function PricingSection({
       className="relative py-12 sm:py-16 px-6 bg-[#05070B] border-t border-white/[0.06] overflow-hidden"
     >
       <div className="relative z-10 max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-8">
+        <div className="max-w-2xl mb-8">
           <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[64px] font-semibold tracking-[-0.04em] leading-[1.04] text-[#F8FAFC]">
             Planes claros en COP.
           </h2>
@@ -86,7 +86,7 @@ export function PricingSection({
             Empieza gratis y escala cuando tu equipo lo necesite.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-start gap-3">
             {/* Filtro por espacio */}
             <div
               role="group"
@@ -269,8 +269,8 @@ export function PricingSection({
         </div>
 
         {/* FAQ en acordeón con animación de altura (máx. 4 preguntas) */}
-        <div className="mt-12 max-w-3xl mx-auto">
-          <h3 className="font-display text-[24px] sm:text-[40px] font-semibold tracking-[-0.04em] text-[#F8FAFC] mb-6 text-center">
+        <div className="mt-12 max-w-3xl">
+          <h3 className="font-display text-[24px] sm:text-[40px] font-semibold tracking-[-0.04em] text-[#F8FAFC] mb-6">
             Preguntas frecuentes
           </h3>
 
