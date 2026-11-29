@@ -113,7 +113,7 @@ export function SampleReportSection() {
               {/* Estado 1: Lectura con barrido izquierda-derecha (clip-path) */}
               <div className="pb-6 border-b border-white/[0.08]">
                 <p className="text-[14px] text-[#94A3B8] mb-3">
-                  Contrato de servicios · Cláusula 8.2, página 14
+                  Contrato de servicios, cláusula 8.2, página 14
                 </p>
                 <p className="text-[17px] sm:text-[18px] text-[#F8FAFC] leading-[1.6]">
                   &ldquo;El proveedor descartará los archivos analizados al concluir la sesión,{' '}

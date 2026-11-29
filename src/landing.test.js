@@ -210,6 +210,46 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     });
     assert.deepEqual(intents, ['login']);
 
+    // Bloque 4: Informe de muestra
+    assert.match(container.textContent || '', /Así responde Omega\./);
+    assert.match(container.textContent || '', /94 \/ 100/);
+    assert.match(container.textContent || '', /9a4f8c21d07b4e19c302a8f5e12b/);
+    assert.match(container.textContent || '', /Verificado/);
+
+    // Bloque 5: Privacidad
+    const privSection = container.querySelector('#privacidad');
+    assert.equal(privSection?.getAttribute('data-drive-mode'), 'cloud');
+    assert.match(container.textContent || '', /Tus archivos no se guardan\./);
+    assert.match(container.textContent || '', /0 bytes/);
+    assert.match(container.textContent || '', /Cero retención/);
+
+    const privateTab = Array.from(container.querySelectorAll('#privacidad [role="tab"]')).find(
+      (btn) => btn.textContent?.trim() === 'En tu empresa',
+    );
+    await act(async () => {
+      privateTab.click();
+    });
+    assert.equal(privSection?.getAttribute('data-drive-mode'), 'private');
+    assert.match(container.textContent || '', /Ningún dato sale de tu red\./);
+
+    // Bloque 6: Planes + FAQ
+    assert.match(container.textContent || '', /Planes claros en COP\./);
+    assert.match(container.textContent || '', /30 créditos de bienvenida/);
+    assert.match(container.textContent || '', /\$59\.900/);
+
+    const annualBtn = Array.from(container.querySelectorAll('#planes button')).find((btn) =>
+      btn.textContent?.includes('Anual'),
+    );
+    await act(async () => {
+      annualBtn.click();
+    });
+    assert.match(container.textContent || '', /\$599\.000/);
+
+    // Bloque 7: Cierre sin microtexto
+    assert.match(container.textContent || '', /Omega,\s*la confianza vale\./);
+    assert.equal((container.textContent || '').includes('Sin permanencias'), false);
+    assert.doesNotMatch(container.textContent || '', FORBIDDEN_COPY);
+
     await act(async () => {
       root.unmount();
     });

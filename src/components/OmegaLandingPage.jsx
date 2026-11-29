@@ -232,10 +232,7 @@ export function OmegaLandingPage({ onEnterApp }) {
         />
 
         {/* Bloque 7: Cierre */}
-        <FinalKeynote
-          onStartFree={() => navigateToApp('register')}
-          onRequestPilot={() => setPilotModalOpen(true)}
-        />
+        <FinalKeynote onStartFree={() => navigateToApp('register')} />
       </main>
 
       <Footer onOpenLegalApp={navigateToApp} />
