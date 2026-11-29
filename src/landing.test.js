@@ -32,7 +32,7 @@ test('catalog mantiene datos reales en COP, vocabulario único y cero palabras p
     '/media/space-personal.jpg,/media/space-dev.jpg,/media/space-legal.jpg',
   );
   assert.equal(DRIVE_PRIVACY_MODES.map((m) => m.id).join(','), 'cloud,private');
-  assert.equal(PRIVACY_SPECS.map((s) => s.value).join(','), '0 bytes,Cero retención,Sello digital');
+  assert.equal(PRIVACY_SPECS.map((s) => s.value).join(','), 'Solo lectura,Sello digital,En tu empresa');
   assert.equal(LANDING_FAQ.length, 4);
 
   const monthly = getPlansForProfile('GENERAL', 'monthly');
@@ -220,8 +220,8 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     const privSection = container.querySelector('#privacidad');
     assert.equal(privSection?.getAttribute('data-drive-mode'), 'cloud');
     assert.match(container.textContent || '', /Tus archivos no se guardan\./);
-    assert.match(container.textContent || '', /0 bytes/);
-    assert.match(container.textContent || '', /Cero retención/);
+    assert.match(container.textContent || '', /Solo lectura/);
+    assert.match(container.textContent || '', /Sello digital/);
 
     const privateTab = Array.from(container.querySelectorAll('#privacidad [role="tab"]')).find(
       (btn) => btn.textContent?.trim() === 'En tu empresa',

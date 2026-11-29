@@ -173,14 +173,14 @@ export const EDITORIAL_SPACES = [
   },
 ];
 
-// TODO: verificar contra backend ("0 bytes" y "cero retención") antes de lanzamiento comercial.
+// TODO: verificar contra backend antes de lanzamiento comercial.
 export const DRIVE_PRIVACY_MODES = [
   {
     id: 'cloud',
     label: 'En la nube',
     headline: 'Opera en minutos con entorno aislado.',
     description:
-      'Cada organización corre en un espacio separado, con consumo predecible y cero retención de los archivos originales.',
+      'Cada organización corre en un entorno separado, con consumo predecible y descarte automático al cerrar la sesión.',
   },
   {
     id: 'private',
@@ -191,11 +191,10 @@ export const DRIVE_PRIVACY_MODES = [
   },
 ];
 
-// TODO: verificar contra backend ("0 bytes" y "cero retención") antes de lanzamiento comercial.
 export const PRIVACY_SPECS = [
-  { value: '0 bytes', label: 'Retención en disco' },
-  { value: 'Cero retención', label: 'Descarte tras el análisis' },
+  { value: 'Solo lectura', label: 'Sin alterar archivos' },
   { value: 'Sello digital', label: 'Integridad verificable' },
+  { value: 'En tu empresa', label: 'Despliegue local opcional' },
 ];
 
 export const PROFILE_ACCESS_NOTES = {

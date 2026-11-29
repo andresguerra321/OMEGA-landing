@@ -13,8 +13,9 @@ const CROSSFADE_EASE = [0.22, 1, 0.36, 1];
 
 /**
  * Bloque 5: Privacidad.
- * Foto panorámica con parallax lento, toggle "En la nube / En tu empresa" con crossfade sin saltos de layout,
- * titular corto y 3 datos (única aparición de "0 bytes" y "Cero retención").
+ * Recorte oscuro a sangrado completo con velo #05070B, parallax lento,
+ * toggle "En la nube / En tu empresa" con crossfade sin saltos de layout,
+ * y 3 datos sin repetir retención.
  */
 export function DriveModePrivacy() {
   const sectionRef = useRef(null);
@@ -38,35 +39,36 @@ export function DriveModePrivacy() {
       data-drive-mode={driveMode}
       className="relative py-12 sm:py-16 flex items-center overflow-hidden bg-[#05070B] border-t border-white/[0.06]"
     >
-      {/* Plano medio: Foto panorámica con parallax lento */}
+      {/* Plano medio: recorte oscuro a sangrado completo con parallax lento */}
       <motion.div
         aria-hidden="true"
         style={reducedMotion ? undefined : { y: photoY }}
-        className="pointer-events-none absolute -inset-y-8 right-0 w-full lg:w-[68%]"
+        className="pointer-events-none absolute -inset-y-8 inset-x-0"
       >
         <img
-          src="/media/privacy-sovereign.jpg"
-          alt="Bóveda arquitectónica de privacidad Omega"
-          width={1024}
-          height={571}
+          src="/media/space-legal.jpg"
+          alt=""
+          width={896}
+          height={1120}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-right opacity-85"
+          className="w-full h-full object-cover object-center"
         />
       </motion.div>
 
-      {/* Degradado direccional hacia #05070B */}
+      {/* Velo #05070B (0.68–0.75) para legibilidad AA */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(90deg, #05070B 38%, rgba(5,7,11,0.78) 68%, rgba(5,7,11,0.32) 100%)',
+            'linear-gradient(90deg, rgba(5,7,11,0.75) 0%, rgba(5,7,11,0.68) 60%, rgba(5,7,11,0.72) 100%)',
         }}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto w-full px-6">
         <div className="max-w-2xl">
+          {/* // TODO: verificar contra backend */}
           <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[64px] font-semibold tracking-[-0.04em] leading-[1.04] text-[#F8FAFC]">
             Tus archivos no se guardan.
           </h2>
@@ -124,11 +126,11 @@ export function DriveModePrivacy() {
           </AnimatePresence>
         </div>
 
-        {/* 3 datos dentro de un solo contenedor */}
+        {/* 3 datos dentro de un solo contenedor, sin repetir retención */}
         <div className="mt-8 max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-white/[0.08] pt-6">
           {PRIVACY_SPECS.map((spec) => (
             <div key={spec.label}>
-              <p className="font-display text-[20px] sm:text-[24px] font-medium tracking-[-0.03em] text-[#F8FAFC] tabular-nums">
+              <p className="font-display text-[20px] sm:text-[24px] font-medium tracking-[-0.03em] text-[#F8FAFC]">
                 {spec.value}
               </p>
               <p className="mt-1 text-[14px] text-[#94A3B8]">{spec.label}</p>
