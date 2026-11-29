@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { OmegaSculptedOrb } from '../OmegaSculptedOrb';
 
 /**
@@ -40,7 +40,7 @@ export function SpaceModal({ space, onClose, onSelectPlanForSpace }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
         onClick={(event) => event.stopPropagation()}
-        className="relative w-full max-w-2xl rounded-2xl overflow-hidden bg-[#06080F] border border-white/[0.09] shadow-[0_32px_90px_rgba(0,0,0,0.88)] my-auto"
+        className="relative w-full max-w-2xl rounded-3xl overflow-hidden bg-[#05070B] border border-white/[0.09] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.75)] my-auto"
       >
         {/* Iluminación radial sutil superior en azul rey */}
         <div
@@ -57,9 +57,9 @@ export function SpaceModal({ space, onClose, onSelectPlanForSpace }) {
           type="button"
           onClick={handleClose}
           aria-label="Cerrar detalle"
-          className="absolute top-7 right-8 z-20 w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white active:scale-[0.98] transition-all duration-150 cursor-pointer"
+          className="absolute top-6 right-6 z-20 w-11 h-11 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 flex items-center justify-center text-[#F8FAFC] active:scale-[0.98] transition-colors duration-150 cursor-pointer"
         >
-          <X className="w-4 h-4" strokeWidth={1.5} />
+          <X className="w-4 h-4" strokeWidth={1.75} />
         </button>
 
         {/* Cabecera arquitectónica con fotografía sutil de estudio del espacio y Orbe Ω realista */}
@@ -90,12 +90,12 @@ export function SpaceModal({ space, onClose, onSelectPlanForSpace }) {
             </div>
 
             <div>
-              <p className="text-[11px] font-mono tracking-[0.18em] uppercase text-[#60A5FA]/90">
-                {space.indexLabel}
+              <p className="text-[14px] font-medium text-[#94A3B8]">
+                {space.label}
               </p>
               <h3
                 id="space-modal-title"
-                className="mt-1 text-2xl sm:text-[26px] font-medium tracking-[-0.03em] leading-[1.1] text-[#F8FAFC] text-balance"
+                className="mt-1 font-display text-[24px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#F8FAFC]"
               >
                 {space.title}
               </h3>
@@ -103,72 +103,50 @@ export function SpaceModal({ space, onClose, onSelectPlanForSpace }) {
           </div>
         </div>
 
-        <div className="relative z-10 px-8 pt-5 pb-7 space-y-5">
-          {/* Qué protege + línea única de metadatos */}
+        <div className="relative z-10 px-6 sm:px-8 pt-6 pb-8 space-y-6">
           <div>
-            <p className="text-xs uppercase tracking-wider text-zinc-400">Qué protege</p>
-            <p className="mt-1 text-xs text-zinc-400">{space.modal.targetsLine}</p>
-            <p className="mt-2 text-sm font-normal text-zinc-300 leading-relaxed">
+            <p className="text-[14px] font-medium text-[#F8FAFC]">Qué protege</p>
+            <p className="mt-1 text-[14px] text-[#94A3B8]">{space.modal.targetsLine}</p>
+            <p className="mt-2 text-[15px] font-normal text-[#94A3B8] leading-relaxed">
               {space.modal.whatProtects}
             </p>
           </div>
 
-          {/* Qué hace en la práctica: numeración tabular-nums con entrada escalonada */}
           <div className="border-t border-white/[0.08] pt-5">
-            <p className="text-xs uppercase tracking-wider text-zinc-400">
+            <p className="text-[14px] font-medium text-[#F8FAFC]">
               Qué hace en la práctica
             </p>
-            <div className="mt-3.5 space-y-3">
-              {space.modal.practices.map((item, idx) => (
-                <div
-                  key={item.title}
-                  data-modal-step
-                  className="flex items-baseline gap-3.5"
-                >
-                  <span className="font-mono text-xs text-zinc-500 tabular-nums shrink-0">
-                    0{idx + 1}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-medium text-[#F8FAFC]">{item.title}</h4>
-                    <p className="mt-0.5 text-xs sm:text-[13px] font-normal text-zinc-400 leading-relaxed">
-                      {item.detail}
-                    </p>
-                  </div>
+            <div className="mt-3.5 space-y-3.5">
+              {space.modal.practices.map((item) => (
+                <div key={item.title} data-modal-step>
+                  <h4 className="text-[15px] font-medium text-[#F8FAFC]">{item.title}</h4>
+                  <p className="mt-0.5 text-[14px] font-normal text-[#94A3B8] leading-relaxed">
+                    {item.detail}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Entregable verificado tangible sin cajas anidadas */}
           <div className="border-t border-white/[0.08] pt-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs uppercase tracking-wider text-zinc-400">
-                Entregable verificado
-              </p>
-              <span className="font-mono tabular-nums text-[11px] text-[#60A5FA]/80">
-                PDF VERIFICADO · SELLO SHA-256
-              </span>
-            </div>
-            <p className="mt-2 border-l-2 border-[#2F6FED]/50 pl-3.5 text-sm font-normal text-zinc-300 leading-relaxed">
+            <p className="text-[14px] font-medium text-[#F8FAFC]">
+              Entregable verificado
+            </p>
+            <p className="mt-2 border-l-2 border-[#2F6FED]/60 pl-3.5 text-[15px] font-normal text-[#94A3B8] leading-relaxed">
               {space.modal.deliverable}
             </p>
           </div>
 
-          {/* Footer limpio con CTA azul rey OMEGA y nota contextual */}
           <div className="border-t border-white/[0.08] pt-5 flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => onSelectPlanForSpace(space.id)}
-              className="group inline-flex items-center gap-2 rounded-xl bg-[#2F6FED] hover:bg-[#3B82F6] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] h-10 px-5 text-sm font-medium active:scale-[0.98] transition-all duration-150"
+              className="inline-flex items-center justify-center rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] shadow-[0_0_24px_rgba(47,111,237,0.35),inset_0_1px_0_rgba(255,255,255,0.22)] min-h-[44px] px-5 text-[15px] font-medium active:scale-[0.98] transition-transform duration-150 cursor-pointer"
             >
-              <span>Ver plan para este espacio</span>
-              <ArrowRight
-                className="w-4 h-4 transition-transform duration-150 ease-out group-hover:translate-x-[3px]"
-                strokeWidth={1.75}
-              />
+              Ver plan para este espacio
             </button>
 
-            <span className="text-xs text-zinc-500">{space.modal.trustNote}</span>
+            <span className="text-[14px] text-[#94A3B8]">{space.modal.trustNote}</span>
           </div>
         </div>
       </motion.div>
