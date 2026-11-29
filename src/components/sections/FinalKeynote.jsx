@@ -4,7 +4,7 @@ import { WHATSAPP_MESSAGES, whatsappLink } from '../../data/catalog';
 
 /**
  * Bloque 7: Cierre.
- * El eclipse sube desde abajo, "Omega, la confianza vale." y el botón "Crear cuenta gratis".
+ * El eclipse sube desde abajo, "Omega, la confianza vale." y el botón "Hablar por WhatsApp".
  * Sin microtexto.
  */
 export function FinalKeynote() {

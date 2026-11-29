@@ -4,8 +4,7 @@ import { LANDING_SECTIONS, WHATSAPP_MESSAGES, whatsappLink } from '../../data/ca
 import { OmegaBrandMark } from '../OmegaBrandMark';
 
 /**
- * Navegación flotante superior.
- * En 390 px oculta "Iniciar sesión" (disponible en footer y modal) y mantiene CTA en una línea.
+ * Navegación flotante superior con enlace directo a WhatsApp.
  */
 export function Navbar({ activeSection, onNavigateSection }) {
   const [condensed, setCondensed] = useState(false);
