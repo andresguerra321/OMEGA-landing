@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
-import { LANDING_SECTIONS } from '../../data/catalog';
+import { LANDING_SECTIONS, WHATSAPP_MESSAGES, whatsappLink } from '../../data/catalog';
 import { OmegaBrandMark } from '../OmegaBrandMark';
 
 /**
@@ -79,11 +79,10 @@ export function Navbar({ activeSection, onNavigateSection }) {
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
-            href="#planes"
-            onClick={(event) => {
-              event.preventDefault();
-              onNavigateSection('planes');
-            }}
+            href={whatsappLink(WHATSAPP_MESSAGES.general)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hablar por WhatsApp sobre Omega"
             className="inline-flex items-center justify-center min-h-[44px] rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] text-[14px] font-medium px-4 whitespace-nowrap shadow-[0_0_24px_rgba(47,111,237,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98]"
           >
             Hablar por WhatsApp

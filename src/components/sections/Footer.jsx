@@ -1,8 +1,13 @@
 import { OmegaBrandMark } from '../OmegaBrandMark';
-import { LANDING_SECTIONS } from '../../data/catalog';
+import {
+  LANDING_SECTIONS,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_MESSAGES,
+  whatsappLink,
+} from '../../data/catalog';
 
 /**
- * Pie de página sobrio de Omega Landing.
+ * Pie de página sobrio de Omega Landing con enlace directo a WhatsApp.
  */
 export function Footer() {
   return (
@@ -25,6 +30,15 @@ export function Footer() {
               {section.label}
             </a>
           ))}
+          <a
+            href={whatsappLink(WHATSAPP_MESSAGES.general)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Escribir por WhatsApp al ${WHATSAPP_DISPLAY}`}
+            className="inline-flex items-center min-h-[44px] text-[14px] font-medium text-[#F8FAFC] hover:text-[#2F6FED] transition-colors"
+          >
+            WhatsApp {WHATSAPP_DISPLAY}
+          </a>
         </nav>
       </div>
     </footer>

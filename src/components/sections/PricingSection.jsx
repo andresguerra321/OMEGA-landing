@@ -5,8 +5,10 @@ import {
   EDITORIAL_SPACES,
   LANDING_FAQ,
   PROFILE_ACCESS_NOTES,
+  WHATSAPP_MESSAGES,
   formatCop,
   getPlansForProfile,
+  whatsappLink,
 } from '../../data/catalog';
 
 const PILL_SPRING = { type: 'spring', stiffness: 420, damping: 36, mass: 0.8 };
@@ -241,14 +243,17 @@ export function PricingSection({ pricingProfile, onChangeProfile }) {
                   </ul>
 
                   <a
-                    href="#planes"
+                    href={whatsappLink(WHATSAPP_MESSAGES.plan(plan.name))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Consultar plan ${plan.name} de Omega por WhatsApp`}
                     className={`mt-6 inline-flex items-center justify-center w-full min-h-[44px] rounded-2xl px-5 text-[15px] font-medium transition-transform duration-150 active:scale-[0.98] ${
                       isPro
                         ? 'bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] shadow-[0_0_32px_rgba(47,111,237,0.38),inset_0_1px_0_rgba(255,255,255,0.22)]'
                         : 'bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] text-[#F8FAFC]'
                     }`}
                   >
-                    {plan.ctaLabel}
+                    Consultar plan {plan.name}
                   </a>
                 </div>
               </article>

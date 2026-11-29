@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { HERO_CONTENT } from '../../data/catalog';
+import { HERO_CONTENT, WHATSAPP_MESSAGES, whatsappLink } from '../../data/catalog';
 
 const EASE_OUT = [0.22, 1, 0.36, 1];
 
@@ -109,7 +109,10 @@ export function HeroKeynote({ onViewSample }) {
             className="mt-8 flex flex-wrap items-center gap-6"
           >
             <a
-              href="#planes"
+              href={whatsappLink(WHATSAPP_MESSAGES.general)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Hablar por WhatsApp sobre Omega"
               className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] text-[15px] font-medium shadow-[0_0_32px_rgba(47,111,237,0.42),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98]"
             >
               {HERO_CONTENT.ctaPrimary}

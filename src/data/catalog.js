@@ -3,6 +3,21 @@
  * Vocabulario único: Lectura, Diagnóstico, Respaldo; General, Desarrollo, Legal.
  */
 
+export const WHATSAPP_NUMBER =
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_WHATSAPP_NUMBER) ||
+  '573185602203';
+
+export const WHATSAPP_DISPLAY = '+57 318 560 2203';
+
+export const WHATSAPP_MESSAGES = {
+  general: 'Hola, quiero conocer Omega.',
+  plan: (planName) => `Hola, me interesa el plan ${planName} de Omega.`,
+};
+
+export function whatsappLink(mensaje) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+}
+
 export const LANDING_SECTIONS = [
   { id: 'espacios', label: 'Espacios' },
   { id: 'informe', label: 'Informe' },
