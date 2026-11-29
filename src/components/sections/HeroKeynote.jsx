@@ -43,55 +43,65 @@ export function HeroKeynote({ onViewSample }) {
           className="relative w-full h-full"
         >
           <div className="omega-eclipse-breathe relative w-full h-full">
-            {/* Halo atmosférico cobalto — única fuente de luz arriba a la derecha */}
+            {/* Halo atmosférico cobalto */}
             <div
-              className="absolute -inset-16 rounded-full"
+              className="absolute -inset-20 rounded-full"
               style={{
                 background:
-                  'radial-gradient(circle at 68% 18%, rgba(47, 111, 237, 0.34) 0%, rgba(47, 111, 237, 0.12) 38%, rgba(5, 7, 11, 0) 68%)',
+                  'radial-gradient(circle at 52% 48%, rgba(47, 111, 237, 0.24) 0%, rgba(47, 111, 237, 0.14) 52%, rgba(5, 7, 11, 0) 72%)',
               }}
             />
-            {/* Cuerpo obsidiana del eclipse con sombra exterior azul ~140 px y brillo interior en limbo superior derecho */}
+            {/* Aura azul en movimiento lento alrededor del círculo (14 s, solo transform) */}
+            <div className="omega-orb-ring-mask absolute -inset-[2px] rounded-full overflow-hidden">
+              <div
+                className="omega-aura-spin absolute -inset-1/2"
+                style={{
+                  background:
+                    'conic-gradient(from 180deg, transparent 0deg, rgba(47,111,237,0.85) 55deg, rgba(147,197,253,0.75) 95deg, rgba(47,111,237,0.35) 140deg, transparent 200deg, transparent 360deg)',
+                }}
+              />
+            </div>
+            {/* Cuerpo obsidiana del eclipse con brillo interior en el limbo */}
             <div
               className="absolute inset-0 rounded-full"
               style={{
                 background:
-                  'radial-gradient(circle at 68% 16%, rgba(47, 111, 237, 0.26) 0%, rgba(11, 16, 27, 0.94) 44%, #05070B 78%)',
+                  'radial-gradient(circle at 68% 18%, rgba(47, 111, 237, 0.22) 0%, rgba(11, 16, 27, 0.96) 46%, #05070B 78%)',
                 boxShadow:
-                  '0 0 140px rgba(47, 111, 237, 0.32), inset -12px 10px 42px rgba(147, 197, 253, 0.28), inset 0 -24px 60px rgba(2, 4, 8, 0.96)',
+                  '0 0 120px rgba(47, 111, 237, 0.3), inset 18px 0 48px rgba(47, 111, 237, 0.2), inset -12px 10px 42px rgba(147, 197, 253, 0.22), inset 0 -24px 60px rgba(2, 4, 8, 0.96)',
               }}
             />
-            {/* Borde luminoso visible de 1.5 px en el limbo superior derecho */}
+            {/* Borde luminoso sutil del limbo */}
             <div
-              className="absolute inset-0 rounded-full border-[1.5px] border-[rgba(147,197,253,0.5)]"
+              className="absolute inset-0 rounded-full border border-[rgba(147,197,253,0.42)]"
               style={{
                 maskImage:
-                  'linear-gradient(225deg, #000 0%, rgba(0,0,0,0.5) 36%, transparent 66%)',
+                  'linear-gradient(125deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 45%, transparent 78%)',
                 WebkitMaskImage:
-                  'linear-gradient(225deg, #000 0%, rgba(0,0,0,0.5) 36%, transparent 66%)',
+                  'linear-gradient(125deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 45%, transparent 78%)',
               }}
             />
 
-            {/* Aura minimalista con el emblema blanco Ω */}
-            <div className="hidden md:flex absolute inset-0 items-center justify-center pr-24 pb-20">
-              <div className="relative flex items-center justify-center w-44 h-44">
+            {/* Emblema blanco Ω contenido con aura suave */}
+            <div className="hidden md:flex absolute inset-0 items-center justify-center pr-28 pb-16">
+              <div className="relative flex items-center justify-center w-36 h-36">
                 <div
                   className="absolute inset-0 rounded-full"
                   style={{
                     background:
-                      'radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(47, 111, 237, 0.24) 40%, rgba(5, 7, 11, 0) 74%)',
+                      'radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(47, 111, 237, 0.28) 38%, rgba(5, 7, 11, 0) 72%)',
                   }}
                 />
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="relative z-10 w-24 h-24 text-[#FFFFFF] drop-shadow-[0_0_28px_rgba(47,111,237,0.45)]"
+                  className="relative z-10 w-14 h-14 text-[#FFFFFF] drop-shadow-[0_0_24px_rgba(147,197,253,0.55)]"
                 >
                   <path
                     d="M5 18.5H9.2V16.2C7.4 14.9 6.3 12.9 6.3 10.6C6.3 7.3 8.85 4.8 12 4.8C15.15 4.8 17.7 7.3 17.7 10.6C17.7 12.9 16.6 14.9 14.8 16.2V18.5H19"
                     stroke="currentColor"
-                    strokeWidth={1.75}
+                    strokeWidth={1.85}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />

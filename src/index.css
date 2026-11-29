@@ -154,6 +154,10 @@
   animation: omega-orb-spin 6s linear infinite;
 }
 
+.omega-aura-spin {
+  animation: omega-orb-spin 14s linear infinite;
+}
+
 .omega-orb-ring-mask {
   padding: 1.5px;
   -webkit-mask:
@@ -172,7 +176,8 @@
   }
 
   .omega-eclipse-breathe,
-  .omega-orb-spin {
+  .omega-orb-spin,
+  .omega-aura-spin {
     animation: none;
   }
 }
