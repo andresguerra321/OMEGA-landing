@@ -15,8 +15,17 @@ function readEnvSiteUrl() {
   return '';
 }
 
+const isProduction = process.env.NODE_ENV === 'production';
 const rawSiteUrl = readEnvSiteUrl().replace(/\/+$/, '');
-const baseUrl = rawSiteUrl || '%VITE_SITE_URL%';
+
+if (isProduction && (!rawSiteUrl || !rawSiteUrl.startsWith('https://'))) {
+  console.error(
+    '[seo] Error: en NODE_ENV=production debes definir VITE_SITE_URL empezando por https:// (ej. VITE_SITE_URL=https://tu-dominio.com).',
+  );
+  process.exit(1);
+}
+
+const baseUrl = rawSiteUrl || 'http://localhost:4175';
 const lastmod = new Date().toISOString().slice(0, 10);
 
 const robotsTxt = [
