@@ -208,8 +208,9 @@ export const PRIVACY_SPECS = [
   { value: 'En tu empresa', label: 'Despliegue local opcional' },
 ];
 
+// TODO: confirmar con el dueño qué se ofrece sin costo.
 export const PROFILE_ACCESS_NOTES = {
-  GENERAL: 'El espacio General incluye una revisión inicial sin costo.',
+  GENERAL: 'El espacio General cubre dispositivos y enlaces personales.',
   DEVELOPER: 'El espacio Desarrollo está disponible en los planes Pro y Enterprise.',
   LEGAL: 'El espacio Legal está disponible en los planes Pro y Enterprise.',
 };
@@ -217,7 +218,7 @@ export const PROFILE_ACCESS_NOTES = {
 export const LANDING_FAQ = [
   {
     q: '¿Cómo empiezo a trabajar con Omega?',
-    a: 'Escríbenos por WhatsApp, cuéntanos qué necesitas revisar y coordinamos la demostración o la activación del plan sin cobros sorpresa.',
+    a: 'Escríbenos por WhatsApp, cuéntanos qué necesitas revisar y coordinamos la activación del plan para tu caso.',
   },
   {
     q: '¿Mis archivos o documentos quedan guardados en Omega?',
@@ -243,12 +244,12 @@ export function getPlansForProfile(profileId, billingCycle) {
   const spaceLabel =
     EDITORIAL_SPACES.find((item) => item.id === profileId)?.label || 'General';
 
-  // TODO: confirmar con el dueño qué se ofrece como prueba gratuita.
+  // TODO: confirmar con el dueño qué se ofrece sin costo.
   return [
     {
       id: 'FREE',
       name: 'Gratis',
-      tagline: 'Para conocer Omega en una revisión inicial.',
+      tagline: 'Para conocer Omega en el espacio General.',
       priceMonthly: 0,
       priceAnnual: null,
       displayPrice: '$0',
@@ -256,7 +257,7 @@ export function getPlansForProfile(profileId, billingCycle) {
       unitLabel: '/mes',
       subtext:
         profileId === 'GENERAL'
-          ? 'Revisión inicial sin costo en espacio General'
+          ? 'COP, alcance sujeto a validación por WhatsApp'
           : `Disponible en Pro para usar ${spaceLabel}`,
       featured: false,
       ctaLabel: 'Consultar plan Gratis',
