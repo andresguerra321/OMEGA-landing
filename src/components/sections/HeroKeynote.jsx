@@ -144,7 +144,7 @@ export function HeroKeynote({ onViewSample }) {
           {/* Cuerpo de la prueba activa */}
           <div
             key={activeTab}
-            className="grid gap-6 p-6 sm:p-8 sm:grid-cols-3 text-left motion-safe:animate-[omega-fade-in_180ms_cubic-bezier(0.22,1,0.36,1)]"
+            className="grid gap-6 p-6 sm:p-8 sm:grid-cols-3 text-left motion-safe:animate-[fadeIn_180ms_cubic-bezier(0.22,1,0.36,1)]"
           >
             <div className="sm:col-span-2 space-y-3">
               <div className="inline-flex items-center gap-2 rounded-2xl border border-[#2F6FED]/30 bg-[#2F6FED]/12 px-3 py-1 text-[14px] text-[#93C5FD]">

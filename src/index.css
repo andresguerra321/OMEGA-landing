@@ -158,7 +158,7 @@
   animation: omega-orb-spin 14s linear infinite;
 }
 
-@keyframes omega-fade-in {
+@keyframes fadeIn {
   from {
     opacity: 0;
     transform: translateY(4px);
