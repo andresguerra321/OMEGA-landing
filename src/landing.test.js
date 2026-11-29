@@ -165,11 +165,20 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     assert.equal(navCta.getAttribute('rel'), 'noopener noreferrer');
     assert.match(navCta.textContent || '', /Hablar por WhatsApp/);
 
-    // Bloque 1: Hero
+    // Bloque 1: Hero con ventana interactiva por espacio
     assert.match(fullText, /Cada hallazgo,\s*con su prueba\./);
-    assert.match(fullText, /Equipo y celular sin amenazas/);
     assert.match(fullText, /Código y dependencias: 98 \/ 100/);
-    assert.match(fullText, /Contrato citado en página 14/);
+
+    const heroTabs = Array.from(container.querySelectorAll('#plataforma [role="tab"]'));
+    assert.equal(heroTabs.length, 3);
+    await act(async () => {
+      heroTabs[0].click();
+    });
+    assert.match(container.textContent || '', /Equipo y celular sin amenazas/);
+    await act(async () => {
+      heroTabs[2].click();
+    });
+    assert.match(container.textContent || '', /Contrato citado en página 14/);
 
     const sampleLink = Array.from(container.querySelectorAll('#plataforma a')).find((el) =>
       el.textContent?.includes('Ver informe de muestra'),
