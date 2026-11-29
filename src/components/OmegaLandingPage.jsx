@@ -1,14 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { useReducedMotion } from 'framer-motion';
-import { EDITORIAL_SPACES, LANDING_SECTIONS, OMEGA_APP_URL } from '../data/catalog';
+import { LANDING_SECTIONS, OMEGA_APP_URL } from '../data/catalog';
 import { Navbar } from './sections/Navbar';
 import { HeroKeynote } from './sections/HeroKeynote';
-import { AnalyzeMarquee } from './sections/AnalyzeMarquee';
 import { DeclarationReveal } from './sections/DeclarationReveal';
-import { ProductStageSection } from './sections/ProductStageSection';
-import { CapabilitiesBento } from './sections/CapabilitiesBento';
-import { NumbersBand } from './sections/NumbersBand';
+import { SpacesShowcase } from './sections/SpacesShowcase';
 import { SpaceModal } from './sections/SpaceModal';
 import { DriveModePrivacy } from './sections/DriveModePrivacy';
 import { PricingSection } from './sections/PricingSection';
@@ -26,7 +23,7 @@ function readSectionFromHash() {
 }
 
 /**
- * Orquestador principal con Lenis acoplado directamente al ticker de GSAP ScrollTrigger.
+ * Orquestador principal de OMEGA Landing (7 bloques).
  */
 export function OmegaLandingPage({ onEnterApp }) {
   const grainUri =
@@ -36,7 +33,6 @@ export function OmegaLandingPage({ onEnterApp }) {
   const [selectedSpace, setSelectedSpace] = useState(null);
   const [pricingProfile, setPricingProfile] = useState('GENERAL');
   const [pilotModalOpen, setPilotModalOpen] = useState(false);
-  const [lenisInstance, setLenisInstance] = useState(null);
 
   const reducedMotion = useReducedMotion();
   const lenisRef = useRef(null);
@@ -45,8 +41,9 @@ export function OmegaLandingPage({ onEnterApp }) {
     if (typeof window === 'undefined') return;
     if (lenisRef.current && !options.immediate) {
       lenisRef.current.scrollTo(target, {
-        duration: 1.05,
+        duration: 1.0,
         easing: (t) => 1 - Math.pow(1 - t, 4),
+        offset: -96,
         ...options,
       });
     } else if (typeof target === 'number') {
@@ -61,8 +58,8 @@ export function OmegaLandingPage({ onEnterApp }) {
 
   const scrollToSection = useCallback(
     (sectionId, immediate = false) => {
-      if (!VALID_SECTIONS.has(sectionId)) return;
-      setActiveSection(sectionId);
+      if (sectionId !== 'plataforma' && !VALID_SECTIONS.has(sectionId)) return;
+      setActiveSection(sectionId === 'plataforma' ? '' : sectionId);
       if (typeof window === 'undefined') return;
 
       const targetHash = `#${sectionId}`;
@@ -78,7 +75,7 @@ export function OmegaLandingPage({ onEnterApp }) {
     [scrollToTarget],
   );
 
-  // Motor único de scroll suave con Lenis (autoRaf nativo, cero GSAP)
+  // Motor único de scroll suave con Lenis
   useEffect(() => {
     if (
       typeof window === 'undefined' ||
@@ -98,12 +95,10 @@ export function OmegaLandingPage({ onEnterApp }) {
       },
     });
     lenisRef.current = lenis;
-    setLenisInstance(lenis);
 
     return () => {
       lenis.destroy();
       lenisRef.current = null;
-      setLenisInstance(null);
     };
   }, [reducedMotion]);
 
@@ -118,7 +113,7 @@ export function OmegaLandingPage({ onEnterApp }) {
     }
   }, [selectedSpace, pilotModalOpen]);
 
-  // Seguimiento de capítulo activo
+  // Seguimiento de sección activa
   useEffect(() => {
     if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
       return undefined;
@@ -137,7 +132,7 @@ export function OmegaLandingPage({ onEnterApp }) {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible?.target?.id) {
-          setActiveSection(visible.target.id === 'plataforma' ? '' : visible.target.id);
+          setActiveSection(visible.target.id);
         }
       },
       { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] },
@@ -189,11 +184,15 @@ export function OmegaLandingPage({ onEnterApp }) {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#05070B] text-[#F8FAFC] antialiased flex flex-col overflow-x-clip">
-      {/* Grano óptico SVG estático ligero */}
+    <div className="relative min-h-screen w-full bg-[#05070B] text-[#F8FAFC] antialiased flex flex-col overflow-x-clip">
+      {/* Capa de fondo 1: Campo estelar muy tenue + grano ~3% */}
       <div
         aria-hidden="true"
-        className="opacity-[0.02] pointer-events-none fixed inset-0 z-50"
+        className="omega-starfield pointer-events-none fixed inset-0 z-0 opacity-60"
+      />
+      <div
+        aria-hidden="true"
+        className="opacity-[0.03] pointer-events-none fixed inset-0 z-50"
         style={{ backgroundImage: grainUri, backgroundSize: '180px 180px' }}
       />
 
@@ -204,37 +203,39 @@ export function OmegaLandingPage({ onEnterApp }) {
         onStartFree={() => navigateToApp('register')}
       />
 
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
+        {/* Bloque 1: Hero */}
         <HeroKeynote
           onStartFree={() => navigateToApp('register')}
-          onViewPlans={() => scrollToSection('planes')}
+          onViewSample={() => scrollToSection('informe')}
         />
 
-        <AnalyzeMarquee />
-
+        {/* Bloque 2: Declaración */}
         <DeclarationReveal />
 
-        <ProductStageSection
-          lenis={lenisInstance}
-          onScrollToTarget={(target) => scrollToTarget(target, { offset: -104 })}
-          onOpenSpaceById={(spaceId) => {
-            const matched = EDITORIAL_SPACES.find((item) => item.id === spaceId);
-            if (matched) setSelectedSpace(matched);
-          }}
-        />
+        {/* Bloque 3: Espacios */}
+        <SpacesShowcase onOpenSpace={(space) => setSelectedSpace(space)} />
 
-        <CapabilitiesBento
-          lenis={lenisInstance}
-          onViewSample={() => {
-            const legal = EDITORIAL_SPACES.find((item) => item.id === 'LEGAL');
-            if (legal) setSelectedSpace(legal);
-          }}
-        />
+        {/* Bloque 4: Informe de muestra (pendiente tras confirmación de Bloques 1-3) */}
+        <section
+          id="informe"
+          aria-label="Informe de muestra"
+          className="py-24 px-6 border-t border-white/[0.06] bg-[#05070B]"
+        >
+          <div className="max-w-6xl mx-auto">
+            <h2 className="font-display text-[32px] sm:text-[40px] font-semibold tracking-[-0.04em] text-[#F8FAFC]">
+              Informe de muestra
+            </h2>
+            <p className="mt-4 text-[17px] text-[#94A3B8] max-w-[54ch]">
+              Bloque 4 en preparación tras confirmar los bloques 1 a 3.
+            </p>
+          </div>
+        </section>
 
-        <NumbersBand />
-
+        {/* Bloque 5: Privacidad */}
         <DriveModePrivacy />
 
+        {/* Bloque 6: Planes + FAQ */}
         <PricingSection
           pricingProfile={pricingProfile}
           onChangeProfile={setPricingProfile}
@@ -242,6 +243,7 @@ export function OmegaLandingPage({ onEnterApp }) {
           onRequestPilot={() => setPilotModalOpen(true)}
         />
 
+        {/* Bloque 7: Cierre */}
         <FinalKeynote
           onStartFree={() => navigateToApp('register')}
           onRequestPilot={() => setPilotModalOpen(true)}

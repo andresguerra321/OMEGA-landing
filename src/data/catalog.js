@@ -1,7 +1,6 @@
 /**
- * Catálogo comercial y técnico-ejecutivo de la Landing Page de OMEGA.
- * Sincronizado con PRODUCT.md, docs/perfiles.md y docs/billing-mercadopago.md.
- * Cero jerga técnica visible en la interfaz pública.
+ * Catálogo comercial y de contenido de OMEGA Landing.
+ * Vocabulario único: Lectura, Diagnóstico, Respaldo; General, Desarrollo, Legal.
  */
 
 export const OMEGA_APP_URL =
@@ -9,270 +8,198 @@ export const OMEGA_APP_URL =
   'http://localhost:5173';
 
 export const LANDING_SECTIONS = [
-  { id: 'plataforma', label: 'Plataforma' },
-  { id: 'perfiles', label: 'Perfiles' },
+  { id: 'espacios', label: 'Espacios' },
+  { id: 'informe', label: 'Informe' },
   { id: 'privacidad', label: 'Privacidad' },
   { id: 'planes', label: 'Planes' },
 ];
 
 export const HERO_CONTENT = {
-  pill: 'Nuevo · Informes con sello digital',
   headline: 'Cada hallazgo, con su prueba.',
-  subtitle:
-    'Omega revisa dispositivos, código y expedientes, y entrega conclusiones con citas exactas y un sello que nadie puede alterar.',
-  ctaPrimary: 'Comenzar gratis',
-  ctaSecondary: 'Ver planes',
-  microtext: '30 créditos de bienvenida · sin tarjeta',
-};
-
-export const HERO_SPECS = [
-  { value: '0 B', label: 'Rastro en disco' },
-  { value: '3', label: 'Espacios integrados' },
-  { value: '100%', label: 'Privacidad verificable' },
-];
-
-export const PRODUCT_OVERVIEW = {
-  headline: 'Defensa preventiva e inteligencia privada en un solo lugar.',
-  description:
-    'Unifica la revisión de tus equipos, código, enlaces y expedientes en una sola cabina que nunca almacena tus archivos.',
-  pillars: [
-    {
-      id: 'devices',
-      icon: 'laptop',
-      shortLabel: 'Equipos y celulares',
-      summary: 'Inspección pasiva de PC y teléfonos sin modificar archivos.',
-      scene: {
-        topTag: 'Computador y móvil',
-        topTitle: 'Procesos y cable USB verificados',
-        topMeta: 'Solo lectura',
-        bottomTag: 'Retención en disco',
-        bottomValue: '0 bytes',
-        bottomBarPercent: 100,
-      },
-      metrics: [
-        { label: 'Retención en disco', value: '0 bytes' },
-        { label: 'Operación', value: 'Solo lectura' },
-        { label: 'Cobertura', value: 'USB y procesos' },
-      ],
-      detail:
-        'Comprueba la salud de computadores Windows o macOS y analiza teléfonos Android o copias de iPhone buscando amenazas comerciales sin requerir conocimientos técnicos.',
-    },
-    {
-      id: 'links',
-      icon: 'globe',
-      shortLabel: 'Enlaces y exposición',
-      summary: 'Verifica enlaces dudosos antes de abrirlos y mide riesgos públicos.',
-      scene: {
-        topTag: 'Verificación aislada',
-        topTitle: 'Redirecciones analizadas sin riesgo',
-        topMeta: 'Entorno temporal',
-        bottomTag: 'Exposición controlada',
-        bottomValue: '100%',
-        bottomBarPercent: 96,
-      },
-      metrics: [
-        { label: 'Ejecución externa', value: 'Aislada' },
-        { label: 'Costo por consulta', value: '1 crédito' },
-        { label: 'Consentimiento', value: 'Explícito' },
-      ],
-      detail:
-        'Evalúa redirecciones ocultas, suplantación y campañas maliciosas dentro de un entorno efímero antes de que tú o tu equipo hagan clic.',
-    },
-    {
-      id: 'code',
-      icon: 'code',
-      shortLabel: 'Código y entregas',
-      summary: 'Auditoría de repositorios y librerías externas antes de publicar.',
-      scene: {
-        topTag: 'Espacio Desarrollo',
-        topTitle: 'Dependencias y reglas al día',
-        topMeta: 'Aislado por proyecto',
-        bottomTag: 'Capacidad por análisis',
-        bottomValue: '25 MiB',
-        bottomBarPercent: 88,
-      },
-      metrics: [
-        { label: 'Escala analizada', value: 'Hasta 25 MiB' },
-        { label: 'Criterio', value: 'Reglas reales' },
-        { label: 'Control', value: 'Políticas activas' },
-      ],
-      detail:
-        'Detecta riesgos en código propio y librerías de terceros con trazabilidad completa por entrega para decidir con claridad qué sale a producción.',
-    },
-    {
-      id: 'legal',
-      icon: 'scale',
-      shortLabel: 'Expedientes legales',
-      summary: 'Análisis documental privado con citas exactas por página.',
-      scene: {
-        topTag: 'Expediente reservado',
-        topTitle: 'Citas exactas por documento y página',
-        topMeta: 'Sin suposiciones',
-        bottomTag: 'Trazabilidad legal',
-        bottomValue: 'Doc. y página',
-        bottomBarPercent: 100,
-      },
-      metrics: [
-        { label: 'Trazabilidad', value: 'Doc. y página' },
-        { label: 'Aislamiento', value: 'Por expediente' },
-        { label: 'Evidencia', value: 'Cero suposiciones' },
-      ],
-      detail:
-        'Consulta contratos, anexos escaneados y cronologías con citas exactas por página y abstención segura cuando un dato no consta en el expediente.',
-    },
+  headlineLines: ['Cada hallazgo,', 'con su prueba.'],
+  subtitle: 'Revisa dispositivos, código y expedientes con citas exactas y sello verificable.',
+  ctaPrimary: 'Crear cuenta gratis',
+  ctaSecondary: 'Ver informe de muestra',
+  productRows: [
+    { space: 'General', result: 'Equipo y celular sin amenazas' },
+    { space: 'Desarrollo', result: 'Código y dependencias: 98 / 100' },
+    { space: 'Legal', result: 'Contrato citado en página 14' },
   ],
 };
 
-export const MANIFESTO_LINES = [
-  { id: 'teams', text: 'Un antivirus para tus equipos.' },
+export const DECLARATION_TEXT = 'No es un antivirus. Es un analista de evidencia.';
+
+export const DECLARATION_STEPS = [
   {
-    id: 'code-contracts',
-    text: 'Otra plataforma para tu código. Chats públicos para tus contratos.',
+    id: 'lectura',
+    title: 'Lectura',
+    description: 'Inspecciona el equipo, el repositorio o el expediente sin alterar los archivos.',
   },
   {
-    id: 'omega-unifies',
-    text: 'OMEGA unifica todo en una sola cabina privada, sin guardar tus archivos.',
-    highlight: true,
+    id: 'diagnostico',
+    title: 'Diagnóstico',
+    description: 'Cruza cada señal con su fuente y calcula un puntaje explicable.',
+  },
+  {
+    id: 'respaldo',
+    title: 'Respaldo',
+    description: 'Entrega citas exactas y un sello digital para verificar la integridad.',
   },
 ];
 
 export const EDITORIAL_SPACES = [
   {
     id: 'GENERAL',
-    indexLabel: '01 / PERSONAL',
-    eyebrow: 'Personal',
     label: 'General',
     title: 'Dispositivos y enlaces',
     description:
-      'Revisión rápida para computadores, celulares por cable y enlaces sospechosos sin copiar archivos.',
+      'Inspecciona computadores, celulares por cable y enlaces sospechosos sin copiar archivos.',
     image: '/media/space-personal.jpg',
-    imageAlt: 'Dispositivos personales y teléfono móvil sobre superficie obsidiana',
+    imageAlt: 'Computador y teléfono móvil sobre superficie oscura listos para revisión',
+    imageWidth: 896,
+    imageHeight: 1120,
+    facts: [
+      { label: 'Equipos', value: 'PC, Mac, Android y iPhone' },
+      { label: 'Método', value: 'Solo lectura por cable' },
+      { label: 'Entrega', value: 'Informe claro con sello' },
+    ],
     modal: {
-      targetsLine: 'PC y Mac · Android e iPhone · Enlaces y exposición',
+      targetsLine: 'PC, Mac, Android, iPhone y enlaces',
       whatProtects:
-        'Computadores de trabajo o uso personal, teléfonos Android y respaldos de iPhone/iPad, además de enlaces y presencia pública expuesta a vigilancia comercial.',
+        'Computadores personales o de trabajo, teléfonos Android, respaldos de iPhone y enlaces expuestos a vigilancia comercial.',
       practices: [
         {
           title: 'Auditoría de solo lectura',
           detail:
-            'Revisa procesos activos, defensas del equipo y conexiones salientes sin alterar tus archivos personales.',
+            'Revisa procesos activos, defensas del equipo y conexiones salientes sin modificar tus archivos.',
         },
         {
-          title: 'Inspección móvil directa',
+          title: 'Inspección móvil por cable',
           detail:
-            'Analiza teléfonos por cable y copias encriptadas buscando señales de espionaje comercial.',
+            'Analiza teléfonos y copias encriptadas buscando señales de espionaje comercial.',
         },
         {
-          title: 'Escudo de enlaces y exposición',
+          title: 'Verificación de enlaces',
           detail:
-            'Verificación pasiva de enlaces sospechosos en entorno aislado y monitoreo público bajo autorización explícita.',
+            'Evalúa redirecciones ocultas y suplantación en un entorno aislado antes de abrirlos.',
         },
       ],
       deliverable:
-        'Informe ejecutivo en PDF con diagnóstico comprensible, evidencia priorizada y sello digital de integridad sin costo adicional.',
-      trustNote: 'Sin instalación invasiva · 0 retención',
+        'Informe en PDF con diagnóstico comprensible, evidencia priorizada y sello digital de integridad.',
+      trustNote: 'Revisión sin instalación permanente',
     },
   },
   {
     id: 'DEVELOPER',
-    indexLabel: '02 / DESARROLLO',
-    eyebrow: 'Desarrollo',
     label: 'Desarrollo',
     title: 'Código y entregas',
     description:
-      'Revisión automática de tu código y librerías externas antes de publicar sin frenar entregas.',
+      'Analiza repositorios y librerías externas antes de publicar para frenar riesgos a tiempo.',
     image: '/media/space-dev.jpg',
-    imageAlt: 'Capas de vidrio y metal con haz azul rey para seguridad de software',
+    imageAlt: 'Capas de vidrio y metal con haz cobalto para análisis de software',
+    imageWidth: 896,
+    imageHeight: 1120,
+    facts: [
+      { label: 'Alcance', value: 'Código y dependencias' },
+      { label: 'Criterio', value: 'Puntaje explicable' },
+      { label: 'Límite', value: 'Hasta 25 MiB por entrega' },
+    ],
     modal: {
-      targetsLine: 'Repositorios · Librerías externas · Políticas de entrega',
+      targetsLine: 'Repositorios, librerías externas y políticas de entrega',
       whatProtects:
-        'Repositorios de código fuente, librerías de terceros y flujos de entrega continua de equipos de tecnología.',
+        'Repositorios de código fuente, librerías de terceros y entregas continuas de equipos de ingeniería.',
       practices: [
         {
           title: 'Escaneo automático explicable',
           detail:
-            'Análisis por enlace o paquete comprimido hasta 25 MiB con puntaje transparente y trazabilidad clara.',
+            'Análisis por enlace o paquete comprimido hasta 25 MiB con puntaje transparente y trazabilidad.',
         },
         {
-          title: 'Control de dependencias',
+          title: 'Revisión de dependencias',
           detail:
-            'Detección de vulnerabilidades en librerías externas e inteligencia de cadena de suministro con aislamiento por proyecto.',
+            'Detecta vulnerabilidades en librerías externas con aislamiento por proyecto.',
         },
         {
-          title: 'Reglas sin fricción',
+          title: 'Reglas de publicación',
           detail:
-            'Integración fluida con el trabajo diario de ingeniería y políticas claras para frenar entregas riesgosas a tiempo.',
+            'Define políticas claras para decidir qué sale a producción sin frenar al equipo.',
         },
       ],
       deliverable:
-        'Reporte de hallazgos, inventario de dependencias e informe PDF verificable para dirección y auditorías de entrega.',
-      trustNote: 'Sin acceso de escritura · 0 retención',
+        'Reporte de hallazgos, inventario de dependencias e informe PDF verificable para dirección y auditorías.',
+      trustNote: 'Sin acceso de escritura al repositorio',
     },
   },
   {
     id: 'LEGAL',
-    indexLabel: '03 / LEGAL',
-    eyebrow: 'Legal',
     label: 'Legal',
-    title: 'Expedientes privados',
+    title: 'Expedientes y contratos',
     description:
-      'Análisis de expedientes confidenciales con citas exactas por página y cero filtraciones.',
+      'Lee expedientes extensos y responde con la página exacta donde consta cada cláusula.',
     image: '/media/space-legal.jpg',
-    imageAlt: 'Expedientes confidenciales oscuros y prisma de cristal sobre piedra negra',
+    imageAlt: 'Expedientes confidenciales y prisma de cristal sobre piedra negra',
+    imageWidth: 896,
+    imageHeight: 1120,
+    facts: [
+      { label: 'Capacidad', value: 'Hasta 1.000 páginas' },
+      { label: 'Respaldo', value: 'Cita por página exacta' },
+      { label: 'Aislamiento', value: 'Separado por expediente' },
+    ],
     modal: {
-      targetsLine: 'Expedientes · Contratos · Lectura privada',
+      targetsLine: 'Expedientes, contratos y anexos escaneados',
       whatProtects:
-        'Expedientes judiciales, contratos corporativos, anexos escaneados y documentos reservados de firmas y áreas jurídicas.',
+        'Expedientes judiciales, contratos corporativos, anexos escaneados y documentos reservados de áreas jurídicas.',
       practices: [
         {
           title: 'Citas exactas por página',
           detail:
-            'Respuestas respaldadas por documento y número de página, con abstención segura cuando un dato no existe.',
+            'Respuestas respaldadas por documento y número de página, con abstención cuando un dato no consta.',
         },
         {
-          title: 'Permisos y aislamiento total',
+          title: 'Aislamiento por expediente',
           detail:
-            'Control estricto por usuario y búsqueda transversal en el despacho sin mezclar ni filtrar casos entre clientes.',
+            'Control estricto por usuario y búsqueda interna sin mezclar información entre clientes.',
         },
         {
-          title: 'Cronología y documentos largos',
+          title: 'Cronología automática',
           detail:
-            'Construcción automática de línea de tiempo del caso y lectura privada de documentos de hasta 1.000 páginas.',
+            'Construye la línea de tiempo del caso en documentos de hasta 1.000 páginas.',
         },
       ],
       deliverable:
-        'Dossier del expediente en PDF con trazabilidad de permisos y firma única que certifica ante terceros que nunca fue alterado.',
-      trustNote: 'Citas exactas por página · 0 retención',
+        'Dossier del expediente en PDF con trazabilidad y firma digital que certifica su integridad.',
+      trustNote: 'Abstención segura cuando un dato no existe',
     },
   },
 ];
 
-// TODO: Verificar afirmaciones "0 bytes" y "cero filtraciones" contra la arquitectura de backend antes de lanzamiento comercial.
+// TODO: verificar contra backend ("0 bytes" y "cero retención") antes de lanzamiento comercial.
 export const DRIVE_PRIVACY_MODES = [
   {
     id: 'cloud',
     label: 'En la nube',
-    headline: 'Operando en minutos.',
+    headline: 'Opera en minutos con entorno aislado.',
     description:
-      'Entorno aislado por organización, consumo predecible y cero retención de tus archivos originales.',
+      'Cada organización corre en un espacio separado, con consumo predecible y cero retención de los archivos originales.',
   },
   {
     id: 'private',
     label: 'En tu empresa',
     headline: 'Ningún dato sale de tu red.',
     description:
-      'Instalado en tus propios servidores con inteligencia artificial privada local, ideal para despachos y sectores regulados.',
+      'Despliega Omega dentro de tus propios servidores con modelos locales privados para despachos y sectores regulados.',
   },
 ];
 
+// TODO: verificar contra backend ("0 bytes" y "cero retención") antes de lanzamiento comercial.
 export const PRIVACY_SPECS = [
   { value: '0 bytes', label: 'Retención en disco' },
-  { value: 'Sello digital', label: 'Informes inalterables' },
-  { value: '24/7', label: 'Control y trazabilidad' },
+  { value: 'Cero retención', label: 'Descarte tras el análisis' },
+  { value: 'Sello digital', label: 'Integridad verificable' },
 ];
 
 export const PROFILE_ACCESS_NOTES = {
-  GENERAL: 'La cuenta individual General incluye acceso gratuito permanente.',
+  GENERAL: 'El espacio General incluye acceso gratuito permanente.',
   DEVELOPER: 'El espacio Desarrollo requiere plan Pro o Enterprise.',
   LEGAL: 'El espacio Legal requiere plan Pro o Enterprise.',
 };
@@ -283,16 +210,16 @@ export const LANDING_FAQ = [
     a: 'Nunca se generan cobros sorpresa ni recargas automáticas. Puedes esperar a la renovación mensual o comprar un paquete adicional de 200 créditos por $29.900 COP con 12 meses de vigencia.',
   },
   {
-    q: '¿Mis archivos o documentos privados quedan guardados en OMEGA?',
-    a: 'No. Los archivos, respaldos de teléfonos y enlaces revisados se descartan automáticamente al terminar el diagnóstico. Solo conservas tus resultados e informes si decides guardarlos.',
+    q: '¿Mis archivos o documentos quedan guardados en Omega?',
+    a: 'No. Los archivos, respaldos de teléfonos y enlaces revisados se descartan al terminar el diagnóstico. Solo conservas tus resultados si decides guardarlos.',
   },
   {
     q: '¿Descargar informes en PDF tiene algún costo adicional?',
-    a: 'No. Generar y descargar reportes profesionales desde revisiones ya hechas cuesta 0 créditos e incluye un sello digital único para comprobar que no fueron alterados.',
+    a: 'No. Generar y descargar reportes desde revisiones ya hechas cuesta 0 créditos e incluye un sello digital único para comprobar su integridad.',
   },
   {
     q: '¿Puedo cancelar o cambiar mi suscripción cuando quiera?',
-    a: 'Sí. Si cancelas la renovación conservas el acceso y los créditos restantes hasta finalizar el período que ya pagaste, sin permanencias ni penalidades.',
+    a: 'Sí. Si cancelas la renovación conservas el acceso y los créditos restantes hasta finalizar el período pagado, sin penalidades.',
   },
 ];
 
@@ -301,7 +228,7 @@ export const PILOT_SUMMARY_TEXT = [
   'Plan Enterprise: $299.900 COP/mes o $2.999.000 COP/año (ahorro de 2 meses)',
   'Capacidad inicial: 5 puestos de equipo · 25 dispositivos · 3.000 créditos mensuales',
   'Espacios incluidos: General (equipos y celulares), Desarrollo (código y librerías) y Legal (expedientes)',
-  'Despliegue: Nube aislada de OMEGA o instalación privada dentro de tu empresa',
+  'Despliegue: Nube aislada o instalación privada dentro de tu empresa',
 ].join('\n');
 
 export function formatCop(amount) {
@@ -318,21 +245,21 @@ export function getPlansForProfile(profileId, billingCycle) {
     {
       id: 'FREE',
       name: 'Gratis',
-      tagline: 'Para explorar OMEGA en tu equipo personal.',
+      tagline: 'Para explorar Omega en tu equipo personal.',
       priceMonthly: 0,
       priceAnnual: null,
       displayPrice: '$0',
+      numericPrice: 0,
       unitLabel: '/mes',
       subtext:
         profileId === 'GENERAL'
-          ? 'COP · 30 créditos de bienvenida · sin tarjeta'
-          : `COP · actualiza a Pro para usar ${spaceLabel}`,
+          ? '30 créditos de bienvenida al crear tu cuenta'
+          : `Actualiza a Pro para usar ${spaceLabel}`,
       featured: false,
-      ctaLabel: 'Empezar gratis',
+      ctaLabel: 'Crear cuenta gratis',
       ctaAction: 'register',
-      ctaVariant: 'glass',
+      ctaVariant: 'secondary',
       features: [
-        '30 créditos de bienvenida por única vez',
         '1 usuario y 1 dispositivo vinculado',
         'Revisión de computador y enlaces sospechosos',
         'Diagnóstico de celulares con tus créditos',
@@ -346,10 +273,11 @@ export function getPlansForProfile(profileId, billingCycle) {
       priceMonthly: 59900,
       priceAnnual: 599000,
       displayPrice: isAnnual ? formatCop(599000) : formatCop(59900),
+      numericPrice: isAnnual ? 599000 : 59900,
       unitLabel: isAnnual ? '/año' : '/mes',
       subtext: isAnnual
-        ? 'COP · equivale a $49.917/mes · ahorras 2 meses'
-        : 'COP · o $599.000/año',
+        ? 'COP, equivale a $49.917/mes (ahorras 2 meses)'
+        : 'COP o $599.000 al año',
       featured: true,
       ctaLabel: 'Elegir Pro',
       ctaAction: 'subscribe',
@@ -357,9 +285,7 @@ export function getPlansForProfile(profileId, billingCycle) {
       features: [
         '500 créditos mensuales incluidos',
         '1 puesto y hasta 5 dispositivos vinculados',
-        'Acceso completo a tu espacio elegido',
         'Informes PDF con sello digital ilimitados',
-        'Recargas de 200 créditos por $29.900 COP',
       ],
     },
     {
@@ -369,20 +295,19 @@ export function getPlansForProfile(profileId, billingCycle) {
       priceMonthly: 299900,
       priceAnnual: 2999000,
       displayPrice: isAnnual ? formatCop(2999000) : formatCop(299900),
+      numericPrice: isAnnual ? 2999000 : 299900,
       unitLabel: isAnnual ? '/año' : '/mes',
       subtext: isAnnual
-        ? 'COP · equivale a $249.917/mes · ahorras 2 meses'
-        : 'COP · facturación corporativa disponible',
+        ? 'COP, equivale a $249.917/mes (ahorras 2 meses)'
+        : 'COP, facturación corporativa disponible',
       featured: false,
-      ctaLabel: 'Hablar con ventas',
+      ctaLabel: 'Solicitar piloto',
       ctaAction: 'pilot',
-      ctaVariant: 'light',
+      ctaVariant: 'secondary',
       features: [
         '3.000 créditos mensuales compartidos',
         '5 puestos de equipo y 25 dispositivos',
-        'Gestión de permisos y auditoría central',
         'Opción de instalación privada en tu empresa',
-        'Piloto guiado y soporte prioritario',
       ],
     },
   ];
