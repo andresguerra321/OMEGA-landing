@@ -36,7 +36,7 @@ export function DriveModePrivacy() {
       id="privacidad"
       ref={sectionRef}
       data-drive-mode={driveMode}
-      className="relative py-24 flex items-center overflow-hidden bg-[#05070B] border-t border-white/[0.06]"
+      className="relative py-12 sm:py-16 flex items-center overflow-hidden bg-[#05070B] border-t border-white/[0.06]"
     >
       {/* Plano medio: Foto panorámica con parallax lento */}
       <motion.div
@@ -105,7 +105,7 @@ export function DriveModePrivacy() {
         </div>
 
         {/* Bloque de texto con altura reservada para evitar saltos de layout */}
-        <div className="mt-8 max-w-xl min-h-[112px]">
+        <div className="mt-6 max-w-xl min-h-[88px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeMode.id}

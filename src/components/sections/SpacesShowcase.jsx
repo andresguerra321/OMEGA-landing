@@ -42,10 +42,10 @@ export function SpacesShowcase({ onOpenSpace }) {
     <section
       id="espacios"
       aria-label="Espacios de análisis"
-      className="relative bg-[#05070B] py-24 px-6 border-t border-white/[0.06]"
+      className="relative bg-[#05070B] py-12 sm:py-16 px-6 border-t border-white/[0.06]"
     >
       <div className="max-w-6xl mx-auto">
-        <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[64px] font-semibold tracking-[-0.04em] leading-[1.04] text-[#F8FAFC] mb-8">
+        <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[64px] font-semibold tracking-[-0.04em] leading-[1.04] text-[#F8FAFC] mb-6">
           Un espacio para cada riesgo.
         </h2>
 
@@ -95,7 +95,7 @@ export function SpacesShowcase({ onOpenSpace }) {
             id={`space-panel-${activeSpace.id}`}
             role="tabpanel"
             aria-labelledby={`space-tab-${activeSpace.id}`}
-            className="relative min-h-[460px] sm:min-h-[520px] flex flex-col justify-end overflow-hidden"
+            className="relative min-h-[320px] sm:min-h-[360px] flex flex-col justify-end overflow-hidden"
           >
             <AnimatePresence mode="sync">
               <motion.div

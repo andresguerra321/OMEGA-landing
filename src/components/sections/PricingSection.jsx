@@ -75,7 +75,7 @@ export function PricingSection({
   return (
     <section
       id="planes"
-      className="relative py-24 px-6 bg-[#05070B] border-t border-white/[0.06] overflow-hidden"
+      className="relative py-12 sm:py-16 px-6 bg-[#05070B] border-t border-white/[0.06] overflow-hidden"
     >
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-8">
@@ -178,7 +178,7 @@ export function PricingSection({
               <article
                 key={plan.id}
                 data-preselected={isPreselected ? 'true' : 'false'}
-                className={`relative rounded-3xl p-8 flex flex-col bg-[#0B101B] border shadow-[0_24px_64px_-16px_rgba(0,0,0,0.75)] ${
+                className={`relative rounded-3xl p-6 sm:p-7 flex flex-col bg-[#0B101B] border shadow-[0_24px_64px_-16px_rgba(0,0,0,0.75)] ${
                   isPreselected && !isPro
                     ? 'border-[#2F6FED]/60'
                     : 'border-white/[0.08]'
@@ -212,11 +212,11 @@ export function PricingSection({
                     )}
                   </div>
 
-                  <p className="mt-2 text-[15px] text-[#94A3B8] min-h-[44px]">
+                  <p className="mt-2 text-[15px] text-[#94A3B8]">
                     {plan.tagline}
                   </p>
 
-                  <div className="mt-6 pb-6 border-b border-white/[0.08]">
+                  <div className="mt-4 pb-4 border-b border-white/[0.08]">
                     <div className="flex items-baseline gap-1.5">
                       <span className="font-display text-[40px] font-semibold tracking-[-0.04em] text-[#F8FAFC] tabular-nums">
                         <AnimatedCopPrice
@@ -229,7 +229,7 @@ export function PricingSection({
                     <p className="mt-1.5 text-[14px] text-[#94A3B8]">{plan.subtext}</p>
                   </div>
 
-                  <ul className="mt-6 space-y-3 flex-1">
+                  <ul className="mt-4 space-y-2 flex-1">
                     {plan.features.map((feature) => (
                       <li
                         key={feature}
@@ -254,7 +254,7 @@ export function PricingSection({
                         onStartApp(plan.ctaAction === 'register' ? 'register' : 'login');
                       }
                     }}
-                    className={`mt-8 w-full min-h-[44px] rounded-2xl px-5 text-[15px] font-medium transition-transform duration-150 active:scale-[0.98] cursor-pointer ${
+                    className={`mt-6 w-full min-h-[44px] rounded-2xl px-5 text-[15px] font-medium transition-transform duration-150 active:scale-[0.98] cursor-pointer ${
                       isPro
                         ? 'bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] shadow-[0_0_32px_rgba(47,111,237,0.38),inset_0_1px_0_rgba(255,255,255,0.22)]'
                         : 'bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] text-[#F8FAFC]'
@@ -269,8 +269,8 @@ export function PricingSection({
         </div>
 
         {/* FAQ en acordeón con animación de altura (máx. 4 preguntas) */}
-        <div className="mt-24 max-w-3xl mx-auto">
-          <h3 className="font-display text-[24px] sm:text-[40px] font-semibold tracking-[-0.04em] text-[#F8FAFC] mb-8 text-center">
+        <div className="mt-12 max-w-3xl mx-auto">
+          <h3 className="font-display text-[24px] sm:text-[40px] font-semibold tracking-[-0.04em] text-[#F8FAFC] mb-6 text-center">
             Preguntas frecuentes
           </h3>
 

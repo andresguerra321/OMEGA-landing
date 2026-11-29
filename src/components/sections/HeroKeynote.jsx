@@ -24,7 +24,7 @@ export function HeroKeynote({ onStartFree, onViewSample }) {
     <section
       id="plataforma"
       ref={sectionRef}
-      className="relative min-h-[100svh] flex flex-col justify-between bg-[#05070B] overflow-hidden pt-28 sm:pt-32 pb-0"
+      className="relative min-h-[700px] lg:min-h-[780px] flex flex-col justify-between bg-[#05070B] overflow-hidden pt-24 sm:pt-28 pb-0"
     >
       {/* Plano medio: Eclipse monumental (~1100 px) desplazado parcialmente fuera de pantalla a la derecha */}
       <motion.div

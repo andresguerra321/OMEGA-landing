@@ -70,7 +70,7 @@ export function DeclarationReveal() {
       id="declaracion"
       ref={sectionRef}
       aria-label="Declaración de producto"
-      className="relative bg-[#05070B] py-24 px-6 border-t border-white/[0.06]"
+      className="relative bg-[#05070B] py-12 sm:py-16 px-6 border-t border-white/[0.06]"
     >
       <div className="max-w-6xl mx-auto">
         <h2 className="font-display text-[32px] sm:text-[48px] lg:text-[64px] font-semibold tracking-[-0.04em] leading-[1.04] max-w-4xl">

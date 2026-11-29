@@ -21,7 +21,7 @@ export function FinalKeynote({ onStartFree }) {
     <section
       ref={sectionRef}
       aria-label="Cierre"
-      className="relative min-h-[68vh] flex flex-col items-center justify-center py-24 px-6 bg-[#05070B] border-t border-white/[0.06] overflow-hidden"
+      className="relative min-h-[340px] sm:min-h-[380px] flex flex-col items-center justify-center py-12 sm:py-16 px-6 bg-[#05070B] border-t border-white/[0.06] overflow-hidden"
     >
       {/* Eclipse subiendo desde el borde inferior, iluminado desde arriba a la derecha */}
       <motion.div

@@ -6,7 +6,7 @@ import { LANDING_SECTIONS } from '../../data/catalog';
  */
 export function Footer({ onOpenLegalApp }) {
   return (
-    <footer className="border-t border-white/[0.08] px-6 py-12 bg-[#05070B]">
+    <footer className="border-t border-white/[0.08] px-6 py-8 sm:py-10 bg-[#05070B]">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <div className="space-y-3">
           <OmegaBrandMark />
