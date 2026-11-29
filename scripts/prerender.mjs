@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core';
+import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -22,20 +23,6 @@ const MIME_TYPES = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
-function resolveBrowserExecutable() {
-  if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
-    return process.env.CHROME_PATH;
-  }
-  const candidates = [
-    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-    '/usr/bin/google-chrome',
-    '/usr/bin/chromium',
-    '/usr/bin/chromium-browser',
-  ];
-  return candidates.find((p) => fs.existsSync(p));
-}
-
 function startStaticServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
@@ -58,16 +45,38 @@ function startStaticServer() {
   });
 }
 
+async function launchBrowserWithFallback() {
+  const customPath = process.env.CHROME_PATH;
+  const launchOpts = {
+    ...(customPath && fs.existsSync(customPath) ? { executablePath: customPath } : {}),
+    headless: true,
+  };
+
+  try {
+    return await chromium.launch(launchOpts);
+  } catch {
+    console.warn('[prerender] No se encontró navegador local; intentando instalar Chromium de playwright-core...');
+    try {
+      execSync('npx playwright install chromium', { stdio: 'inherit' });
+      return await chromium.launch({ headless: true });
+    } catch (installErr) {
+      console.warn(
+        `[prerender] Aviso: no se pudo iniciar ni instalar Chromium (${installErr?.message || installErr}). Se conserva dist/index.html sin prerender.`,
+      );
+      return null;
+    }
+  }
+}
+
+const browser = await launchBrowserWithFallback();
+if (!browser) {
+  process.exit(0);
+}
+
 const { server, port } = await startStaticServer();
-const executablePath = resolveBrowserExecutable();
-const browser = await chromium.launch({
-  ...(executablePath ? { executablePath } : {}),
-  headless: true,
-});
 
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  // Emulate reduced-motion so animations start in their final readable state for prerendered HTML
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
   await page.waitForSelector('h1');
@@ -93,7 +102,10 @@ try {
   }
 
   const distHtml = fs.readFileSync(INDEX_PATH, 'utf8');
-  const updatedHtml = distHtml.replace('<div id="root"></div>', `<div id="root">${audit.html}</div>`);
+  const updatedHtml = distHtml.replace(
+    '<div id="root"></div>',
+    `<div id="root" data-prerendered="true">${audit.html}</div>`,
+  );
   fs.writeFileSync(INDEX_PATH, updatedHtml, 'utf8');
 
   console.log(
