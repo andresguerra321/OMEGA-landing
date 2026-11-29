@@ -5,9 +5,9 @@ import { HERO_CONTENT, WHATSAPP_MESSAGES, whatsappLink } from '../../data/catalo
 const EASE_OUT = [0.22, 1, 0.36, 1];
 
 /**
- * Bloque 1: Hero monumental.
- * Eclipse de ~1100 px desplazado a la derecha con tratamiento luminoso de limbo superior derecho,
- * secuencia de carga única, respiración 8 s y panel de producto (máx. 760 px) anclado a la izquierda con fade inferior.
+ * Bloque 1: Hero.
+ * Esfera obsidiana de vidrio esculpido en Tailwind CSS con estelas cobalto fluidas detrás,
+ * destello especular en el borde, emblema blanco Ω y panel de producto (máx. 760 px) abajo.
  */
 export function HeroKeynote({ onViewSample }) {
   const sectionRef = useRef(null);
@@ -22,7 +22,7 @@ export function HeroKeynote({ onViewSample }) {
     offset: ['start start', 'end start'],
   });
 
-  const eclipseParallaxY = useTransform(scrollYProgress, [0, 1], [0, 72]);
+  const sphereParallaxY = useTransform(scrollYProgress, [0, 1], [0, 56]);
 
   return (
     <section
@@ -30,85 +30,103 @@ export function HeroKeynote({ onViewSample }) {
       ref={sectionRef}
       className="relative min-h-[700px] lg:min-h-[780px] flex flex-col justify-between bg-[#05070B] overflow-hidden pt-24 sm:pt-28 pb-0"
     >
-      {/* Plano medio: Eclipse monumental (~1100 px) desplazado parcialmente fuera de pantalla a la derecha */}
+      {/* Plano medio: estelas cobalto fluidas + esfera de vidrio esculpido */}
       <motion.div
         aria-hidden="true"
-        style={reducedMotion ? undefined : { y: eclipseParallaxY }}
-        className="pointer-events-none absolute -top-[160px] right-[-520px] sm:right-[-360px] lg:right-[-220px] w-[1100px] h-[1100px] select-none"
+        style={reducedMotion ? undefined : { y: sphereParallaxY }}
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none"
       >
         <motion.div
           initial={skipEntrance ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="relative w-full h-full"
+          className="relative w-full h-full max-w-6xl mx-auto"
         >
-          <div className="omega-eclipse-breathe relative w-full h-full">
-            {/* Halo atmosférico cobalto */}
+          {/* Estelas atmosféricas azules detrás de la esfera */}
+          <div className="hidden md:block absolute right-[-8%] top-[6%] w-[720px] h-[520px]">
             <div
-              className="absolute -inset-16 rounded-full"
+              className="omega-eclipse-breathe absolute inset-0 rounded-full blur-3xl opacity-80"
               style={{
                 background:
-                  'radial-gradient(circle at 68% 18%, rgba(47, 111, 237, 0.34) 0%, rgba(47, 111, 237, 0.12) 38%, rgba(5, 7, 11, 0) 68%)',
+                  'radial-gradient(ellipse 65% 45% at 62% 48%, rgba(47, 111, 237, 0.28) 0%, rgba(47, 111, 237, 0.08) 52%, transparent 78%)',
+                transform: 'rotate(-18deg)',
               }}
             />
-            {/* Cuerpo obsidiana del eclipse con brillo interior en el limbo */}
             <div
-              className="absolute inset-0 rounded-full"
+              className="omega-aura-spin absolute inset-12 rounded-full blur-2xl opacity-55"
               style={{
                 background:
-                  'radial-gradient(circle at 68% 16%, rgba(47, 111, 237, 0.26) 0%, rgba(11, 16, 27, 0.94) 44%, #05070B 78%)',
-                boxShadow:
-                  '0 0 140px rgba(47, 111, 237, 0.32), inset 16px 0 44px rgba(47, 111, 237, 0.18), inset -12px 10px 42px rgba(147, 197, 253, 0.28), inset 0 -24px 60px rgba(2, 4, 8, 0.96)',
+                  'conic-gradient(from 40deg, transparent 0deg, rgba(96, 165, 250, 0.26) 45deg, transparent 110deg, rgba(47, 111, 237, 0.22) 210deg, transparent 275deg, transparent 360deg)',
               }}
             />
-            {/* Borde luminoso del eclipse */}
+          </div>
+
+          {/* Esfera de vidrio obsidiana con aro luminoso cobalto */}
+          <div className="hidden md:flex absolute right-[4%] lg:right-[6%] top-[18%] w-[320px] h-[320px] lg:w-[370px] lg:h-[370px] items-center justify-center">
+            {/* Aura exterior cobalto */}
             <div
-              className="absolute inset-0 rounded-full border-[1.5px] border-[rgba(147,197,253,0.48)]"
+              className="omega-eclipse-breathe absolute -inset-10 rounded-full"
               style={{
-                maskImage:
-                  'linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 45%, transparent 78%)',
-                WebkitMaskImage:
-                  'linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 45%, transparent 78%)',
+                background:
+                  'radial-gradient(circle, rgba(47, 111, 237, 0.34) 0%, rgba(47, 111, 237, 0.12) 46%, rgba(5, 7, 11, 0) 72%)',
               }}
             />
 
-            {/* Círculo interior con aura azul en movimiento alrededor del emblema blanco Ω */}
-            <div className="hidden md:flex absolute inset-0 items-center justify-center pr-28 pb-16">
-              <div className="relative flex items-center justify-center w-36 h-36 rounded-full">
-                {/* Aura azul suave detrás del círculo interior */}
-                <div
-                  className="absolute -inset-6 rounded-full"
-                  style={{
-                    background:
-                      'radial-gradient(circle, rgba(47, 111, 237, 0.36) 0%, rgba(47, 111, 237, 0.14) 48%, rgba(5, 7, 11, 0) 76%)',
-                  }}
-                />
-                {/* Aro azul en movimiento lento alrededor del círculo interior */}
-                <div className="omega-orb-ring-mask absolute inset-0 rounded-full overflow-hidden">
-                  <div
-                    className="omega-aura-spin absolute -inset-1/2"
-                    style={{
-                      background:
-                        'conic-gradient(from 0deg, transparent 0deg, rgba(47,111,237,0.9) 70deg, rgba(147,197,253,0.85) 110deg, rgba(47,111,237,0.3) 160deg, transparent 220deg, transparent 360deg)',
-                    }}
+            {/* Aro luminoso en rotación lenta alrededor de la esfera */}
+            <div className="omega-orb-ring-mask absolute -inset-[2px] rounded-full overflow-hidden">
+              <div
+                className="omega-aura-spin absolute -inset-1/2"
+                style={{
+                  background:
+                    'conic-gradient(from 210deg, rgba(47,111,237,0.4) 0deg, rgba(147,197,253,0.95) 55deg, rgba(255,255,255,0.85) 75deg, rgba(47,111,237,0.55) 120deg, rgba(47,111,237,0.18) 230deg, rgba(47,111,237,0.4) 360deg)',
+                }}
+              />
+            </div>
+
+            {/* Cuerpo de vidrio obsidiana */}
+            <div
+              className="relative w-full h-full rounded-full overflow-hidden border border-[rgba(147,197,253,0.48)]"
+              style={{
+                background:
+                  'radial-gradient(circle at 65% 24%, rgba(47, 111, 237, 0.24) 0%, rgba(11, 16, 27, 0.94) 48%, #05070B 82%)',
+                boxShadow:
+                  '0 0 80px rgba(47, 111, 237, 0.38), inset 0 0 36px rgba(47, 111, 237, 0.32), inset 0 -24px 48px rgba(2, 4, 8, 0.95)',
+              }}
+            >
+              {/* Reflejo especular superior de domo de vidrio */}
+              <div
+                className="absolute inset-x-8 top-4 h-1/2 rounded-full opacity-60"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(147, 197, 253, 0.06) 45%, transparent 100%)',
+                }}
+              />
+
+              {/* Destello puntual en el borde superior izquierdo */}
+              <div
+                className="absolute top-[11%] left-[15%] w-6 h-6 rounded-full blur-[3px]"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(147,197,253,0.45) 45%, transparent 75%)',
+                }}
+              />
+
+              {/* Emblema blanco Ω centrado */}
+              <div className="relative z-10 w-full h-full flex items-center justify-center">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-16 h-16 text-[#FFFFFF] drop-shadow-[0_0_24px_rgba(147,197,253,0.75)]"
+                >
+                  <path
+                    d="M5 18.5H9.2V16.2C7.4 14.9 6.3 12.9 6.3 10.6C6.3 7.3 8.85 4.8 12 4.8C15.15 4.8 17.7 7.3 17.7 10.6C17.7 12.9 16.6 14.9 14.8 16.2V18.5H19"
+                    stroke="currentColor"
+                    strokeWidth={1.9}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   />
-                </div>
-                <div className="relative z-10 flex items-center justify-center w-[138px] h-[138px] rounded-full bg-[#05070B]/85 border border-white/[0.08]">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-12 h-12 text-[#FFFFFF] drop-shadow-[0_0_20px_rgba(47,111,237,0.55)]"
-                  >
-                    <path
-                      d="M5 18.5H9.2V16.2C7.4 14.9 6.3 12.9 6.3 10.6C6.3 7.3 8.85 4.8 12 4.8C15.15 4.8 17.7 7.3 17.7 10.6C17.7 12.9 16.6 14.9 14.8 16.2V18.5H19"
-                      stroke="currentColor"
-                      strokeWidth={1.85}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
+                </svg>
               </div>
             </div>
           </div>
@@ -117,7 +135,7 @@ export function HeroKeynote({ onViewSample }) {
 
       {/* Contenido principal alineado a la izquierda */}
       <div className="relative z-10 max-w-6xl mx-auto w-full px-6 flex-1 flex flex-col justify-center py-8">
-        <div className="max-w-4xl">
+        <div className="max-w-3xl">
           <h1 className="font-display text-[40px] sm:text-[64px] lg:text-[96px] font-semibold tracking-[-0.04em] leading-[0.98] text-[#F8FAFC]">
             {HERO_CONTENT.headlineLines.map((line, index) => (
               <span key={line} className="block overflow-hidden">
@@ -186,7 +204,8 @@ export function HeroKeynote({ onViewSample }) {
         <div
           className="omega-glass w-full max-w-[760px] rounded-t-3xl border-b-0 overflow-hidden pb-2"
           style={{
-            maskImage: 'linear-gradient(180deg, #000 0%, #000 84%, rgba(0,0,0,0.45) 95%, transparent 100%)',
+            maskImage:
+              'linear-gradient(180deg, #000 0%, #000 84%, rgba(0,0,0,0.45) 95%, transparent 100%)',
             WebkitMaskImage:
               'linear-gradient(180deg, #000 0%, #000 84%, rgba(0,0,0,0.45) 95%, transparent 100%)',
           }}
