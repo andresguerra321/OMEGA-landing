@@ -1,18 +1,63 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, ChevronDown } from 'lucide-react';
 import {
   EDITORIAL_SPACES,
   LANDING_FAQ,
   PROFILE_ACCESS_NOTES,
+  formatCop,
   getPlansForProfile,
 } from '../../data/catalog';
-import { SpecularCard } from '../SpecularCard';
 
 const PILL_SPRING = { type: 'spring', stiffness: 420, damping: 36, mass: 0.8 };
+const EASE_OUT = [0.22, 1, 0.36, 1];
 
 /**
- * Capítulo 5A: Planes transparentes en COP con toggles de espacio y ciclo.
+ * Transición numérica suave en COP al alternar entre mensual y anual.
+ */
+function AnimatedCopPrice({ amount, reducedMotion }) {
+  const [displayAmount, setDisplayAmount] = useState(amount);
+  const prevAmountRef = useRef(amount);
+
+  useEffect(() => {
+    const from = prevAmountRef.current;
+    prevAmountRef.current = amount;
+
+    if (
+      reducedMotion ||
+      from === amount ||
+      typeof window === 'undefined' ||
+      typeof window.requestAnimationFrame !== 'function'
+    ) {
+      setDisplayAmount(amount);
+      return undefined;
+    }
+
+    const duration = 260;
+    const startTime = performance.now();
+    let frameId = 0;
+
+    const tick = (now) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplayAmount(Math.round(from + (amount - from) * eased));
+      if (t < 1) {
+        frameId = window.requestAnimationFrame(tick);
+      } else {
+        setDisplayAmount(amount);
+      }
+    };
+
+    frameId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [amount, reducedMotion]);
+
+  return <span className="tabular-nums">{formatCop(displayAmount)}</span>;
+}
+
+/**
+ * Bloque 6: Planes (Gratis / Pro destacado / Enterprise) + FAQ en acordeón.
+ * Borde conic-gradient animado (6 s, único uso) en el plan Pro.
  */
 export function PricingSection({
   pricingProfile,
@@ -22,25 +67,31 @@ export function PricingSection({
 }) {
   const [billingCycle, setBillingCycle] = useState('monthly');
   const [openFaq, setOpenFaq] = useState(0);
+  const reducedMotion = Boolean(useReducedMotion());
 
   const plans = getPlansForProfile(pricingProfile, billingCycle);
+  const recommendedPlanId = pricingProfile === 'GENERAL' ? 'FREE' : 'PRO';
 
   return (
-    <section id="planes" className="relative py-32 md:py-44 px-6 bg-[#05070B] overflow-hidden">
+    <section
+      id="planes"
+      className="relative py-24 px-6 bg-[#05070B] border-t border-white/[0.06] overflow-hidden"
+    >
       <div className="relative z-10 max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#F8FAFC] text-balance">
-            Planes simples.
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[64px] font-semibold tracking-[-0.04em] leading-[1.04] text-[#F8FAFC]">
+            Planes claros en COP.
           </h2>
-          <p className="text-base text-[#94A3B8] mt-3">
-            Empieza gratis y escala cuando tu equipo lo necesite. Precios en COP.
+          <p className="mt-4 text-[17px] text-[#94A3B8]">
+            Empieza gratis y escala cuando tu equipo lo necesite.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            {/* Filtro por espacio */}
             <div
               role="group"
               aria-label="Filtrar planes por espacio"
-              className="omega-debossed inline-flex rounded-full p-1"
+              className="omega-debossed inline-flex rounded-2xl p-1"
             >
               {EDITORIAL_SPACES.map((space) => {
                 const active = pricingProfile === space.id;
@@ -49,15 +100,15 @@ export function PricingSection({
                     key={space.id}
                     type="button"
                     onClick={() => onChangeProfile(space.id)}
-                    className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
-                      active ? 'text-white' : 'text-[#94A3B8] hover:text-white'
+                    className={`relative min-h-[44px] rounded-2xl px-4 py-2 text-[14px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer ${
+                      active ? 'text-[#F8FAFC]' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                     }`}
                   >
                     {active && (
                       <motion.div
                         layoutId="pricing-space-pill"
-                        transition={PILL_SPRING}
-                        className="omega-sculpted absolute inset-0 rounded-full"
+                        transition={reducedMotion ? { duration: 0 } : PILL_SPRING}
+                        className="omega-sculpted absolute inset-0 rounded-2xl"
                       />
                     )}
                     <span className="relative z-10">{space.label}</span>
@@ -66,168 +117,165 @@ export function PricingSection({
               })}
             </div>
 
+            {/* Toggle Mensual / Anual */}
             <div
               role="group"
               aria-label="Frecuencia de facturación"
-              className="omega-debossed inline-flex rounded-full p-1"
+              className="omega-debossed inline-flex rounded-2xl p-1"
             >
               <button
                 type="button"
                 onClick={() => setBillingCycle('monthly')}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
+                className={`relative min-h-[44px] rounded-2xl px-4 py-2 text-[14px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer ${
                   billingCycle === 'monthly'
-                    ? 'text-white'
-                    : 'text-[#94A3B8] hover:text-white'
+                    ? 'text-[#F8FAFC]'
+                    : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
               >
                 {billingCycle === 'monthly' && (
                   <motion.div
                     layoutId="pricing-cycle-pill"
-                    transition={PILL_SPRING}
-                    className="omega-sculpted absolute inset-0 rounded-full"
+                    transition={reducedMotion ? { duration: 0 } : PILL_SPRING}
+                    className="omega-sculpted absolute inset-0 rounded-2xl"
                   />
                 )}
                 <span className="relative z-10">Mensual</span>
               </button>
+
               <button
                 type="button"
                 onClick={() => setBillingCycle('annual')}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] inline-flex items-center gap-1.5 ${
+                className={`relative min-h-[44px] rounded-2xl px-4 py-2 text-[14px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer ${
                   billingCycle === 'annual'
-                    ? 'text-white'
-                    : 'text-[#94A3B8] hover:text-white'
+                    ? 'text-[#F8FAFC]'
+                    : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
               >
                 {billingCycle === 'annual' && (
                   <motion.div
                     layoutId="pricing-cycle-pill"
-                    transition={PILL_SPRING}
-                    className="omega-sculpted absolute inset-0 rounded-full"
+                    transition={reducedMotion ? { duration: 0 } : PILL_SPRING}
+                    className="omega-sculpted absolute inset-0 rounded-2xl"
                   />
                 )}
-                <span className="relative z-10">Anual</span>
-                <span className="relative z-10 text-[#60A5FA] bg-[#2F6FED]/15 px-2 py-0.5 rounded-full text-[11px] tabular-nums">
-                  -17%
-                </span>
+                <span className="relative z-10">Anual (-17%)</span>
               </button>
             </div>
           </div>
 
-          <p className="mt-3 text-xs text-[#64748B]">
+          <p className="mt-4 text-[14px] text-[#94A3B8]">
             {PROFILE_ACCESS_NOTES[pricingProfile]}
           </p>
         </div>
 
+        {/* 3 tarjetas idénticas en radio, borde base y padding */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {plans.map((plan) => {
-            const isFeatured = plan.featured;
-            const ctaClass =
-              plan.ctaVariant === 'primary'
-                ? 'bg-[#2F6FED] hover:bg-[#3B7BF2] text-white shadow-[0_0_24px_rgba(47,111,237,0.35)]'
-                : plan.ctaVariant === 'light'
-                  ? 'bg-[#F8FAFC] text-[#05070B] hover:bg-white'
-                  : 'bg-white/[0.05] hover:bg-white/[0.10] border border-white/[0.12] text-white';
-
-            const CardWrapper = isFeatured ? SpecularCard : 'article';
-            const cardProps = isFeatured
-              ? {
-                  as: 'article',
-                  className:
-                    'rounded-2xl p-7 flex flex-col !bg-[#0B1222]/85 !border-[#2F6FED]/45',
-                }
-              : {
-                  className: 'relative rounded-2xl p-7 flex flex-col omega-glass',
-                };
+            const isPro = plan.id === 'PRO';
+            const isPreselected = plan.id === recommendedPlanId;
 
             return (
-              <CardWrapper key={plan.id} {...cardProps}>
-                {isFeatured && (
-                  <>
+              <article
+                key={plan.id}
+                data-preselected={isPreselected ? 'true' : 'false'}
+                className={`relative rounded-3xl p-8 flex flex-col bg-[#0B101B] border shadow-[0_24px_64px_-16px_rgba(0,0,0,0.75)] ${
+                  isPreselected && !isPro
+                    ? 'border-[#2F6FED]/60'
+                    : 'border-white/[0.08]'
+                }`}
+              >
+                {/* Único uso de conic-gradient animado (6 s) en el borde del plan Pro */}
+                {isPro && (
+                  <div
+                    aria-hidden="true"
+                    className="omega-orb-ring-mask pointer-events-none absolute inset-0 rounded-3xl overflow-hidden"
+                  >
                     <div
-                      aria-hidden="true"
-                      className="omega-orb-ring-mask pointer-events-none absolute inset-0 rounded-2xl overflow-hidden"
-                    >
-                      <div
-                        className="omega-orb-spin absolute -inset-1/2"
-                        style={{
-                          background:
-                            'conic-gradient(from 0deg, transparent 0deg, rgba(47,111,237,0.2) 110deg, rgba(147,197,253,0.75) 165deg, rgba(47,111,237,0.2) 220deg, transparent 360deg)',
-                        }}
-                      />
-                    </div>
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-32 opacity-[0.18]"
+                      className="omega-orb-spin absolute -inset-1/2"
                       style={{
                         background:
-                          'radial-gradient(ellipse 75% 85% at 50% 0%, #2F6FED 0%, rgba(47, 111, 237, 0) 75%)',
+                          'conic-gradient(from 0deg, transparent 0deg, rgba(47,111,237,0.85) 60deg, rgba(248,250,252,0.4) 95deg, transparent 140deg, transparent 360deg)',
                       }}
                     />
-                  </>
+                  </div>
                 )}
 
-                <div className="relative z-10 flex items-center justify-between gap-2">
-                  <h3 className="font-display text-lg font-medium text-white text-balance">
-                    {plan.name}
-                  </h3>
-                  {plan.badge && (
-                    <span className="bg-[#2F6FED]/15 text-[#60A5FA] border border-[#2F6FED]/30 text-[11px] font-medium px-2.5 py-0.5 rounded-full">
-                      {plan.badge}
-                    </span>
-                  )}
+                <div className="relative z-10 flex flex-col flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-[24px] font-semibold tracking-[-0.03em] text-[#F8FAFC]">
+                      {plan.name}
+                    </h3>
+                    {isPreselected && (
+                      <span className="text-[14px] font-medium text-[#2F6FED]">
+                        Para tu espacio
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="mt-2 text-[15px] text-[#94A3B8] min-h-[44px]">
+                    {plan.tagline}
+                  </p>
+
+                  <div className="mt-6 pb-6 border-b border-white/[0.08]">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="font-display text-[40px] font-semibold tracking-[-0.04em] text-[#F8FAFC] tabular-nums">
+                        <AnimatedCopPrice
+                          amount={plan.numericPrice}
+                          reducedMotion={reducedMotion}
+                        />
+                      </span>
+                      <span className="text-[15px] text-[#94A3B8]">{plan.unitLabel}</span>
+                    </div>
+                    <p className="mt-1.5 text-[14px] text-[#94A3B8]">{plan.subtext}</p>
+                  </div>
+
+                  <ul className="mt-6 space-y-3 flex-1">
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-3 text-[15px] text-[#F8FAFC]"
+                      >
+                        <Check
+                          className="w-4 h-4 text-[#2F6FED] shrink-0 mt-1"
+                          strokeWidth={2}
+                          aria-hidden="true"
+                        />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (plan.ctaAction === 'pilot') {
+                        onRequestPilot();
+                      } else {
+                        onStartApp(plan.ctaAction === 'register' ? 'register' : 'login');
+                      }
+                    }}
+                    className={`mt-8 w-full min-h-[44px] rounded-2xl px-5 text-[15px] font-medium transition-transform duration-150 active:scale-[0.98] cursor-pointer ${
+                      isPro
+                        ? 'bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] shadow-[0_0_32px_rgba(47,111,237,0.38),inset_0_1px_0_rgba(255,255,255,0.22)]'
+                        : 'bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] text-[#F8FAFC]'
+                    }`}
+                  >
+                    {plan.ctaLabel}
+                  </button>
                 </div>
-
-                <p className="relative z-10 mt-2 text-sm text-[#94A3B8]">{plan.tagline}</p>
-
-                <div className="relative z-10 mt-6 flex items-baseline gap-1.5">
-                  <span className="font-display text-4xl md:text-[42px] font-semibold tracking-[-0.03em] tabular-nums text-white">
-                    {plan.displayPrice}
-                  </span>
-                  <span className="text-sm text-[#94A3B8]">{plan.unitLabel}</span>
-                </div>
-                <p className="relative z-10 mt-1.5 text-xs text-[#64748B] tabular-nums">
-                  {plan.subtext}
-                </p>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (plan.ctaAction === 'pilot') {
-                      onRequestPilot();
-                    } else {
-                      onStartApp('register');
-                    }
-                  }}
-                  className={`relative z-10 mt-6 w-full h-11 rounded-xl font-medium text-sm inline-flex items-center justify-center transition-transform active:scale-[0.97] ${ctaClass}`}
-                >
-                  {plan.ctaLabel}
-                </button>
-
-                <div className="relative z-10 my-6 border-t border-white/[0.08]" />
-
-                <ul className="relative z-10 space-y-3 text-sm text-[#CBD5E1]">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5">
-                      <Check
-                        className="mt-0.5 w-4 h-4 text-[#2F6FED] shrink-0"
-                        strokeWidth={1.75}
-                      />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardWrapper>
+              </article>
             );
           })}
         </div>
 
-        <p className="mt-8 text-center text-xs text-[#64748B]">
-          Pagos seguros con Mercado Pago · Cancela cuando quieras · Sin cobros sorpresa
-        </p>
+        {/* FAQ en acordeón con animación de altura (máx. 4 preguntas) */}
+        <div className="mt-24 max-w-3xl mx-auto">
+          <h3 className="font-display text-[24px] sm:text-[40px] font-semibold tracking-[-0.04em] text-[#F8FAFC] mb-8 text-center">
+            Preguntas frecuentes
+          </h3>
 
-        <div className="mt-14 max-w-3xl mx-auto">
           <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-            {LANDING_FAQ.map((item, idx) => {
+            {LANDING_FAQ.slice(0, 4).map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div key={item.q}>
@@ -235,19 +283,35 @@ export function PricingSection({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full py-4 flex items-center justify-between gap-4 text-left text-sm font-medium text-[#F8FAFC] hover:text-white transition-colors"
+                    className="w-full min-h-[56px] py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
-                    <span>{item.q}</span>
+                    <span className="font-display text-[17px] sm:text-[18px] font-medium tracking-[-0.02em] text-[#F8FAFC]">
+                      {item.q}
+                    </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#64748B] shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-[#94A3B8] shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180 text-[#F8FAFC]' : ''
                       }`}
                       strokeWidth={1.75}
+                      aria-hidden="true"
                     />
                   </button>
-                  {isOpen && (
-                    <p className="pb-4 text-sm text-[#94A3B8] leading-relaxed">{item.a}</p>
-                  )}
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={reducedMotion ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={reducedMotion ? undefined : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease: EASE_OUT }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pb-5 text-[16px] text-[#94A3B8] leading-[1.6] max-w-[65ch]">
+                          {item.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
