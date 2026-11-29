@@ -2,56 +2,60 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { HERO_CONTENT, WHATSAPP_MESSAGES, whatsappLink } from '../../data/catalog';
 
-const TABS = {
+/**
+ * Estados reales en lenguaje natural alineados con PRODUCT.md y docs/perfiles.md.
+ * Cero cifras inventadas y cero jerga técnica.
+ */
+const HERO_SPACES = {
   general: {
     label: 'General',
-    status: 'Sin amenazas detectadas',
-    metricLabel: 'Método',
-    metricValue: 'Solo lectura por cable',
-    evidenceTitle: 'Equipo y celular sin amenazas',
-    evidenceDetail:
-      'Inspección física completada en PC, Mac, Android y iPhone sin copiar ni alterar archivos locales.',
-    seal: 'Sello digital verificado',
+    sourceTitle: 'Equipo y celular por cable',
+    sourceDetail: 'Windows, macOS, Android e iPhone',
+    evidenceTitle: 'Revisión en solo lectura',
+    evidenceDetail: 'Inspecciona procesos, defensas y enlaces sospechosos sin alterar tus archivos.',
+    verdictTitle: 'Sin señales detectadas',
+    verdictDetail: 'Informe PDF con sello digital',
   },
   desarrollo: {
     label: 'Desarrollo',
-    status: 'Puntaje explicable',
-    metricLabel: 'Integridad',
-    metricValue: '98 / 100',
-    evidenceTitle: 'Código y dependencias: 98 / 100',
-    evidenceDetail:
-      'Repositorio y 42 librerías externas auditadas (18.4 MiB / 25 MiB). 0 vulnerabilidades críticas antes de publicar.',
-    seal: 'Sello digital verificado',
+    sourceTitle: 'Repositorio y librerías',
+    sourceDetail: 'Código propio y terceros hasta 25 MiB',
+    evidenceTitle: 'Sin señales con las reglas actuales',
+    evidenceDetail: 'Audita código y dependencias con puntaje explicable antes de publicar.',
+    verdictTitle: 'Listo para entregar',
+    verdictDetail: 'Políticas claras y sello digital',
   },
   legal: {
     label: 'Legal',
-    status: 'Evidencia trazable',
-    metricLabel: 'Referencia exacta',
-    metricValue: 'Página 14, cláusula 8.2',
-    evidenceTitle: 'Contrato citado en página 14',
-    evidenceDetail:
-      'Hallazgo vinculado con cita literal verificable y cadena de custodia intacta dentro de tu propia red.',
-    seal: 'Sello digital verificado',
+    sourceTitle: 'Expediente reservado',
+    sourceDetail: 'Contratos y anexos hasta 1.000 páginas',
+    evidenceTitle: 'Cita exacta por página',
+    evidenceDetail: 'Respalda cada respuesta en el documento y se abstiene si el dato no consta.',
+    verdictTitle: 'Aislado por caso',
+    verdictDetail: 'Dossier PDF con sello digital',
   },
 };
 
-const TAB_KEYS = ['general', 'desarrollo', 'legal'];
+const SPACE_KEYS = ['general', 'desarrollo', 'legal'];
 
 /**
- * Bloque 1: Hero centrado con marca Ω monumental en profundidad y ventana interactiva ligada a Lenis.
+ * Bloque 1: Hero estilo presentación Apple en 3 actos.
+ * 1) Declaración pura sobre negro sin interferencias detrás del H1.
+ * 2) Cabina Omega iluminada cenitalmente con conexión uniforme Fuente -> Evidencia -> Respaldo.
+ * 3) Perspectiva que se endereza (6deg -> 0deg) con el scroll de Lenis.
  */
 export function HeroKeynote({ lenis, onViewSample }) {
   const heroRef = useRef(null);
-  const [activeTab, setActiveTab] = useState('desarrollo');
+  const [activeSpace, setActiveSpace] = useState('desarrollo');
   const reducedMotion = Boolean(useReducedMotion());
-  const current = TABS[activeTab];
+  const current = HERO_SPACES[activeSpace];
 
   useEffect(() => {
     const el = heroRef.current;
     if (!el || reducedMotion) return undefined;
 
     const updateProgress = (scroll) => {
-      const progress = Math.min(Math.max(scroll / 500, 0), 1);
+      const progress = Math.min(Math.max(scroll / 480, 0), 1);
       el.style.setProperty('--p', progress.toFixed(4));
     };
 
@@ -73,75 +77,19 @@ export function HeroKeynote({ lenis, onViewSample }) {
       style={{ '--p': 0 }}
       className="relative overflow-hidden bg-[#05070B] text-[#F8FAFC] pt-28 sm:pt-32 pb-8 px-6"
     >
-      {/* 1. Marca Ω monumental (parallax + escala con Lenis) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-10 select-none"
-        style={
-          reducedMotion
-            ? { transform: 'translate3d(-50%, 0, 0)' }
-            : {
-                transform:
-                  'translate3d(-50%, calc(var(--p) * 90px), 0) scale(calc(1 + var(--p) * 0.12))',
-                opacity: 'calc(1 - var(--p) * 0.85)',
-              }
-        }
-      >
-        <div
-          className="absolute inset-0 -z-10 rounded-full blur-[90px]"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(47,111,237,0.28) 0%, rgba(47,111,237,0.06) 50%, transparent 75%)',
-          }}
-        />
-
-        <svg
-          width="540"
-          height="540"
-          viewBox="0 0 200 200"
-          fill="none"
-          className="w-[340px] sm:w-[520px] h-auto"
-          style={{
-            maskImage: 'linear-gradient(to bottom, #000 25%, transparent 92%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, #000 25%, transparent 92%)',
-          }}
-        >
-          <defs>
-            <linearGradient id="omegaHeroStroke" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8AB4FF" stopOpacity="0.45" />
-              <stop offset="55%" stopColor="#2F6FED" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#05070B" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <text
-            x="50%"
-            y="68%"
-            textAnchor="middle"
-            fontSize="165"
-            fontWeight="300"
-            fill="rgba(47, 111, 237, 0.04)"
-            stroke="url(#omegaHeroStroke)"
-            strokeWidth="1.2"
-            fontFamily="Inter, system-ui, sans-serif"
-          >
-            Ω
-          </text>
-        </svg>
-      </div>
-
-      {/* 2. Titular, subtítulo y CTAs */}
+      {/* Acto 1: Declaración pura sobre negro absoluto */}
       <div
         className="relative z-10 mx-auto max-w-6xl text-center"
         style={
           reducedMotion
             ? undefined
             : {
-                transform: 'translate3d(0, calc(var(--p) * -28px), 0)',
-                opacity: 'calc(1 - var(--p) * 0.6)',
+                transform: 'translate3d(0, calc(var(--p) * -20px), 0)',
+                opacity: 'calc(1 - var(--p) * 0.45)',
               }
         }
       >
-        <h1 className="mx-auto max-w-4xl font-display text-[40px] sm:text-[64px] lg:text-[84px] font-semibold tracking-[-0.04em] leading-[1.02] bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#F8FAFC]/75 bg-clip-text text-transparent">
+        <h1 className="mx-auto max-w-4xl font-display text-[40px] sm:text-[64px] lg:text-[84px] font-semibold tracking-[-0.04em] leading-[1.02] bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#F8FAFC]/80 bg-clip-text text-transparent">
           {HERO_CONTENT.headline}
         </h1>
 
@@ -173,96 +121,111 @@ export function HeroKeynote({ lenis, onViewSample }) {
         </div>
       </div>
 
-      {/* 3. Tarjeta del informe: se endereza de 6deg a 0deg con el scroll de Lenis */}
-      <div
-        className="relative z-20 mx-auto mt-12 max-w-4xl"
-        style={{
-          maskImage: 'linear-gradient(to bottom, #000 72%, rgba(0,0,0,0.45) 92%, transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, #000 72%, rgba(0,0,0,0.45) 92%, transparent 100%)',
-          transformOrigin: 'center top',
-          ...(reducedMotion
-            ? {}
-            : {
-                transform:
-                  'perspective(1200px) rotateX(calc(6deg - var(--p) * 6deg)) scale(calc(0.97 + var(--p) * 0.03))',
-              }),
-        }}
-      >
-        {/* Línea cenital de 1 px iluminada en el borde superior */}
+      {/* Acto 2 & 3: Escenario de producto con luz cenital cobalto y perspectiva ligada a Lenis */}
+      <div className="relative z-20 mx-auto mt-12 sm:mt-14 max-w-5xl">
+        {/* Luz cenital cobalto naciendo detrás del borde superior del producto */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-12 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#2F6FED]/75 to-transparent"
+          className="pointer-events-none absolute left-1/2 -top-16 -translate-x-1/2 h-56 w-[86%] rounded-full blur-3xl"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(47,111,237,0.26) 0%, rgba(47,111,237,0.08) 48%, rgba(5,7,11,0) 76%)',
+          }}
         />
 
-        <div className="omega-glass rounded-3xl overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] px-6 py-4">
-            <div className="flex items-center gap-2.5 text-[14px] font-medium text-[#94A3B8]">
-              <span className="font-display text-[15px] font-semibold text-[#FFFFFF]">Ω</span>
-              <span>Informe verificable</span>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label="Vista previa por espacio"
-              className="flex items-center gap-1 rounded-2xl bg-[#05070B]/60 p-1 border border-white/[0.08]"
-            >
-              {TAB_KEYS.map((tabId) => {
-                const isActive = activeTab === tabId;
-                return (
-                  <button
-                    key={tabId}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveTab(tabId)}
-                    className={`min-h-[44px] sm:min-h-[36px] rounded-xl px-3.5 py-1.5 text-[14px] font-medium transition-colors duration-150 cursor-pointer ${
-                      isActive
-                        ? 'bg-[#2F6FED]/20 text-[#FFFFFF] ring-1 ring-[#2F6FED]/45'
-                        : 'text-[#94A3B8] hover:text-[#F8FAFC]'
-                    }`}
-                  >
-                    {TABS[tabId].label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
+        <div
+          style={{
+            maskImage: 'linear-gradient(to bottom, #000 78%, rgba(0,0,0,0.5) 94%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, #000 78%, rgba(0,0,0,0.5) 94%, transparent 100%)',
+            transformOrigin: 'center top',
+            ...(reducedMotion
+              ? {}
+              : {
+                  transform:
+                    'perspective(1200px) rotateX(calc(6deg - var(--p) * 6deg)) scale(calc(0.97 + var(--p) * 0.03))',
+                }),
+          }}
+        >
+          {/* Línea cenital de 1 px sobre el borde superior */}
           <div
-            key={activeTab}
-            className="grid gap-6 p-6 sm:p-8 sm:grid-cols-3 text-left motion-safe:animate-[fadeIn_180ms_cubic-bezier(0.22,1,0.36,1)]"
-          >
-            <div className="sm:col-span-2 space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-2xl border border-[#2F6FED]/30 bg-[#2F6FED]/12 px-3 py-1 text-[14px] text-[#93C5FD]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#2F6FED]" aria-hidden="true" />
-                {current.status}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-12 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#2F6FED]/80 to-transparent"
+          />
+
+          <div className="omega-glass rounded-3xl overflow-hidden">
+            {/* Cabecera de cabina con selector segmentado */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] px-6 sm:px-8 py-4">
+              <div className="flex items-center gap-2.5 text-[14px] font-medium text-[#94A3B8]">
+                <span className="font-display text-[15px] font-semibold text-[#FFFFFF]">Ω</span>
+                <span>Cabina Omega</span>
               </div>
 
-              <h3 className="font-display text-[20px] sm:text-[24px] font-medium tracking-[-0.02em] text-[#F8FAFC] tabular-nums">
-                {current.evidenceTitle}
-              </h3>
-
-              <p className="text-[15px] sm:text-[16px] text-[#94A3B8] leading-[1.6]">
-                {current.evidenceDetail}
-              </p>
+              <div
+                role="tablist"
+                aria-label="Vista previa por espacio"
+                className="flex items-center gap-1 rounded-2xl bg-[#05070B]/65 p-1 border border-white/[0.08]"
+              >
+                {SPACE_KEYS.map((key) => {
+                  const isActive = activeSpace === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveSpace(key)}
+                      className={`min-h-[44px] sm:min-h-[36px] rounded-xl px-3.5 py-1.5 text-[14px] font-medium transition-colors duration-150 cursor-pointer ${
+                        isActive
+                          ? 'bg-[#2F6FED]/20 text-[#FFFFFF] ring-1 ring-[#2F6FED]/45'
+                          : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                      }`}
+                    >
+                      {HERO_SPACES[key].label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#05070B]/50 p-4">
-              <div>
-                <p className="text-[14px] text-[#94A3B8]">{current.metricLabel}</p>
-                <p className="mt-1 font-display text-[18px] font-medium text-[#F8FAFC] tabular-nums">
-                  {current.metricValue}
+            {/* Conexión uniforme en 3 etapas: Fuente -> Evidencia -> Respaldo */}
+            <div
+              key={activeSpace}
+              className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.08] text-left motion-safe:animate-[fadeIn_180ms_cubic-bezier(0.22,1,0.36,1)]"
+            >
+              <div className="p-6 sm:p-7">
+                <p className="text-[14px] text-[#94A3B8]">Fuente</p>
+                <h3 className="mt-2 font-display text-[18px] sm:text-[20px] font-medium tracking-[-0.02em] text-[#F8FAFC]">
+                  {current.sourceTitle}
+                </h3>
+                <p className="mt-2 text-[15px] text-[#94A3B8] leading-[1.55]">
+                  {current.sourceDetail}
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-white/[0.08] pt-3 text-[14px] text-[#94A3B8]">
-                {current.seal}
+              <div className="p-6 sm:p-7">
+                <p className="text-[14px] text-[#94A3B8]">Evidencia</p>
+                <h3 className="mt-2 font-display text-[18px] sm:text-[20px] font-medium tracking-[-0.02em] text-[#F8FAFC]">
+                  {current.evidenceTitle}
+                </h3>
+                <p className="mt-2 text-[15px] text-[#94A3B8] leading-[1.55]">
+                  {current.evidenceDetail}
+                </p>
+              </div>
+
+              <div className="p-6 sm:p-7">
+                <p className="text-[14px] text-[#94A3B8]">Respaldo</p>
+                <h3 className="mt-2 font-display text-[18px] sm:text-[20px] font-medium tracking-[-0.02em] text-[#2F6FED]">
+                  {current.verdictTitle}
+                </h3>
+                <p className="mt-2 text-[15px] text-[#94A3B8] leading-[1.55]">
+                  {current.verdictDetail}
+                </p>
               </div>
             </div>
-          </div>
 
-          <div className="h-6" />
+            <div className="h-5" />
+          </div>
         </div>
       </div>
     </section>
