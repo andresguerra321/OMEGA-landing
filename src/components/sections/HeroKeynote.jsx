@@ -1,6 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { HERO_CONTENT, WHATSAPP_MESSAGES, whatsappLink } from '../../data/catalog';
+
+const OmegaThreeOrb = lazy(() =>
+  import('../OmegaThreeOrb').then((m) => ({ default: m.OmegaThreeOrb })),
+);
 
 /**
  * Estados reales en lenguaje natural alineados con PRODUCT.md y docs/perfiles.md.
@@ -47,8 +51,13 @@ const SPACE_KEYS = ['general', 'desarrollo', 'legal'];
 export function HeroKeynote({ lenis, onViewSample }) {
   const heroRef = useRef(null);
   const [activeSpace, setActiveSpace] = useState('desarrollo');
+  const [mountOrb, setMountOrb] = useState(false);
   const reducedMotion = Boolean(useReducedMotion());
   const current = HERO_SPACES[activeSpace];
+
+  useEffect(() => {
+    setMountOrb(true);
+  }, []);
 
   useEffect(() => {
     const el = heroRef.current;
@@ -77,6 +86,18 @@ export function HeroKeynote({ lenis, onViewSample }) {
       style={{ '--p': 0 }}
       className="relative overflow-hidden bg-[#05070B] text-[#F8FAFC] pt-28 sm:pt-32 pb-8 px-6"
     >
+      {/* Orbe Three.js suave en plano de fondo (z-0), estrictamente detrás del contenido y la cabina */}
+      {mountOrb && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[290px] sm:top-[300px] -translate-x-1/2 z-0 w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] opacity-60"
+        >
+          <Suspense fallback={null}>
+            <OmegaThreeOrb className="w-full h-full" />
+          </Suspense>
+        </div>
+      )}
+
       {/* Acto 1: Declaración pura sobre negro absoluto */}
       <div
         className="relative z-10 mx-auto max-w-6xl text-center"
@@ -121,7 +142,7 @@ export function HeroKeynote({ lenis, onViewSample }) {
         </div>
       </div>
 
-      {/* Acto 2 & 3: Escenario de producto con luz cenital cobalto y perspectiva ligada a Lenis */}
+      {/* Acto 2 & 3: Escenario de producto con orbe Three.js detrás y perspectiva ligada a Lenis */}
       <div className="relative z-20 mx-auto mt-12 sm:mt-14 max-w-5xl">
         {/* Luz cenital cobalto naciendo detrás del borde superior del producto */}
         <div

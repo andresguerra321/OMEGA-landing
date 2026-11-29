@@ -1,15 +1,23 @@
-import { useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { WHATSAPP_MESSAGES, whatsappLink } from '../../data/catalog';
 
+const OmegaThreeOrb = lazy(() =>
+  import('../OmegaThreeOrb').then((m) => ({ default: m.OmegaThreeOrb })),
+);
+
 /**
  * Bloque 7: Cierre.
- * El eclipse sube desde abajo, "Omega, la confianza vale." y el botón "Hablar por WhatsApp".
- * Sin microtexto.
+ * Orbe Three.js suave subiendo desde abajo, "Omega, la confianza vale." y "Hablar por WhatsApp".
  */
 export function FinalKeynote() {
   const sectionRef = useRef(null);
+  const [mountOrb, setMountOrb] = useState(false);
   const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    setMountOrb(true);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -24,37 +32,24 @@ export function FinalKeynote() {
       aria-label="Cierre"
       className="relative min-h-[340px] sm:min-h-[380px] flex flex-col items-center justify-center py-12 sm:py-16 px-6 bg-[#05070B] border-t border-white/[0.06] overflow-hidden"
     >
-      {/* Eclipse subiendo desde el borde inferior, iluminado desde arriba a la derecha */}
+      {/* Orbe Three.js suave emergiendo desde el borde inferior */}
       <motion.div
         aria-hidden="true"
         style={reducedMotion ? undefined : { y: eclipseY }}
-        className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[54%] w-[min(880px,130vw)] aspect-square select-none"
+        className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[34%] w-[min(620px,115vw)] aspect-square select-none"
       >
         <div
           className="absolute -inset-12 rounded-full"
           style={{
             background:
-              'radial-gradient(circle at 68% 18%, rgba(47, 111, 237, 0.28) 0%, rgba(47, 111, 237, 0.08) 38%, rgba(5, 7, 11, 0) 68%)',
+              'radial-gradient(circle at 60% 25%, rgba(47, 111, 237, 0.28) 0%, rgba(47, 111, 237, 0.08) 40%, rgba(5, 7, 11, 0) 70%)',
           }}
         />
-        <div
-          className="absolute inset-0 rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle at 68% 16%, rgba(47, 111, 237, 0.22) 0%, rgba(11, 16, 27, 0.94) 44%, #05070B 78%)',
-            boxShadow:
-              'inset -8px 6px 36px rgba(147, 197, 253, 0.22), inset 0 -24px 60px rgba(2, 4, 8, 0.96)',
-          }}
-        />
-        <div
-          className="absolute inset-0 rounded-full border border-[#2F6FED]/45"
-          style={{
-            maskImage:
-              'linear-gradient(215deg, #000 0%, rgba(0,0,0,0.45) 36%, transparent 66%)',
-            WebkitMaskImage:
-              'linear-gradient(215deg, #000 0%, rgba(0,0,0,0.45) 36%, transparent 66%)',
-          }}
-        />
+        {mountOrb && (
+          <Suspense fallback={null}>
+            <OmegaThreeOrb className="relative z-10 w-full h-full opacity-90" />
+          </Suspense>
+        )}
       </motion.div>
 
       <div className="relative z-10 max-w-6xl mx-auto w-full text-center flex flex-col items-center">
