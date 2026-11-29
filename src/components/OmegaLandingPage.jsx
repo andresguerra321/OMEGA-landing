@@ -6,6 +6,7 @@ import { Navbar } from './sections/Navbar';
 import { HeroKeynote } from './sections/HeroKeynote';
 import { DeclarationReveal } from './sections/DeclarationReveal';
 import { SpacesShowcase } from './sections/SpacesShowcase';
+import { SampleReportSection } from './sections/SampleReportSection';
 import { SpaceModal } from './sections/SpaceModal';
 import { DriveModePrivacy } from './sections/DriveModePrivacy';
 import { PricingSection } from './sections/PricingSection';
@@ -216,21 +217,8 @@ export function OmegaLandingPage({ onEnterApp }) {
         {/* Bloque 3: Espacios */}
         <SpacesShowcase onOpenSpace={(space) => setSelectedSpace(space)} />
 
-        {/* Bloque 4: Informe de muestra (pendiente tras confirmación de Bloques 1-3) */}
-        <section
-          id="informe"
-          aria-label="Informe de muestra"
-          className="py-24 px-6 border-t border-white/[0.06] bg-[#05070B]"
-        >
-          <div className="max-w-6xl mx-auto">
-            <h2 className="font-display text-[32px] sm:text-[40px] font-semibold tracking-[-0.04em] text-[#F8FAFC]">
-              Informe de muestra
-            </h2>
-            <p className="mt-4 text-[17px] text-[#94A3B8] max-w-[54ch]">
-              Bloque 4 en preparación tras confirmar los bloques 1 a 3.
-            </p>
-          </div>
-        </section>
+        {/* Bloque 4: Informe de muestra (firma de la página y única secuencia fija) */}
+        <SampleReportSection />
 
         {/* Bloque 5: Privacidad */}
         <DriveModePrivacy />
