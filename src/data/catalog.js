@@ -208,11 +208,10 @@ export const PRIVACY_SPECS = [
   { value: 'En tu empresa', label: 'Despliegue local opcional' },
 ];
 
-// TODO: confirmar con el dueño qué se ofrece sin costo.
 export const PROFILE_ACCESS_NOTES = {
-  GENERAL: 'El espacio General cubre dispositivos y enlaces personales.',
-  DEVELOPER: 'El espacio Desarrollo está disponible en los planes Pro y Enterprise.',
-  LEGAL: 'El espacio Legal está disponible en los planes Pro y Enterprise.',
+  GENERAL: 'El espacio General está disponible en Pro, Ultra y Enterprise.',
+  DEVELOPER: 'El espacio Desarrollo solo se puede usar con Pro y Enterprise.',
+  LEGAL: 'El espacio Legal solo se puede usar con Pro y Enterprise.',
 };
 
 export const LANDING_FAQ = [
@@ -241,33 +240,13 @@ export function formatCop(amount) {
 
 export function getPlansForProfile(profileId, billingCycle) {
   const isAnnual = billingCycle === 'annual';
-  const spaceLabel =
-    EDITORIAL_SPACES.find((item) => item.id === profileId)?.label || 'General';
+  const spaceNote =
+    profileId === 'GENERAL'
+      ? 'Incluye espacio General'
+      : 'Incluye General, Desarrollo y Legal';
 
-  // TODO: confirmar con el dueño qué se ofrece sin costo.
+  // TODO: confirmar precio oficial en COP del plan Ultra (1.500 créditos) con el dueño.
   return [
-    {
-      id: 'FREE',
-      name: 'Gratis',
-      tagline: 'Para conocer Omega en el espacio General.',
-      priceMonthly: 0,
-      priceAnnual: null,
-      displayPrice: '$0',
-      numericPrice: 0,
-      unitLabel: '/mes',
-      subtext:
-        profileId === 'GENERAL'
-          ? 'COP, alcance sujeto a validación por WhatsApp'
-          : `Disponible en Pro para usar ${spaceLabel}`,
-      featured: false,
-      ctaLabel: 'Consultar plan Gratis',
-      ctaVariant: 'secondary',
-      features: [
-        '1 usuario y 1 dispositivo evaluado',
-        'Revisión de computador y enlaces sospechosos',
-        'Informe con hallazgos y sello digital',
-      ],
-    },
     {
       id: 'PRO',
       name: 'Pro',
@@ -287,6 +266,25 @@ export function getPlansForProfile(profileId, billingCycle) {
       features: [
         '500 créditos mensuales incluidos',
         '1 puesto y hasta 5 dispositivos vinculados',
+        `${spaceNote} e informes PDF con sello`,
+      ],
+    },
+    {
+      id: 'ULTRA',
+      name: 'Ultra',
+      tagline: 'Para analistas y equipos con alto volumen de revisión.',
+      priceMonthly: null,
+      priceAnnual: null,
+      displayPrice: 'Consultar',
+      numericPrice: null,
+      unitLabel: '',
+      subtext: 'Precio en COP por confirmar por WhatsApp',
+      featured: false,
+      ctaLabel: 'Consultar plan Ultra',
+      ctaVariant: 'secondary',
+      features: [
+        '1.500 créditos mensuales incluidos',
+        'Mayor capacidad operativa para revisiones continuas',
         'Informes PDF con sello digital ilimitados',
       ],
     },
@@ -307,8 +305,8 @@ export function getPlansForProfile(profileId, billingCycle) {
       ctaVariant: 'secondary',
       features: [
         '3.000 créditos mensuales compartidos',
-        '5 puestos de equipo y 25 dispositivos',
-        'Opción de instalación privada en tu empresa',
+        '5 puestos de equipo, 25 dispositivos e instalación privada',
+        `${spaceNote} con gestión de permisos`,
       ],
     },
   ];

@@ -17,7 +17,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1];
 /**
  * Transición numérica suave en COP al alternar entre mensual y anual.
  */
-function AnimatedCopPrice({ amount, reducedMotion }) {
+function AnimatedCopPrice({ amount, fallbackLabel, reducedMotion }) {
   const [displayAmount, setDisplayAmount] = useState(amount);
   const prevAmountRef = useRef(amount);
 
@@ -26,6 +26,8 @@ function AnimatedCopPrice({ amount, reducedMotion }) {
     prevAmountRef.current = amount;
 
     if (
+      amount === null ||
+      from === null ||
       reducedMotion ||
       from === amount ||
       typeof window === 'undefined' ||
@@ -54,11 +56,15 @@ function AnimatedCopPrice({ amount, reducedMotion }) {
     return () => window.cancelAnimationFrame(frameId);
   }, [amount, reducedMotion]);
 
+  if (displayAmount === null) {
+    return <span>{fallbackLabel}</span>;
+  }
+
   return <span className="tabular-nums">{formatCop(displayAmount)}</span>;
 }
 
 /**
- * Bloque 6: Planes (Gratis / Pro destacado / Enterprise) + FAQ en acordeón.
+ * Bloque 6: Planes (Pro destacado / Ultra / Enterprise) + FAQ en acordeón.
  * Borde conic-gradient animado (6 s, único uso) en el plan Pro.
  */
 export function PricingSection({ pricingProfile, onChangeProfile }) {
@@ -67,7 +73,7 @@ export function PricingSection({ pricingProfile, onChangeProfile }) {
   const reducedMotion = Boolean(useReducedMotion());
 
   const plans = getPlansForProfile(pricingProfile, billingCycle);
-  const recommendedPlanId = pricingProfile === 'GENERAL' ? 'FREE' : 'PRO';
+  const recommendedPlanId = 'PRO';
 
   return (
     <section
@@ -80,7 +86,7 @@ export function PricingSection({ pricingProfile, onChangeProfile }) {
             Planes claros en COP.
           </h2>
           <p className="mt-4 text-[17px] text-[#94A3B8]">
-            Empieza gratis y escala cuando tu equipo lo necesite.
+            Elige el plan según tus espacios y volumen mensual.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-start gap-3">
@@ -218,6 +224,7 @@ export function PricingSection({ pricingProfile, onChangeProfile }) {
                       <span className="font-display text-[40px] font-semibold tracking-[-0.04em] text-[#F8FAFC] tabular-nums">
                         <AnimatedCopPrice
                           amount={plan.numericPrice}
+                          fallbackLabel={plan.displayPrice}
                           reducedMotion={reducedMotion}
                         />
                       </span>

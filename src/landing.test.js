@@ -39,12 +39,13 @@ test('catalog mantiene datos reales en COP, vocabulario único y cero palabras p
   assert.equal(LANDING_FAQ.length, 4);
 
   const monthly = getPlansForProfile('GENERAL', 'monthly');
-  assert.equal(monthly[0].displayPrice, '$0');
-  assert.equal(monthly[1].displayPrice, '$59.900');
+  assert.equal(monthly.map((p) => p.id).join(','), 'PRO,ULTRA,ENTERPRISE');
+  assert.equal(monthly[0].displayPrice, '$59.900');
+  assert.equal(monthly[1].displayPrice, 'Consultar');
   assert.equal(monthly[2].displayPrice, '$299.900');
 
   const annual = getPlansForProfile('LEGAL', 'annual');
-  assert.equal(annual[1].displayPrice, '$599.000');
+  assert.equal(annual[0].displayPrice, '$599.000');
   assert.equal(annual[2].displayPrice, '$2.999.000');
 
   assert.equal(WHATSAPP_NUMBER, '573185602203');
@@ -257,10 +258,12 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     assert.equal(privSection?.getAttribute('data-drive-mode'), 'private');
     assert.match(container.textContent || '', /Ningún dato sale de tu red\./);
 
-    // Bloque 6: Planes + FAQ (WhatsApp por plan y sin créditos de bienvenida)
+    // Bloque 6: Planes + FAQ (Pro, Ultra, Enterprise, sin plan Gratis)
     assert.match(container.textContent || '', /Planes claros en COP\./);
-    assert.match(container.textContent || '', /Consultar plan Gratis/);
+    assert.equal((container.textContent || '').includes('Consultar plan Gratis'), false);
     assert.match(container.textContent || '', /Consultar plan Pro/);
+    assert.match(container.textContent || '', /Consultar plan Ultra/);
+    assert.match(container.textContent || '', /1\.500 créditos mensuales incluidos/);
     assert.match(container.textContent || '', /Consultar plan Enterprise/);
     assert.match(container.textContent || '', /\$59\.900/);
 
