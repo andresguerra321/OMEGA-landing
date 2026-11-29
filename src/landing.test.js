@@ -41,11 +41,12 @@ test('catalog mantiene datos reales en COP, vocabulario único y cero palabras p
   const monthly = getPlansForProfile('GENERAL', 'monthly');
   assert.equal(monthly.map((p) => p.id).join(','), 'PRO,ULTRA,ENTERPRISE');
   assert.equal(monthly[0].displayPrice, '$59.900');
-  assert.equal(monthly[1].displayPrice, 'Consultar');
+  assert.equal(monthly[1].displayPrice, '$99.900');
   assert.equal(monthly[2].displayPrice, '$299.900');
 
   const annual = getPlansForProfile('LEGAL', 'annual');
   assert.equal(annual[0].displayPrice, '$599.000');
+  assert.equal(annual[1].displayPrice, '$999.000');
   assert.equal(annual[2].displayPrice, '$2.999.000');
 
   assert.equal(WHATSAPP_NUMBER, '573185602203');

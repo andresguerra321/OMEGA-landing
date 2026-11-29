@@ -245,7 +245,6 @@ export function getPlansForProfile(profileId, billingCycle) {
       ? 'Incluye espacio General'
       : 'Incluye General, Desarrollo y Legal';
 
-  // TODO: confirmar precio oficial en COP del plan Ultra (1.500 créditos) con el dueño.
   return [
     {
       id: 'PRO',
@@ -273,12 +272,14 @@ export function getPlansForProfile(profileId, billingCycle) {
       id: 'ULTRA',
       name: 'Ultra',
       tagline: 'Para analistas y equipos con alto volumen de revisión.',
-      priceMonthly: null,
-      priceAnnual: null,
-      displayPrice: 'Consultar',
-      numericPrice: null,
-      unitLabel: '',
-      subtext: 'Precio en COP por confirmar por WhatsApp',
+      priceMonthly: 99900,
+      priceAnnual: 999000,
+      displayPrice: isAnnual ? formatCop(999000) : formatCop(99900),
+      numericPrice: isAnnual ? 999000 : 99900,
+      unitLabel: isAnnual ? '/año' : '/mes',
+      subtext: isAnnual
+        ? 'COP, equivale a $83.250/mes (ahorras 2 meses)'
+        : 'COP o $999.000 al año',
       featured: false,
       ctaLabel: 'Consultar plan Ultra',
       ctaVariant: 'secondary',
