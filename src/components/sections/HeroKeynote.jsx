@@ -116,8 +116,8 @@ export function HeroKeynote({ onViewSample }) {
               href={whatsappLink(WHATSAPP_MESSAGES.general)}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Hablar por WhatsApp sobre Omega"
-              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] text-[15px] font-medium shadow-[0_0_32px_rgba(47,111,237,0.42),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98]"
+              aria-label="Hablar por WhatsApp, se abre en una pestaña nueva"
+              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#FFFFFF] text-[15px] font-medium shadow-[0_0_32px_rgba(47,111,237,0.42),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98]"
             >
               {HERO_CONTENT.ctaPrimary}
             </a>

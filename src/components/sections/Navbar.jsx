@@ -81,8 +81,8 @@ export function Navbar({ activeSection, onNavigateSection }) {
             href={whatsappLink(WHATSAPP_MESSAGES.general)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Hablar por WhatsApp sobre Omega"
-            className="inline-flex items-center justify-center min-h-[44px] rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] text-[14px] font-medium px-4 whitespace-nowrap shadow-[0_0_24px_rgba(47,111,237,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98]"
+            aria-label="Hablar por WhatsApp, se abre en una pestaña nueva"
+            className="inline-flex items-center justify-center min-h-[44px] rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#FFFFFF] text-[14px] font-medium px-4 whitespace-nowrap shadow-[0_0_24px_rgba(47,111,237,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98]"
           >
             Hablar por WhatsApp
           </a>

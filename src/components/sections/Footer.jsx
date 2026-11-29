@@ -34,7 +34,7 @@ export function Footer() {
             href={whatsappLink(WHATSAPP_MESSAGES.general)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Escribir por WhatsApp al ${WHATSAPP_DISPLAY}`}
+            aria-label={`WhatsApp ${WHATSAPP_DISPLAY}, se abre en una pestaña nueva`}
             className="inline-flex items-center min-h-[44px] text-[14px] font-medium text-[#F8FAFC] hover:text-[#2F6FED] transition-colors"
           >
             WhatsApp {WHATSAPP_DISPLAY}

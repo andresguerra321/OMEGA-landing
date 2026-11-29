@@ -141,7 +141,7 @@ export function SpaceModal({ space, onClose, onSelectPlanForSpace }) {
             <button
               type="button"
               onClick={() => onSelectPlanForSpace(space.id)}
-              className="inline-flex items-center justify-center rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] shadow-[0_0_24px_rgba(47,111,237,0.35),inset_0_1px_0_rgba(255,255,255,0.22)] min-h-[44px] px-5 text-[15px] font-medium active:scale-[0.98] transition-transform duration-150 cursor-pointer"
+              className="inline-flex items-center justify-center rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#FFFFFF] shadow-[0_0_24px_rgba(47,111,237,0.35),inset_0_1px_0_rgba(255,255,255,0.22)] min-h-[44px] px-5 text-[15px] font-medium active:scale-[0.98] transition-transform duration-150 cursor-pointer"
             >
               Ver plan para este espacio
             </button>
