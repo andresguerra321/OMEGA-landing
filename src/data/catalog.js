@@ -209,9 +209,9 @@ export const PRIVACY_SPECS = [
 ];
 
 export const PROFILE_ACCESS_NOTES = {
-  GENERAL: 'El espacio General está disponible en Pro, Ultra y Enterprise.',
-  DEVELOPER: 'El espacio Desarrollo solo se puede usar con Pro y Enterprise.',
-  LEGAL: 'El espacio Legal solo se puede usar con Pro y Enterprise.',
+  GENERAL: 'El espacio General está disponible en Gratis, Pro y Ultra.',
+  DEVELOPER: 'El espacio Desarrollo está disponible en Pro, Ultra y Enterprise.',
+  LEGAL: 'El espacio Legal está disponible en Pro, Ultra y Enterprise.',
 };
 
 export const LANDING_FAQ = [
@@ -240,75 +240,98 @@ export function formatCop(amount) {
 
 export function getPlansForProfile(profileId, billingCycle) {
   const isAnnual = billingCycle === 'annual';
-  const spaceNote =
-    profileId === 'GENERAL'
-      ? 'Incluye espacio General'
-      : 'Incluye General, Desarrollo y Legal';
+  const isGeneral = profileId === 'GENERAL';
+  const spaceNote = isGeneral
+    ? 'Incluye espacio General'
+    : 'Incluye General, Desarrollo y Legal';
 
-  return [
-    {
-      id: 'PRO',
-      name: 'Pro',
-      badge: 'Recomendado',
-      tagline: 'Para profesionales, consultores y directivos.',
-      priceMonthly: 59900,
-      priceAnnual: 599000,
-      displayPrice: isAnnual ? formatCop(599000) : formatCop(59900),
-      numericPrice: isAnnual ? 599000 : 59900,
-      unitLabel: isAnnual ? '/año' : '/mes',
-      subtext: isAnnual
-        ? 'COP, equivale a $49.917/mes (ahorras 2 meses)'
-        : 'COP o $599.000 al año',
-      featured: true,
-      ctaLabel: 'Consultar plan Pro',
-      ctaVariant: 'primary',
-      features: [
-        '500 créditos mensuales incluidos',
-        '1 puesto y hasta 5 dispositivos vinculados',
-        `${spaceNote} e informes PDF con sello`,
-      ],
-    },
-    {
-      id: 'ULTRA',
-      name: 'Ultra',
-      tagline: 'Para analistas y equipos con alto volumen de revisión.',
-      priceMonthly: 99900,
-      priceAnnual: 999000,
-      displayPrice: isAnnual ? formatCop(999000) : formatCop(99900),
-      numericPrice: isAnnual ? 999000 : 99900,
-      unitLabel: isAnnual ? '/año' : '/mes',
-      subtext: isAnnual
-        ? 'COP, equivale a $83.250/mes (ahorras 2 meses)'
-        : 'COP o $999.000 al año',
-      featured: false,
-      ctaLabel: 'Consultar plan Ultra',
-      ctaVariant: 'secondary',
-      features: [
-        '1.500 créditos mensuales incluidos',
-        'Mayor capacidad operativa para revisiones continuas',
-        'Informes PDF con sello digital ilimitados',
-      ],
-    },
-    {
-      id: 'ENTERPRISE',
-      name: 'Enterprise',
-      tagline: 'Para empresas, equipos técnicos y despachos.',
-      priceMonthly: 299900,
-      priceAnnual: 2999000,
-      displayPrice: isAnnual ? formatCop(2999000) : formatCop(299900),
-      numericPrice: isAnnual ? 2999000 : 299900,
-      unitLabel: isAnnual ? '/año' : '/mes',
-      subtext: isAnnual
-        ? 'COP, equivale a $249.917/mes (ahorras 2 meses)'
-        : 'COP, facturación corporativa disponible',
-      featured: false,
-      ctaLabel: 'Consultar plan Enterprise',
-      ctaVariant: 'secondary',
-      features: [
-        '3.000 créditos mensuales compartidos',
-        '5 puestos de equipo, 25 dispositivos e instalación privada',
-        `${spaceNote} con gestión de permisos`,
-      ],
-    },
-  ];
+  // TODO: confirmar con el dueño qué se ofrece sin costo en el plan Gratis de General.
+  const freePlan = {
+    id: 'FREE',
+    name: 'Gratis',
+    tagline: 'Para conocer Omega en el espacio General.',
+    priceMonthly: 0,
+    priceAnnual: null,
+    displayPrice: '$0',
+    numericPrice: 0,
+    unitLabel: '/mes',
+    subtext: 'COP, alcance sujeto a validación por WhatsApp',
+    featured: false,
+    ctaLabel: 'Consultar plan Gratis',
+    ctaVariant: 'secondary',
+    features: [
+      '1 usuario y 1 dispositivo evaluado',
+      'Revisión de computador y enlaces sospechosos',
+      'Informe con hallazgos y sello digital',
+    ],
+  };
+
+  const proPlan = {
+    id: 'PRO',
+    name: 'Pro',
+    badge: 'Recomendado',
+    tagline: 'Para profesionales, consultores y directivos.',
+    priceMonthly: 59900,
+    priceAnnual: 599000,
+    displayPrice: isAnnual ? formatCop(599000) : formatCop(59900),
+    numericPrice: isAnnual ? 599000 : 59900,
+    unitLabel: isAnnual ? '/año' : '/mes',
+    subtext: isAnnual
+      ? 'COP, equivale a $49.917/mes (ahorras 2 meses)'
+      : 'COP o $599.000 al año',
+    featured: true,
+    ctaLabel: 'Consultar plan Pro',
+    ctaVariant: 'primary',
+    features: [
+      '500 créditos mensuales incluidos',
+      '1 puesto y hasta 5 dispositivos vinculados',
+      `${spaceNote} e informes PDF con sello`,
+    ],
+  };
+
+  const ultraPlan = {
+    id: 'ULTRA',
+    name: 'Ultra',
+    tagline: 'Para analistas y equipos con alto volumen de revisión.',
+    priceMonthly: 99900,
+    priceAnnual: 999000,
+    displayPrice: isAnnual ? formatCop(999000) : formatCop(99900),
+    numericPrice: isAnnual ? 999000 : 99900,
+    unitLabel: isAnnual ? '/año' : '/mes',
+    subtext: isAnnual
+      ? 'COP, equivale a $83.250/mes (ahorras 2 meses)'
+      : 'COP o $999.000 al año',
+    featured: false,
+    ctaLabel: 'Consultar plan Ultra',
+    ctaVariant: 'secondary',
+    features: [
+      '1.500 créditos mensuales incluidos',
+      'Mayor capacidad operativa para revisiones continuas',
+      'Informes PDF con sello digital ilimitados',
+    ],
+  };
+
+  const enterprisePlan = {
+    id: 'ENTERPRISE',
+    name: 'Enterprise',
+    tagline: 'Para empresas, equipos técnicos y despachos.',
+    priceMonthly: 299900,
+    priceAnnual: 2999000,
+    displayPrice: isAnnual ? formatCop(2999000) : formatCop(299900),
+    numericPrice: isAnnual ? 2999000 : 299900,
+    unitLabel: isAnnual ? '/año' : '/mes',
+    subtext: isAnnual
+      ? 'COP, equivale a $249.917/mes (ahorras 2 meses)'
+      : 'COP, facturación corporativa disponible',
+    featured: false,
+    ctaLabel: 'Consultar plan Enterprise',
+    ctaVariant: 'secondary',
+    features: [
+      '3.000 créditos mensuales compartidos',
+      '5 puestos de equipo, 25 dispositivos e instalación privada',
+      `${spaceNote} con gestión de permisos`,
+    ],
+  };
+
+  return isGeneral ? [freePlan, proPlan, ultraPlan] : [proPlan, ultraPlan, enterprisePlan];
 }

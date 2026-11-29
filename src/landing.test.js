@@ -259,14 +259,23 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     assert.equal(privSection?.getAttribute('data-drive-mode'), 'private');
     assert.match(container.textContent || '', /Ningún dato sale de tu red\./);
 
-    // Bloque 6: Planes + FAQ (Pro, Ultra, Enterprise, sin plan Gratis)
+    // Bloque 6: Planes + FAQ (General: Gratis/Pro/Ultra; Legal/Dev: Pro/Ultra/Enterprise)
     assert.match(container.textContent || '', /Planes claros en COP\./);
-    assert.equal((container.textContent || '').includes('Consultar plan Gratis'), false);
+    assert.match(container.textContent || '', /Consultar plan Gratis/);
     assert.match(container.textContent || '', /Consultar plan Pro/);
     assert.match(container.textContent || '', /Consultar plan Ultra/);
     assert.match(container.textContent || '', /1\.500 créditos mensuales incluidos/);
-    assert.match(container.textContent || '', /Consultar plan Enterprise/);
+    assert.equal((container.textContent || '').includes('Consultar plan Enterprise'), false);
     assert.match(container.textContent || '', /\$59\.900/);
+
+    const devPlanBtn = Array.from(container.querySelectorAll('#planes button')).find(
+      (btn) => btn.textContent?.trim() === 'Desarrollo',
+    );
+    await act(async () => {
+      devPlanBtn.click();
+    });
+    assert.equal((container.textContent || '').includes('Consultar plan Gratis'), false);
+    assert.match(container.textContent || '', /Consultar plan Enterprise/);
 
     // Footer con número WhatsApp visible
     assert.match(container.textContent || '', /\+57 318 560 2203/);
