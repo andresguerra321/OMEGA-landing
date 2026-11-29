@@ -22,6 +22,7 @@ export function SampleReportSection() {
   const reducedMotion = Boolean(useReducedMotion());
   const [isDesktop, setIsDesktop] = useState(false);
   const [typedLength, setTypedLength] = useState(SEAL_HASH.length);
+  const [activeStage, setActiveStage] = useState(0);
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
@@ -52,6 +53,12 @@ export function SampleReportSection() {
       if (typedLength !== SEAL_HASH.length) setTypedLength(SEAL_HASH.length);
       return;
     }
+
+    const nextStage = latest < 0.35 ? 0 : latest < 0.68 ? 1 : 2;
+    if (nextStage !== activeStage) {
+      setActiveStage(nextStage);
+    }
+
     const local = Math.max(0, Math.min(1, (latest - 0.68) / 0.22));
     const nextLen = Math.round(local * SEAL_HASH.length);
     if (nextLen !== typedLength) {
@@ -62,6 +69,11 @@ export function SampleReportSection() {
   const activeStatic = reducedMotion || !isDesktop;
   const visibleHash = activeStatic ? SEAL_HASH : SEAL_HASH.slice(0, typedLength);
 
+  const stepClass = (index) =>
+    activeStatic || activeStage === index
+      ? 'opacity-100 transition-opacity duration-300'
+      : 'opacity-40 transition-opacity duration-300';
+
   return (
     <section
       id="informe"
@@ -69,16 +81,16 @@ export function SampleReportSection() {
       aria-label="Informe de muestra"
       className="relative bg-[#05070B] border-t border-white/[0.06] lg:h-[220vh]"
     >
-      <div className="lg:sticky lg:top-0 lg:min-h-screen flex items-center py-24 px-6">
+      <div className="lg:sticky lg:top-0 lg:min-h-screen flex items-center py-16 sm:py-20 px-6">
         <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Columna izquierda: 3 estados narrativos */}
+          {/* Columna izquierda: 3 estados narrativos con opacidad activa 100% / inactivos 40% */}
           <div className="lg:col-span-5">
             <h2 className="font-display text-[32px] sm:text-[40px] lg:text-[64px] font-semibold tracking-[-0.04em] leading-[1.04] text-[#F8FAFC] mb-8">
               Así responde Omega.
             </h2>
 
             <ol className="space-y-6">
-              <li>
+              <li className={stepClass(0)}>
                 <h3 className="font-display text-[20px] sm:text-[24px] font-medium tracking-[-0.03em] text-[#F8FAFC]">
                   Lectura
                 </h3>
@@ -87,7 +99,7 @@ export function SampleReportSection() {
                 </p>
               </li>
 
-              <li>
+              <li className={stepClass(1)}>
                 <h3 className="font-display text-[20px] sm:text-[24px] font-medium tracking-[-0.03em] text-[#F8FAFC]">
                   Diagnóstico
                 </h3>
@@ -96,7 +108,7 @@ export function SampleReportSection() {
                 </p>
               </li>
 
-              <li>
+              <li className={stepClass(2)}>
                 <h3 className="font-display text-[20px] sm:text-[24px] font-medium tracking-[-0.03em] text-[#F8FAFC]">
                   Respaldo
                 </h3>
@@ -107,15 +119,18 @@ export function SampleReportSection() {
             </ol>
           </div>
 
-          {/* Columna derecha: Marco de producto en vidrio (único uso de IBM Plex Mono en hash/ID) */}
-          <div className="lg:col-span-7">
-            <div className="omega-glass rounded-3xl p-6 sm:p-8 space-y-6">
-              {/* Estado 1: Lectura con barrido izquierda-derecha (clip-path) */}
+          {/* Columna derecha: Marco de producto >= 560 px en desktop */}
+          <div className="lg:col-span-7 flex lg:justify-end">
+            <div className="omega-glass w-full lg:min-w-[560px] rounded-3xl p-6 sm:p-8 space-y-6">
+              {/* Estado 1: Lectura con barrido izquierda-derecha (clip-path) y text-wrap: pretty */}
               <div className="pb-6 border-b border-white/[0.08]">
                 <p className="text-[14px] text-[#94A3B8] mb-3">
                   Contrato de servicios, cláusula 8.2, página 14
                 </p>
-                <p className="text-[17px] sm:text-[18px] text-[#F8FAFC] leading-[1.6]">
+                <p
+                  className="text-[17px] sm:text-[18px] text-[#F8FAFC] leading-[1.6]"
+                  style={{ textWrap: 'pretty' }}
+                >
                   &ldquo;El proveedor descartará los archivos analizados al concluir la sesión,{' '}
                   <span className="relative inline-block">
                     <span className="relative z-10 px-1">
@@ -155,13 +170,13 @@ export function SampleReportSection() {
                 </div>
               </div>
 
-              {/* Estado 3: Respaldo con hash en mono y estado Verificado */}
+              {/* Estado 3: Respaldo con hash en mono y estado Verificado a escala legible */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="min-w-0">
                   <p className="text-[14px] text-[#94A3B8]">Sello de integridad</p>
                   <p
                     data-testid="sample-seal-hash"
-                    className="mt-1 font-mono text-[14px] sm:text-[15px] text-[#F8FAFC] tracking-tight truncate"
+                    className="mt-1 font-mono text-[15px] sm:text-[16px] text-[#F8FAFC] tracking-tight break-all"
                   >
                     {visibleHash || '\u00A0'}
                   </p>
@@ -169,7 +184,7 @@ export function SampleReportSection() {
 
                 <motion.span
                   style={activeStatic ? { opacity: 1 } : { opacity: verifiedOpacity }}
-                  className="font-display text-[15px] font-medium text-[#2F6FED] shrink-0"
+                  className="font-display text-[16px] sm:text-[18px] font-semibold text-[#2F6FED] shrink-0"
                 >
                   Verificado
                 </motion.span>
