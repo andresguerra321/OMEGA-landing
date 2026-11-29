@@ -4,7 +4,7 @@ import { LANDING_SECTIONS } from '../../data/catalog';
 /**
  * Pie de página sobrio de Omega Landing.
  */
-export function Footer({ onOpenLegalApp }) {
+export function Footer() {
   return (
     <footer className="border-t border-white/[0.08] px-6 py-8 sm:py-10 bg-[#05070B]">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
@@ -25,13 +25,6 @@ export function Footer({ onOpenLegalApp }) {
               {section.label}
             </a>
           ))}
-          <button
-            type="button"
-            onClick={() => onOpenLegalApp('login')}
-            className="inline-flex items-center min-h-[44px] text-[14px] text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
-          >
-            Iniciar sesión
-          </button>
         </nav>
       </div>
     </footer>

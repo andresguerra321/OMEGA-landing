@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { useReducedMotion } from 'framer-motion';
-import { LANDING_SECTIONS, OMEGA_APP_URL } from '../data/catalog';
+import { LANDING_SECTIONS } from '../data/catalog';
 import { Navbar } from './sections/Navbar';
 import { HeroKeynote } from './sections/HeroKeynote';
 import { DeclarationReveal } from './sections/DeclarationReveal';
@@ -12,7 +12,6 @@ import { DriveModePrivacy } from './sections/DriveModePrivacy';
 import { PricingSection } from './sections/PricingSection';
 import { FinalKeynote } from './sections/FinalKeynote';
 import { Footer } from './sections/Footer';
-import { PilotRequestModal } from './sections/PilotRequestModal';
 
 const VALID_SECTIONS = new Set(LANDING_SECTIONS.map((s) => s.id));
 
@@ -26,14 +25,13 @@ function readSectionFromHash() {
 /**
  * Orquestador principal de OMEGA Landing (7 bloques).
  */
-export function OmegaLandingPage({ onEnterApp }) {
+export function OmegaLandingPage() {
   const grainUri =
     "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
   const [activeSection, setActiveSection] = useState(readSectionFromHash);
   const [selectedSpace, setSelectedSpace] = useState(null);
   const [pricingProfile, setPricingProfile] = useState('GENERAL');
-  const [pilotModalOpen, setPilotModalOpen] = useState(false);
 
   const reducedMotion = useReducedMotion();
   const lenisRef = useRef(null);
@@ -107,12 +105,12 @@ export function OmegaLandingPage({ onEnterApp }) {
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (selectedSpace || pilotModalOpen) {
+    if (selectedSpace) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [selectedSpace, pilotModalOpen]);
+  }, [selectedSpace]);
 
   // Seguimiento de sección activa
   useEffect(() => {
@@ -167,17 +165,6 @@ export function OmegaLandingPage({ onEnterApp }) {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, [scrollToSection]);
 
-  function navigateToApp(intent = 'login') {
-    if (typeof onEnterApp === 'function') {
-      onEnterApp(intent);
-      return;
-    }
-    if (typeof window !== 'undefined') {
-      const base = OMEGA_APP_URL.replace(/\/+$/, '');
-      window.open(intent === 'register' ? `${base}/?auth=register` : base, '_self');
-    }
-  }
-
   function handleSelectPlanForSpace(spaceId) {
     setPricingProfile(spaceId);
     setSelectedSpace(null);
@@ -200,16 +187,11 @@ export function OmegaLandingPage({ onEnterApp }) {
       <Navbar
         activeSection={activeSection}
         onNavigateSection={(id) => scrollToSection(id)}
-        onLogin={() => navigateToApp('login')}
-        onStartFree={() => navigateToApp('register')}
       />
 
       <main className="relative z-10 flex-1">
         {/* Bloque 1: Hero */}
-        <HeroKeynote
-          onStartFree={() => navigateToApp('register')}
-          onViewSample={() => scrollToSection('informe')}
-        />
+        <HeroKeynote onViewSample={() => scrollToSection('informe')} />
 
         {/* Bloque 2: Declaración */}
         <DeclarationReveal />
@@ -227,29 +209,18 @@ export function OmegaLandingPage({ onEnterApp }) {
         <PricingSection
           pricingProfile={pricingProfile}
           onChangeProfile={setPricingProfile}
-          onStartApp={navigateToApp}
-          onRequestPilot={() => setPilotModalOpen(true)}
         />
 
         {/* Bloque 7: Cierre */}
-        <FinalKeynote onStartFree={() => navigateToApp('register')} />
+        <FinalKeynote />
       </main>
 
-      <Footer onOpenLegalApp={navigateToApp} />
+      <Footer />
 
       <SpaceModal
         space={selectedSpace}
         onClose={() => setSelectedSpace(null)}
         onSelectPlanForSpace={handleSelectPlanForSpace}
-      />
-
-      <PilotRequestModal
-        open={pilotModalOpen}
-        onClose={() => setPilotModalOpen(false)}
-        onEnterApp={(intent) => {
-          setPilotModalOpen(false);
-          navigateToApp(intent);
-        }}
       />
     </div>
   );

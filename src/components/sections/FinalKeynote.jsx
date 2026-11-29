@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
  * El eclipse sube desde abajo, "Omega, la confianza vale." y el botón "Crear cuenta gratis".
  * Sin microtexto.
  */
-export function FinalKeynote({ onStartFree }) {
+export function FinalKeynote() {
   const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
@@ -64,13 +64,12 @@ export function FinalKeynote({ onStartFree }) {
         </h2>
 
         <div className="mt-8">
-          <button
-            type="button"
-            onClick={onStartFree}
-            className="inline-flex items-center justify-center rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] min-h-[44px] px-7 text-[15px] font-medium shadow-[0_0_32px_rgba(47,111,237,0.42),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98] cursor-pointer"
+          <a
+            href="#planes"
+            className="inline-flex items-center justify-center rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] min-h-[44px] px-7 text-[15px] font-medium shadow-[0_0_32px_rgba(47,111,237,0.42),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98]"
           >
-            Crear cuenta gratis
-          </button>
+            Hablar por WhatsApp
+          </a>
         </div>
       </div>
     </section>

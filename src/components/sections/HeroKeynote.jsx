@@ -9,7 +9,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1];
  * Eclipse de ~1100 px desplazado a la derecha con tratamiento luminoso de limbo superior derecho,
  * secuencia de carga única, respiración 8 s y panel de producto (máx. 760 px) anclado a la izquierda con fade inferior.
  */
-export function HeroKeynote({ onStartFree, onViewSample }) {
+export function HeroKeynote({ onViewSample }) {
   const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
@@ -108,13 +108,12 @@ export function HeroKeynote({ onStartFree, onViewSample }) {
             transition={{ duration: 0.6, delay: 0.34, ease: EASE_OUT }}
             className="mt-8 flex flex-wrap items-center gap-6"
           >
-            <button
-              type="button"
-              onClick={onStartFree}
-              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] text-[15px] font-medium shadow-[0_0_32px_rgba(47,111,237,0.42),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98] cursor-pointer"
+            <a
+              href="#planes"
+              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] text-[15px] font-medium shadow-[0_0_32px_rgba(47,111,237,0.42),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98]"
             >
               {HERO_CONTENT.ctaPrimary}
-            </button>
+            </a>
 
             <a
               href="#informe"

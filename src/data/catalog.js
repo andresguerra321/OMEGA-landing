@@ -3,10 +3,6 @@
  * Vocabulario único: Lectura, Diagnóstico, Respaldo; General, Desarrollo, Legal.
  */
 
-export const OMEGA_APP_URL =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_OMEGA_APP_URL) ||
-  'http://localhost:5173';
-
 export const LANDING_SECTIONS = [
   { id: 'espacios', label: 'Espacios' },
   { id: 'informe', label: 'Informe' },
@@ -18,7 +14,7 @@ export const HERO_CONTENT = {
   headline: 'Cada hallazgo, con su prueba.',
   headlineLines: ['Cada hallazgo,', 'con su prueba.'],
   subtitle: 'Revisa dispositivos, código y expedientes con citas exactas y sello verificable.',
-  ctaPrimary: 'Crear cuenta gratis',
+  ctaPrimary: 'Hablar por WhatsApp',
   ctaSecondary: 'Ver informe de muestra',
   productRows: [
     { space: 'General', result: 'Equipo y celular sin amenazas' },
@@ -222,13 +218,7 @@ export const LANDING_FAQ = [
   },
 ];
 
-export const PILOT_SUMMARY_TEXT = [
-  'OMEGA · Resumen de Piloto Empresarial',
-  'Plan Enterprise: $299.900 COP/mes o $2.999.000 COP/año (ahorro de 2 meses)',
-  'Capacidad inicial: 5 puestos de equipo · 25 dispositivos · 3.000 créditos mensuales',
-  'Espacios incluidos: General (equipos y celulares), Desarrollo (código y librerías) y Legal (expedientes)',
-  'Despliegue: Nube aislada o instalación privada dentro de tu empresa',
-].join('\n');
+export const PILOT_SUMMARY_REMOVED = true;
 
 export function formatCop(amount) {
   if (amount === 0) return '$0';

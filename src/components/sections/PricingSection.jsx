@@ -59,12 +59,7 @@ function AnimatedCopPrice({ amount, reducedMotion }) {
  * Bloque 6: Planes (Gratis / Pro destacado / Enterprise) + FAQ en acordeón.
  * Borde conic-gradient animado (6 s, único uso) en el plan Pro.
  */
-export function PricingSection({
-  pricingProfile,
-  onChangeProfile,
-  onStartApp,
-  onRequestPilot,
-}) {
+export function PricingSection({ pricingProfile, onChangeProfile }) {
   const [billingCycle, setBillingCycle] = useState('monthly');
   const [openFaq, setOpenFaq] = useState(0);
   const reducedMotion = Boolean(useReducedMotion());
@@ -245,23 +240,16 @@ export function PricingSection({
                     ))}
                   </ul>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (plan.ctaAction === 'pilot') {
-                        onRequestPilot();
-                      } else {
-                        onStartApp(plan.ctaAction === 'register' ? 'register' : 'login');
-                      }
-                    }}
-                    className={`mt-6 w-full min-h-[44px] rounded-2xl px-5 text-[15px] font-medium transition-transform duration-150 active:scale-[0.98] cursor-pointer ${
+                  <a
+                    href="#planes"
+                    className={`mt-6 inline-flex items-center justify-center w-full min-h-[44px] rounded-2xl px-5 text-[15px] font-medium transition-transform duration-150 active:scale-[0.98] ${
                       isPro
                         ? 'bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] shadow-[0_0_32px_rgba(47,111,237,0.38),inset_0_1px_0_rgba(255,255,255,0.22)]'
                         : 'bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] text-[#F8FAFC]'
                     }`}
                   >
                     {plan.ctaLabel}
-                  </button>
+                  </a>
                 </div>
               </article>
             );

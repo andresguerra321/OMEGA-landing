@@ -7,7 +7,7 @@ import { OmegaBrandMark } from '../OmegaBrandMark';
  * Navegación flotante superior.
  * En 390 px oculta "Iniciar sesión" (disponible en footer y modal) y mantiene CTA en una línea.
  */
-export function Navbar({ activeSection, onNavigateSection, onLogin, onStartFree }) {
+export function Navbar({ activeSection, onNavigateSection }) {
   const [condensed, setCondensed] = useState(false);
   const { scrollY, scrollYProgress } = useScroll();
   const reducedMotion = useReducedMotion();
@@ -78,21 +78,16 @@ export function Navbar({ activeSection, onNavigateSection, onLogin, onStartFree 
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onLogin}
-            className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-3 text-[14px] font-medium text-[#94A3B8] hover:text-[#F8FAFC] whitespace-nowrap transition-colors duration-150 cursor-pointer"
+          <a
+            href="#planes"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigateSection('planes');
+            }}
+            className="inline-flex items-center justify-center min-h-[44px] rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] text-[14px] font-medium px-4 whitespace-nowrap shadow-[0_0_24px_rgba(47,111,237,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98]"
           >
-            Iniciar sesión
-          </button>
-
-          <button
-            type="button"
-            onClick={onStartFree}
-            className="inline-flex items-center justify-center min-h-[44px] rounded-2xl bg-[#2F6FED] hover:bg-[#3B7BF2] text-[#F8FAFC] text-[14px] font-medium px-4 whitespace-nowrap shadow-[0_0_24px_rgba(47,111,237,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-150 active:scale-[0.98] cursor-pointer"
-          >
-            Crear cuenta gratis
-          </button>
+            Hablar por WhatsApp
+          </a>
         </div>
 
         {!reducedMotion && (
