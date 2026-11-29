@@ -6,8 +6,8 @@ const EASE_OUT = [0.22, 1, 0.36, 1];
 
 /**
  * Bloque 1: Hero monumental.
- * Eclipse (~110vh, desplazado a la derecha, respiración 8 s) con limbo cobalto arriba a la derecha,
- * secuencia de carga única y panel de producto asomando abajo con 3 filas alineadas.
+ * Eclipse de ~1100 px desplazado a la derecha con tratamiento luminoso de limbo superior derecho,
+ * secuencia de carga única, respiración 8 s y panel de producto (máx. 760 px) anclado a la izquierda con fade inferior.
  */
 export function HeroKeynote({ onStartFree, onViewSample }) {
   const sectionRef = useRef(null);
@@ -24,13 +24,13 @@ export function HeroKeynote({ onStartFree, onViewSample }) {
     <section
       id="plataforma"
       ref={sectionRef}
-      className="relative min-h-[100svh] flex flex-col justify-between bg-[#05070B] overflow-hidden pt-32 sm:pt-36 pb-0"
+      className="relative min-h-[100svh] flex flex-col justify-between bg-[#05070B] overflow-hidden pt-28 sm:pt-32 pb-0"
     >
-      {/* Plano medio: Eclipse monumental (~110vh) desplazado a la derecha */}
+      {/* Plano medio: Eclipse monumental (~1100 px) desplazado parcialmente fuera de pantalla a la derecha */}
       <motion.div
         aria-hidden="true"
         style={reducedMotion ? undefined : { y: eclipseParallaxY }}
-        className="pointer-events-none absolute -top-[10vh] right-[-34vw] sm:right-[-20vw] lg:right-[-10vw] w-[110vh] h-[110vh] select-none"
+        className="pointer-events-none absolute -top-[160px] right-[-520px] sm:right-[-360px] lg:right-[-220px] w-[1100px] h-[1100px] select-none"
       >
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
@@ -44,27 +44,27 @@ export function HeroKeynote({ onStartFree, onViewSample }) {
               className="absolute -inset-16 rounded-full"
               style={{
                 background:
-                  'radial-gradient(circle at 74% 24%, rgba(47, 111, 237, 0.36) 0%, rgba(47, 111, 237, 0.12) 34%, rgba(5, 7, 11, 0) 68%)',
+                  'radial-gradient(circle at 68% 18%, rgba(47, 111, 237, 0.34) 0%, rgba(47, 111, 237, 0.12) 38%, rgba(5, 7, 11, 0) 68%)',
               }}
             />
-            {/* Cuerpo obsidiana del eclipse */}
+            {/* Cuerpo obsidiana del eclipse con sombra exterior azul ~140 px y brillo interior en limbo superior derecho */}
             <div
               className="absolute inset-0 rounded-full"
               style={{
                 background:
-                  'radial-gradient(circle at 74% 24%, rgba(47, 111, 237, 0.24) 0%, rgba(11, 16, 27, 0.94) 36%, #05070B 72%)',
+                  'radial-gradient(circle at 68% 16%, rgba(47, 111, 237, 0.26) 0%, rgba(11, 16, 27, 0.94) 44%, #05070B 78%)',
                 boxShadow:
-                  'inset -16px 14px 48px rgba(147, 197, 253, 0.22), inset 24px -24px 72px rgba(2, 4, 8, 0.96)',
+                  '0 0 140px rgba(47, 111, 237, 0.32), inset -12px 10px 42px rgba(147, 197, 253, 0.28), inset 0 -24px 60px rgba(2, 4, 8, 0.96)',
               }}
             />
-            {/* Limbo cobalto especular arriba a la derecha */}
+            {/* Borde luminoso visible de 1.5 px en el limbo superior derecho */}
             <div
-              className="absolute inset-0 rounded-full border border-[#2F6FED]/55"
+              className="absolute inset-0 rounded-full border-[1.5px] border-[rgba(147,197,253,0.5)]"
               style={{
                 maskImage:
-                  'linear-gradient(225deg, #000 0%, rgba(0,0,0,0.45) 32%, transparent 62%)',
+                  'linear-gradient(225deg, #000 0%, rgba(0,0,0,0.5) 36%, transparent 66%)',
                 WebkitMaskImage:
-                  'linear-gradient(225deg, #000 0%, rgba(0,0,0,0.45) 32%, transparent 62%)',
+                  'linear-gradient(225deg, #000 0%, rgba(0,0,0,0.5) 36%, transparent 66%)',
               }}
             />
           </div>
@@ -72,7 +72,7 @@ export function HeroKeynote({ onStartFree, onViewSample }) {
       </motion.div>
 
       {/* Contenido principal alineado a la izquierda */}
-      <div className="relative z-10 max-w-6xl mx-auto w-full px-6 flex-1 flex flex-col justify-center py-12">
+      <div className="relative z-10 max-w-6xl mx-auto w-full px-6 flex-1 flex flex-col justify-center py-8">
         <div className="max-w-4xl">
           <h1 className="font-display text-[40px] sm:text-[64px] lg:text-[96px] font-semibold tracking-[-0.04em] leading-[0.98] text-[#F8FAFC]">
             {HERO_CONTENT.headlineLines.map((line, index) => (
@@ -97,7 +97,7 @@ export function HeroKeynote({ onStartFree, onViewSample }) {
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.26, ease: EASE_OUT }}
-            className="mt-8 text-[17px] sm:text-[18px] text-[#94A3B8] max-w-[54ch] leading-[1.6]"
+            className="mt-6 text-[17px] sm:text-[18px] text-[#94A3B8] max-w-[54ch] leading-[1.6]"
           >
             {HERO_CONTENT.subtitle}
           </motion.p>
@@ -130,19 +130,25 @@ export function HeroKeynote({ onStartFree, onViewSample }) {
         </div>
       </div>
 
-      {/* Primer plano: Panel de producto asomando abajo con 3 filas alineadas */}
+      {/* Primer plano: Panel de producto máx. 760 px anclado a la izquierda, con fade inferior */}
       <motion.div
         initial={reducedMotion ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.42, ease: EASE_OUT }}
-        className="relative z-10 max-w-6xl mx-auto w-full px-6 pt-6"
+        className="relative z-10 max-w-6xl mx-auto w-full px-6 pt-4"
       >
-        <div className="omega-glass rounded-t-3xl border-b-0 overflow-hidden">
+        <div
+          className="omega-glass w-full max-w-[760px] rounded-t-3xl border-b-0 overflow-hidden"
+          style={{
+            maskImage: 'linear-gradient(180deg, #000 0%, #000 54%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(180deg, #000 0%, #000 54%, transparent 100%)',
+          }}
+        >
           <div className="divide-y divide-white/[0.08]">
             {HERO_CONTENT.productRows.map((row) => (
               <div
                 key={row.space}
-                className="grid grid-cols-1 sm:grid-cols-[180px_1fr] items-baseline gap-2 sm:gap-8 px-6 sm:px-8 py-4 sm:py-5"
+                className="grid grid-cols-1 sm:grid-cols-[160px_1fr] items-baseline gap-1 sm:gap-8 px-6 sm:px-8 py-3.5 sm:py-4"
               >
                 <span className="font-display text-[15px] sm:text-[18px] font-medium tracking-[-0.02em] text-[#F8FAFC]">
                   {row.space}
