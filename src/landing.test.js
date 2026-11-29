@@ -32,7 +32,7 @@ test('catalog mantiene datos reales en COP, vocabulario único y cero palabras p
   assert.equal(EDITORIAL_SPACES.map((p) => p.id).join(','), 'GENERAL,DEVELOPER,LEGAL');
   assert.equal(
     EDITORIAL_SPACES.map((p) => p.image).join(','),
-    '/media/space-personal.jpg,/media/space-dev.jpg,/media/space-legal.jpg',
+    '/media/space-personal.png,/media/space-dev.png,/media/space-legal.png',
   );
   assert.equal(DRIVE_PRIVACY_MODES.map((m) => m.id).join(','), 'cloud,private');
   assert.equal(PRIVACY_SPECS.map((s) => s.value).join(','), 'Solo lectura,Sello digital,En tu empresa');

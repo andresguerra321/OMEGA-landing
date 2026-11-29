@@ -128,7 +128,7 @@ export function SpacesShowcase({ onOpenSpace }) {
                   width={activeSpace.imageWidth}
                   height={activeSpace.imageHeight}
                   decoding="async"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-right"
                 />
               </motion.div>
             </AnimatePresence>

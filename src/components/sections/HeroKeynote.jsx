@@ -71,6 +71,33 @@ export function HeroKeynote({ onViewSample }) {
                   'linear-gradient(225deg, #000 0%, rgba(0,0,0,0.5) 36%, transparent 66%)',
               }}
             />
+
+            {/* Aura minimalista con el emblema blanco Ω */}
+            <div className="hidden md:flex absolute inset-0 items-center justify-center pr-24 pb-20">
+              <div className="relative flex items-center justify-center w-44 h-44">
+                <div
+                  className="absolute inset-0 rounded-full"
+                  style={{
+                    background:
+                      'radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(47, 111, 237, 0.24) 40%, rgba(5, 7, 11, 0) 74%)',
+                  }}
+                />
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="relative z-10 w-24 h-24 text-[#FFFFFF] drop-shadow-[0_0_28px_rgba(47,111,237,0.45)]"
+                >
+                  <path
+                    d="M5 18.5H9.2V16.2C7.4 14.9 6.3 12.9 6.3 10.6C6.3 7.3 8.85 4.8 12 4.8C15.15 4.8 17.7 7.3 17.7 10.6C17.7 12.9 16.6 14.9 14.8 16.2V18.5H19"
+                    stroke="currentColor"
+                    strokeWidth={1.75}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
           </div>
         </motion.div>
       </motion.div>

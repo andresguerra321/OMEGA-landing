@@ -39,30 +39,30 @@ export function DriveModePrivacy() {
       data-drive-mode={driveMode}
       className="relative py-12 sm:py-16 flex items-center overflow-hidden bg-[#05070B] border-t border-white/[0.06]"
     >
-      {/* Plano medio: recorte oscuro a sangrado completo con parallax lento */}
+      {/* Plano medio: fotografía de servidores locales Omega a sangrado completo con parallax lento */}
       <motion.div
         aria-hidden="true"
         style={reducedMotion ? undefined : { y: photoY }}
         className="pointer-events-none absolute -inset-y-8 inset-x-0"
       >
         <img
-          src="/media/space-legal.jpg"
+          src="/media/privacy-servers.png"
           alt=""
-          width={896}
-          height={1120}
+          width={1695}
+          height={608}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-right"
         />
       </motion.div>
 
-      {/* Velo #05070B (0.68–0.75) para legibilidad AA */}
+      {/* Velo #05070B direccional para legibilidad AA a la izquierda y visibilidad del hardware a la derecha */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(90deg, rgba(5,7,11,0.75) 0%, rgba(5,7,11,0.68) 60%, rgba(5,7,11,0.72) 100%)',
+            'linear-gradient(90deg, rgba(5,7,11,0.88) 0%, rgba(5,7,11,0.72) 48%, rgba(5,7,11,0.28) 100%)',
         }}
       />
 

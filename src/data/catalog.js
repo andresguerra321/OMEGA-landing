@@ -65,10 +65,10 @@ export const EDITORIAL_SPACES = [
     title: 'Dispositivos y enlaces',
     description:
       'Inspecciona computadores, celulares por cable y enlaces sospechosos sin copiar archivos.',
-    image: '/media/space-personal.jpg',
-    imageAlt: 'Computador y teléfono móvil sobre superficie oscura listos para revisión',
-    imageWidth: 896,
-    imageHeight: 1120,
+    image: '/media/space-personal.png',
+    imageAlt: 'Computador, teléfono celular y módulo Omega conectados por cable',
+    imageWidth: 1376,
+    imageHeight: 768,
     facts: [
       { label: 'Equipos', value: 'PC, Mac, Android y iPhone' },
       { label: 'Método', value: 'Solo lectura por cable' },
@@ -106,10 +106,10 @@ export const EDITORIAL_SPACES = [
     title: 'Código y entregas',
     description:
       'Analiza repositorios y librerías externas antes de publicar para frenar riesgos a tiempo.',
-    image: '/media/space-dev.jpg',
-    imageAlt: 'Capas de vidrio y metal con haz cobalto para análisis de software',
-    imageWidth: 896,
-    imageHeight: 1120,
+    image: '/media/space-dev.png',
+    imageAlt: 'Computador con editor de código y prisma metálico Omega para análisis de software',
+    imageWidth: 1376,
+    imageHeight: 768,
     facts: [
       { label: 'Alcance', value: 'Código y dependencias' },
       { label: 'Criterio', value: 'Puntaje explicable' },
@@ -147,10 +147,10 @@ export const EDITORIAL_SPACES = [
     title: 'Expedientes y contratos',
     description:
       'Lee expedientes extensos y responde con la página exacta donde consta cada cláusula.',
-    image: '/media/space-legal.jpg',
-    imageAlt: 'Expedientes confidenciales y prisma de cristal sobre piedra negra',
-    imageWidth: 896,
-    imageHeight: 1120,
+    image: '/media/space-legal.png',
+    imageAlt: 'Expedientes confidenciales, contratos y sello metálico Omega sobre superficie oscura',
+    imageWidth: 1376,
+    imageHeight: 768,
     facts: [
       { label: 'Capacidad', value: 'Hasta 1.000 páginas' },
       { label: 'Respaldo', value: 'Cita por página exacta' },
