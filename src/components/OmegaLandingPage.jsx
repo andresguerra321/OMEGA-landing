@@ -50,6 +50,7 @@ export function OmegaLandingPage() {
   const [activeSection, setActiveSection] = useState(readSectionFromHash);
   const [selectedSpace, setSelectedSpace] = useState(null);
   const [pricingProfile, setPricingProfile] = useState('GENERAL');
+  const [lenisInstance, setLenisInstance] = useState(null);
 
   const reducedMotion = useReducedMotion();
   const lenisRef = useRef(null);
@@ -112,10 +113,12 @@ export function OmegaLandingPage() {
       },
     });
     lenisRef.current = lenis;
+    setLenisInstance(lenis);
 
     return () => {
       lenis.destroy();
       lenisRef.current = null;
+      setLenisInstance(null);
     };
   }, [reducedMotion]);
 
@@ -209,7 +212,7 @@ export function OmegaLandingPage() {
 
       <main className="relative z-10 flex-1">
         {/* Bloque 1: Hero (above the fold, eager) */}
-        <HeroKeynote onViewSample={() => scrollToSection('informe')} />
+        <HeroKeynote lenis={lenisInstance} onViewSample={() => scrollToSection('informe')} />
 
         {/* Bloques 2-7 bajo el pliegue (carga diferida) */}
         <Suspense fallback={null}>

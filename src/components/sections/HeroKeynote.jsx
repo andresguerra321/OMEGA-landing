@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { HERO_CONTENT, WHATSAPP_MESSAGES, whatsappLink } from '../../data/catalog';
 
 const TABS = {
@@ -37,28 +38,109 @@ const TABS = {
 const TAB_KEYS = ['general', 'desarrollo', 'legal'];
 
 /**
- * Bloque 1: Hero centrado con ventana interactiva de evidencia emergiendo abajo.
+ * Bloque 1: Hero centrado con marca Ω monumental en profundidad y ventana interactiva ligada a Lenis.
  */
-export function HeroKeynote({ onViewSample }) {
+export function HeroKeynote({ lenis, onViewSample }) {
+  const heroRef = useRef(null);
   const [activeTab, setActiveTab] = useState('desarrollo');
+  const reducedMotion = Boolean(useReducedMotion());
   const current = TABS[activeTab];
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || reducedMotion) return undefined;
+
+    const updateProgress = (scroll) => {
+      const progress = Math.min(Math.max(scroll / 500, 0), 1);
+      el.style.setProperty('--p', progress.toFixed(4));
+    };
+
+    if (lenis) {
+      const handleScroll = ({ scroll }) => updateProgress(scroll);
+      lenis.on('scroll', handleScroll);
+      return () => lenis.off('scroll', handleScroll);
+    }
+
+    const onNativeScroll = () => updateProgress(window.scrollY || 0);
+    window.addEventListener('scroll', onNativeScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onNativeScroll);
+  }, [lenis, reducedMotion]);
 
   return (
     <section
       id="plataforma"
+      ref={heroRef}
+      style={{ '--p': 0 }}
       className="relative overflow-hidden bg-[#05070B] text-[#F8FAFC] pt-28 sm:pt-32 pb-8 px-6"
     >
-      {/* Resplandor cobalto amplio detrás de la ventana de producto */}
+      {/* 1. Marca Ω monumental (parallax + escala con Lenis) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[320px] -translate-x-1/2 h-[480px] w-[960px] rounded-full blur-3xl"
-        style={{
-          background:
-            'radial-gradient(ellipse at center, rgba(47,111,237,0.22) 0%, rgba(47,111,237,0.08) 40%, rgba(5,7,11,0) 74%)',
-        }}
-      />
+        className="pointer-events-none absolute left-1/2 top-10 select-none"
+        style={
+          reducedMotion
+            ? { transform: 'translate3d(-50%, 0, 0)' }
+            : {
+                transform:
+                  'translate3d(-50%, calc(var(--p) * 90px), 0) scale(calc(1 + var(--p) * 0.12))',
+                opacity: 'calc(1 - var(--p) * 0.85)',
+              }
+        }
+      >
+        <div
+          className="absolute inset-0 -z-10 rounded-full blur-[90px]"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(47,111,237,0.28) 0%, rgba(47,111,237,0.06) 50%, transparent 75%)',
+          }}
+        />
 
-      <div className="relative z-10 mx-auto max-w-6xl text-center">
+        <svg
+          width="540"
+          height="540"
+          viewBox="0 0 200 200"
+          fill="none"
+          className="w-[340px] sm:w-[520px] h-auto"
+          style={{
+            maskImage: 'linear-gradient(to bottom, #000 25%, transparent 92%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, #000 25%, transparent 92%)',
+          }}
+        >
+          <defs>
+            <linearGradient id="omegaHeroStroke" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#8AB4FF" stopOpacity="0.45" />
+              <stop offset="55%" stopColor="#2F6FED" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#05070B" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <text
+            x="50%"
+            y="68%"
+            textAnchor="middle"
+            fontSize="165"
+            fontWeight="300"
+            fill="rgba(47, 111, 237, 0.04)"
+            stroke="url(#omegaHeroStroke)"
+            strokeWidth="1.2"
+            fontFamily="Inter, system-ui, sans-serif"
+          >
+            Ω
+          </text>
+        </svg>
+      </div>
+
+      {/* 2. Titular, subtítulo y CTAs */}
+      <div
+        className="relative z-10 mx-auto max-w-6xl text-center"
+        style={
+          reducedMotion
+            ? undefined
+            : {
+                transform: 'translate3d(0, calc(var(--p) * -28px), 0)',
+                opacity: 'calc(1 - var(--p) * 0.6)',
+              }
+        }
+      >
         <h1 className="mx-auto max-w-4xl font-display text-[40px] sm:text-[64px] lg:text-[84px] font-semibold tracking-[-0.04em] leading-[1.02] bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#F8FAFC]/75 bg-clip-text text-transparent">
           {HERO_CONTENT.headline}
         </h1>
@@ -91,13 +173,20 @@ export function HeroKeynote({ onViewSample }) {
         </div>
       </div>
 
-      {/* Ventana de producto emergiendo y fundiéndose abajo */}
+      {/* 3. Tarjeta del informe: se endereza de 6deg a 0deg con el scroll de Lenis */}
       <div
-        className="relative z-10 mx-auto mt-12 max-w-4xl"
+        className="relative z-20 mx-auto mt-12 max-w-4xl"
         style={{
           maskImage: 'linear-gradient(to bottom, #000 72%, rgba(0,0,0,0.45) 92%, transparent 100%)',
           WebkitMaskImage:
             'linear-gradient(to bottom, #000 72%, rgba(0,0,0,0.45) 92%, transparent 100%)',
+          transformOrigin: 'center top',
+          ...(reducedMotion
+            ? {}
+            : {
+                transform:
+                  'perspective(1200px) rotateX(calc(6deg - var(--p) * 6deg)) scale(calc(0.97 + var(--p) * 0.03))',
+              }),
         }}
       >
         {/* Línea cenital de 1 px iluminada en el borde superior */}
@@ -107,7 +196,6 @@ export function HeroKeynote({ onViewSample }) {
         />
 
         <div className="omega-glass rounded-3xl overflow-hidden">
-          {/* Barra superior con pestañas interactivas */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] px-6 py-4">
             <div className="flex items-center gap-2.5 text-[14px] font-medium text-[#94A3B8]">
               <span className="font-display text-[15px] font-semibold text-[#FFFFFF]">Ω</span>
@@ -141,7 +229,6 @@ export function HeroKeynote({ onViewSample }) {
             </div>
           </div>
 
-          {/* Cuerpo de la prueba activa */}
           <div
             key={activeTab}
             className="grid gap-6 p-6 sm:p-8 sm:grid-cols-3 text-left motion-safe:animate-[fadeIn_180ms_cubic-bezier(0.22,1,0.36,1)]"
