@@ -209,31 +209,29 @@ export const PRIVACY_SPECS = [
 ];
 
 export const PROFILE_ACCESS_NOTES = {
-  GENERAL: 'El espacio General incluye acceso gratuito permanente.',
-  DEVELOPER: 'El espacio Desarrollo requiere plan Pro o Enterprise.',
-  LEGAL: 'El espacio Legal requiere plan Pro o Enterprise.',
+  GENERAL: 'El espacio General incluye una revisión inicial sin costo.',
+  DEVELOPER: 'El espacio Desarrollo está disponible en los planes Pro y Enterprise.',
+  LEGAL: 'El espacio Legal está disponible en los planes Pro y Enterprise.',
 };
 
 export const LANDING_FAQ = [
   {
-    q: '¿Qué pasa si uso todos los créditos del mes?',
-    a: 'Nunca se generan cobros sorpresa ni recargas automáticas. Puedes esperar a la renovación mensual o comprar un paquete adicional de 200 créditos por $29.900 COP con 12 meses de vigencia.',
+    q: '¿Cómo empiezo a trabajar con Omega?',
+    a: 'Escríbenos por WhatsApp, cuéntanos qué necesitas revisar y coordinamos la demostración o la activación del plan sin cobros sorpresa.',
   },
   {
     q: '¿Mis archivos o documentos quedan guardados en Omega?',
-    a: 'No. Los archivos, respaldos de teléfonos y enlaces revisados se descartan al terminar el diagnóstico. Solo conservas tus resultados si decides guardarlos.',
+    a: 'No. Los archivos, respaldos de teléfonos y enlaces revisados se descartan al terminar el diagnóstico. Solo conservas tus resultados.',
   },
   {
-    q: '¿Descargar informes en PDF tiene algún costo adicional?',
-    a: 'No. Generar y descargar reportes desde revisiones ya hechas cuesta 0 créditos e incluye un sello digital único para comprobar su integridad.',
+    q: '¿Los informes en PDF tienen algún costo adicional?',
+    a: 'No. Cada revisión incluye su informe en PDF sin costo adicional y con un sello digital único para comprobar su integridad.',
   },
   {
-    q: '¿Puedo cancelar o cambiar mi suscripción cuando quiera?',
-    a: 'Sí. Si cancelas la renovación conservas el acceso y los créditos restantes hasta finalizar el período pagado, sin penalidades.',
+    q: '¿Puedo cancelar o cambiar mi plan cuando quiera?',
+    a: 'Sí. Puedes cambiar de plan o cancelar la renovación al finalizar el período contratado, sin permanencias ni penalidades.',
   },
 ];
-
-export const PILOT_SUMMARY_REMOVED = true;
 
 export function formatCop(amount) {
   if (amount === 0) return '$0';
@@ -245,11 +243,12 @@ export function getPlansForProfile(profileId, billingCycle) {
   const spaceLabel =
     EDITORIAL_SPACES.find((item) => item.id === profileId)?.label || 'General';
 
+  // TODO: confirmar con el dueño qué se ofrece como prueba gratuita.
   return [
     {
       id: 'FREE',
       name: 'Gratis',
-      tagline: 'Para explorar Omega en tu equipo personal.',
+      tagline: 'Para conocer Omega en una revisión inicial.',
       priceMonthly: 0,
       priceAnnual: null,
       displayPrice: '$0',
@@ -257,16 +256,15 @@ export function getPlansForProfile(profileId, billingCycle) {
       unitLabel: '/mes',
       subtext:
         profileId === 'GENERAL'
-          ? '30 créditos de bienvenida al crear tu cuenta'
-          : `Actualiza a Pro para usar ${spaceLabel}`,
+          ? 'Revisión inicial sin costo en espacio General'
+          : `Disponible en Pro para usar ${spaceLabel}`,
       featured: false,
-      ctaLabel: 'Crear cuenta gratis',
-      ctaAction: 'register',
+      ctaLabel: 'Consultar plan Gratis',
       ctaVariant: 'secondary',
       features: [
-        '1 usuario y 1 dispositivo vinculado',
+        '1 usuario y 1 dispositivo evaluado',
         'Revisión de computador y enlaces sospechosos',
-        'Diagnóstico de celulares con tus créditos',
+        'Informe con hallazgos y sello digital',
       ],
     },
     {
@@ -283,8 +281,7 @@ export function getPlansForProfile(profileId, billingCycle) {
         ? 'COP, equivale a $49.917/mes (ahorras 2 meses)'
         : 'COP o $599.000 al año',
       featured: true,
-      ctaLabel: 'Elegir Pro',
-      ctaAction: 'subscribe',
+      ctaLabel: 'Consultar plan Pro',
       ctaVariant: 'primary',
       features: [
         '500 créditos mensuales incluidos',
@@ -305,8 +302,7 @@ export function getPlansForProfile(profileId, billingCycle) {
         ? 'COP, equivale a $249.917/mes (ahorras 2 meses)'
         : 'COP, facturación corporativa disponible',
       featured: false,
-      ctaLabel: 'Solicitar piloto',
-      ctaAction: 'pilot',
+      ctaLabel: 'Consultar plan Enterprise',
       ctaVariant: 'secondary',
       features: [
         '3.000 créditos mensuales compartidos',

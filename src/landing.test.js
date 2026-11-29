@@ -11,11 +11,14 @@ import {
   LANDING_FAQ,
   LANDING_SECTIONS,
   PRIVACY_SPECS,
+  WHATSAPP_MESSAGES,
+  WHATSAPP_NUMBER,
   getPlansForProfile,
+  whatsappLink,
 } from './data/catalog.js';
 
 const FORBIDDEN_COPY =
-  /\b(RAM|STIX2?|YARA|AppSec|SBOM|CycloneDX|SPDX|SARIF|Ollama|Rust|Tauri|Manifest\.db|ADB|WMI|HTTP|OSINT|SELF_HOSTED|CTI|MVT|YouTube|WebGL|QA|ficticio|borrador en revisión|potente|solución integral|sin concesiones|control total|revolucionario)\b|ventas@omega-sec\.local|:memory:|omega-demo\.mp4/i;
+  /\b(RAM|STIX2?|YARA|AppSec|SBOM|CycloneDX|SPDX|SARIF|Ollama|Rust|Tauri|Manifest\.db|ADB|WMI|HTTP|OSINT|SELF_HOSTED|CTI|MVT|YouTube|WebGL|QA|ficticio|borrador en revisión|potente|solución integral|sin concesiones|control total|revolucionario|Iniciar sesión|Crear cuenta gratis|créditos de bienvenida)\b|ventas@omega-sec\.local|:memory:|omega-demo\.mp4/i;
 
 test('catalog mantiene datos reales en COP, vocabulario único y cero palabras prohibidas', () => {
   assert.equal(
@@ -43,6 +46,16 @@ test('catalog mantiene datos reales en COP, vocabulario único y cero palabras p
   const annual = getPlansForProfile('LEGAL', 'annual');
   assert.equal(annual[1].displayPrice, '$599.000');
   assert.equal(annual[2].displayPrice, '$2.999.000');
+
+  assert.equal(WHATSAPP_NUMBER, '573185602203');
+  assert.equal(
+    whatsappLink(WHATSAPP_MESSAGES.general),
+    'https://wa.me/573185602203?text=Hola%2C%20quiero%20conocer%20Omega.',
+  );
+  assert.equal(
+    whatsappLink(WHATSAPP_MESSAGES.plan('Pro')),
+    'https://wa.me/573185602203?text=Hola%2C%20me%20interesa%20el%20plan%20Pro%20de%20Omega.',
+  );
 
   const serialized = JSON.stringify({
     HERO_CONTENT,
@@ -126,28 +139,25 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
 
     const container = dom.window.document.getElementById('root');
     const root = createRoot(container);
-    const intents = [];
 
     await act(async () => {
       root.render(
         React.createElement(
           MotionConfig,
           { reducedMotion: 'always' },
-          React.createElement(OmegaLandingPage, {
-            onEnterApp: (intent) => intents.push(intent),
-          }),
+          React.createElement(OmegaLandingPage),
         ),
       );
     });
 
     const fullText = container.textContent || '';
 
-    // Navbar 390px fix
-    const loginBtn = Array.from(container.querySelectorAll('header nav button')).find(
-      (btn) => btn.textContent?.trim() === 'Iniciar sesión',
-    );
-    assert.ok(loginBtn?.className.includes('hidden sm:inline-flex'));
-    assert.ok(loginBtn?.className.includes('whitespace-nowrap'));
+    // Navbar 390px: sin botón de login, solo CTA WhatsApp en una línea
+    const navCta = container.querySelector('header nav a[href^="https://wa.me/"]');
+    assert.ok(navCta);
+    assert.equal(navCta.getAttribute('target'), '_blank');
+    assert.equal(navCta.getAttribute('rel'), 'noopener noreferrer');
+    assert.match(navCta.textContent || '', /Hablar por WhatsApp/);
 
     // Bloque 1: Hero
     assert.match(fullText, /Cada hallazgo,\s*con su prueba\./);
@@ -204,12 +214,6 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     });
     assert.equal(Boolean(container.querySelector('[role="dialog"]')), false);
 
-    // Login trigger
-    await act(async () => {
-      loginBtn.click();
-    });
-    assert.deepEqual(intents, ['login']);
-
     // Bloque 4: Informe de muestra
     assert.match(container.textContent || '', /Así responde Omega\./);
     assert.match(container.textContent || '', /94 \/ 100/);
@@ -232,10 +236,15 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     assert.equal(privSection?.getAttribute('data-drive-mode'), 'private');
     assert.match(container.textContent || '', /Ningún dato sale de tu red\./);
 
-    // Bloque 6: Planes + FAQ
+    // Bloque 6: Planes + FAQ (WhatsApp por plan y sin créditos de bienvenida)
     assert.match(container.textContent || '', /Planes claros en COP\./);
-    assert.match(container.textContent || '', /30 créditos de bienvenida/);
+    assert.match(container.textContent || '', /Consultar plan Gratis/);
+    assert.match(container.textContent || '', /Consultar plan Pro/);
+    assert.match(container.textContent || '', /Consultar plan Enterprise/);
     assert.match(container.textContent || '', /\$59\.900/);
+
+    // Footer con número WhatsApp visible
+    assert.match(container.textContent || '', /\+57 318 560 2203/);
 
     const annualBtn = Array.from(container.querySelectorAll('#planes button')).find((btn) =>
       btn.textContent?.includes('Anual'),
