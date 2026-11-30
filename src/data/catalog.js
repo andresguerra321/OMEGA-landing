@@ -344,14 +344,14 @@ export function getPlansForProfile(profileId, billingCycle) {
       : isDev
         ? 'Para alto volumen de entregas, repositorios y dependencias.'
         : 'Para alto volumen de expedientes extensos y anexos.',
-    priceMonthly: 99900,
-    priceAnnual: 999000,
-    displayPrice: isAnnual ? formatCop(999000) : formatCop(99900),
-    numericPrice: isAnnual ? 999000 : 99900,
+    priceMonthly: 129900,
+    priceAnnual: 1299000,
+    displayPrice: isAnnual ? formatCop(1299000) : formatCop(129900),
+    numericPrice: isAnnual ? 1299000 : 129900,
     unitLabel: isAnnual ? '/año' : '/mes',
     subtext: isAnnual
-      ? 'COP, equivale a $83.250/mes (ahorras 2 meses)'
-      : 'COP o $999.000 al año',
+      ? 'COP, equivale a $108.250/mes (ahorras 2 meses)'
+      : 'COP o $1.299.000 al año',
     featured: false,
     ctaLabel: 'Consultar plan Ultra',
     ctaVariant: 'secondary',
