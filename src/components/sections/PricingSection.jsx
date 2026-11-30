@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown, X } from 'lucide-react';
 import {
   EDITORIAL_SPACES,
   LANDING_FAQ,
@@ -233,18 +233,28 @@ export function PricingSection({ pricingProfile, onChangeProfile }) {
                     <p className="mt-1.5 text-[14px] text-[#94A3B8]">{plan.subtext}</p>
                   </div>
 
-                  <ul className="mt-4 space-y-2 flex-1">
+                  <ul className="mt-4 space-y-2.5 flex-1">
                     {plan.features.map((feature) => (
                       <li
-                        key={feature}
-                        className="flex items-start gap-3 text-[15px] text-[#F8FAFC]"
+                        key={feature.text}
+                        className={`flex items-start gap-3 text-[15px] ${
+                          feature.included ? 'text-[#F8FAFC]' : 'text-[#94A3B8]'
+                        }`}
                       >
-                        <Check
-                          className="w-4 h-4 text-[#2F6FED] shrink-0 mt-1"
-                          strokeWidth={2}
-                          aria-hidden="true"
-                        />
-                        <span>{feature}</span>
+                        {feature.included ? (
+                          <Check
+                            className="w-4 h-4 text-[#2F6FED] shrink-0 mt-1"
+                            strokeWidth={2}
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <X
+                            className="w-4 h-4 text-[#94A3B8] shrink-0 mt-1"
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span>{feature.text}</span>
                       </li>
                     ))}
                   </ul>

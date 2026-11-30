@@ -241,9 +241,7 @@ export function formatCop(amount) {
 export function getPlansForProfile(profileId, billingCycle) {
   const isAnnual = billingCycle === 'annual';
   const isGeneral = profileId === 'GENERAL';
-  const spaceNote = isGeneral
-    ? 'Incluye espacio General'
-    : 'Incluye General, Desarrollo y Legal';
+  const isDev = profileId === 'DEVELOPER';
 
   // TODO: confirmar con el dueño qué se ofrece sin costo en el plan Gratis de General.
   const freePlan = {
@@ -260,9 +258,58 @@ export function getPlansForProfile(profileId, billingCycle) {
     ctaLabel: 'Consultar plan Gratis',
     ctaVariant: 'secondary',
     features: [
-      '1 usuario y 1 dispositivo evaluado',
-      'Revisión de computador y enlaces sospechosos',
-      'Informe con hallazgos y sello digital',
+      { text: '1 usuario y 1 dispositivo vinculado', included: true },
+      { text: 'Revisión pasiva de computador y enlaces sospechosos', included: true },
+      { text: 'Sin análisis de celular por cable ni espacios Desarrollo o Legal', included: false },
+    ],
+  };
+
+  const proFeaturesBySpace = {
+    GENERAL: [
+      { text: '500 créditos mensuales y hasta 5 dispositivos', included: true },
+      { text: 'Auditoría de PC, celulares por cable y verificación de enlaces', included: true },
+      { text: 'Sin puestos de equipo ni instalación privada en tu empresa', included: false },
+    ],
+    DEVELOPER: [
+      { text: '500 créditos/mes para repositorios y librerías (hasta 25 MiB)', included: true },
+      { text: 'Triaje de hallazgos, auditoría de estación y monitoreo cada 6 h', included: true },
+      { text: 'Sin puestos de equipo, políticas de organización ni servidor propio', included: false },
+    ],
+    LEGAL: [
+      { text: '500 créditos/mes para expedientes en PDF, Word e imágenes', included: true },
+      { text: 'Citas exactas por página, cronología del caso y dossier con sello', included: true },
+      { text: 'Sin puestos de despacho, permisos por caso ni servidor propio', included: false },
+    ],
+  };
+
+  const ultraFeaturesBySpace = {
+    GENERAL: [
+      { text: '1.500 créditos mensuales para revisiones frecuentes', included: true },
+      { text: 'PC, celulares por cable, exposición pública e informes con sello', included: true },
+      { text: 'Sin puestos de equipo ni instalación privada en tu empresa', included: false },
+    ],
+    DEVELOPER: [
+      { text: '1.500 créditos/mes para escaneos frecuentes e integración GitHub', included: true },
+      { text: 'Inventario de dependencias, comparador entre entregas y reportes PDF', included: true },
+      { text: 'Sin puestos de equipo ni instalación privada en tu empresa', included: false },
+    ],
+    LEGAL: [
+      { text: '1.500 créditos/mes para expedientes extensos (hasta 1.000 págs.)', included: true },
+      { text: 'Lectura de anexos escaneados, citas exactas y abstención segura', included: true },
+      { text: 'Sin puestos de despacho ni instalación privada en tu empresa', included: false },
+    ],
+  };
+
+  const enterpriseFeaturesBySpace = {
+    DEVELOPER: [
+      { text: '3.000 créditos/mes, 5 puestos de equipo y monitoreo cada hora', included: true },
+      { text: 'Políticas por proyecto, permisos por rol e integración GitHub', included: true },
+      { text: 'Opción de instalación privada dentro de tu empresa', included: true },
+    ],
+    LEGAL: [
+      { text: '3.000 créditos/mes, 5 puestos de despacho y búsqueda por caso', included: true },
+      { text: 'Permisos por expediente, trazabilidad y borrado en cascada', included: true },
+      { text: 'Opción de instalación privada con IA local en tu red', included: true },
     ],
   };
 
@@ -270,7 +317,11 @@ export function getPlansForProfile(profileId, billingCycle) {
     id: 'PRO',
     name: 'Pro',
     badge: 'Recomendado',
-    tagline: 'Para profesionales, consultores y directivos.',
+    tagline: isGeneral
+      ? 'Para proteger tus equipos personales y celulares.'
+      : isDev
+        ? 'Para desarrolladores independientes y consultores técnicos.'
+        : 'Para abogados independientes y consultores jurídicos.',
     priceMonthly: 59900,
     priceAnnual: 599000,
     displayPrice: isAnnual ? formatCop(599000) : formatCop(59900),
@@ -282,17 +333,17 @@ export function getPlansForProfile(profileId, billingCycle) {
     featured: true,
     ctaLabel: 'Consultar plan Pro',
     ctaVariant: 'primary',
-    features: [
-      '500 créditos mensuales incluidos',
-      '1 puesto y hasta 5 dispositivos vinculados',
-      `${spaceNote} e informes PDF con sello`,
-    ],
+    features: proFeaturesBySpace[profileId] || proFeaturesBySpace.GENERAL,
   };
 
   const ultraPlan = {
     id: 'ULTRA',
     name: 'Ultra',
-    tagline: 'Para analistas y equipos con alto volumen de revisión.',
+    tagline: isGeneral
+      ? 'Para uso intensivo en múltiples equipos y enlaces.'
+      : isDev
+        ? 'Para alto volumen de entregas, repositorios y dependencias.'
+        : 'Para alto volumen de expedientes extensos y anexos.',
     priceMonthly: 99900,
     priceAnnual: 999000,
     displayPrice: isAnnual ? formatCop(999000) : formatCop(99900),
@@ -304,17 +355,15 @@ export function getPlansForProfile(profileId, billingCycle) {
     featured: false,
     ctaLabel: 'Consultar plan Ultra',
     ctaVariant: 'secondary',
-    features: [
-      '1.500 créditos mensuales incluidos',
-      'Mayor capacidad operativa para revisiones continuas',
-      'Informes PDF con sello digital ilimitados',
-    ],
+    features: ultraFeaturesBySpace[profileId] || ultraFeaturesBySpace.GENERAL,
   };
 
   const enterprisePlan = {
     id: 'ENTERPRISE',
     name: 'Enterprise',
-    tagline: 'Para empresas, equipos técnicos y despachos.',
+    tagline: isDev
+      ? 'Para equipos de ingeniería con políticas y auditoría central.'
+      : 'Para firmas legales y áreas jurídicas con varios abogados.',
     priceMonthly: 299900,
     priceAnnual: 2999000,
     displayPrice: isAnnual ? formatCop(2999000) : formatCop(299900),
@@ -326,11 +375,7 @@ export function getPlansForProfile(profileId, billingCycle) {
     featured: false,
     ctaLabel: 'Consultar plan Enterprise',
     ctaVariant: 'secondary',
-    features: [
-      '3.000 créditos mensuales compartidos',
-      '5 puestos de equipo, 25 dispositivos e instalación privada',
-      `${spaceNote} con gestión de permisos`,
-    ],
+    features: enterpriseFeaturesBySpace[profileId] || enterpriseFeaturesBySpace.DEVELOPER,
   };
 
   return isGeneral ? [freePlan, proPlan, ultraPlan] : [proPlan, ultraPlan, enterprisePlan];

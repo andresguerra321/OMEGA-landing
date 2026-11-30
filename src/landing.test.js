@@ -260,12 +260,12 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     assert.equal(privSection?.getAttribute('data-drive-mode'), 'private');
     assert.match(container.textContent || '', /Ningún dato sale de tu red\./);
 
-    // Bloque 6: Planes + FAQ (General: Gratis/Pro/Ultra; Legal/Dev: Pro/Ultra/Enterprise)
+    // Bloque 6: Planes + FAQ (General: Gratis/Pro/Ultra; Dev y Legal con funcionalidades propias)
     assert.match(container.textContent || '', /Planes claros en COP\./);
     assert.match(container.textContent || '', /Consultar plan Gratis/);
     assert.match(container.textContent || '', /Consultar plan Pro/);
     assert.match(container.textContent || '', /Consultar plan Ultra/);
-    assert.match(container.textContent || '', /1\.500 créditos mensuales incluidos/);
+    assert.match(container.textContent || '', /1\.500 créditos mensuales para revisiones frecuentes/);
     assert.equal((container.textContent || '').includes('Consultar plan Enterprise'), false);
     assert.match(container.textContent || '', /\$59\.900/);
 
@@ -277,6 +277,16 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     });
     assert.equal((container.textContent || '').includes('Consultar plan Gratis'), false);
     assert.match(container.textContent || '', /Consultar plan Enterprise/);
+    assert.match(container.textContent || '', /Triaje de hallazgos, auditoría de estación y monitoreo cada 6 h/);
+
+    const legalPlanBtn = Array.from(container.querySelectorAll('#planes button')).find(
+      (btn) => btn.textContent?.trim() === 'Legal',
+    );
+    await act(async () => {
+      legalPlanBtn.click();
+    });
+    assert.match(container.textContent || '', /Citas exactas por página, cronología del caso y dossier con sello/);
+    assert.match(container.textContent || '', /Permisos por expediente, trazabilidad y borrado en cascada/);
 
     // Footer con número WhatsApp visible
     assert.match(container.textContent || '', /\+57 318 560 2203/);
