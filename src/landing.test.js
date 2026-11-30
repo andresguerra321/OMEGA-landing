@@ -68,7 +68,8 @@ test('catalog mantiene datos reales en COP, vocabulario único y cero palabras p
     PRIVACY_SPECS,
     LANDING_FAQ,
     monthly,
-    annual,
+    annualLegal,
+    monthlyLegal,
   });
   assert.doesNotMatch(serialized, FORBIDDEN_COPY);
 });

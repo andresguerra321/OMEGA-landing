@@ -242,6 +242,15 @@ export function getPlansForProfile(profileId, billingCycle) {
   const isAnnual = billingCycle === 'annual';
   const isGeneral = profileId === 'GENERAL';
   const isDev = profileId === 'DEVELOPER';
+  const isLegal = profileId === 'LEGAL';
+
+  // TODO: alinear precios diferenciados de Legal en omega_rag.billing_plans antes de activar cobros automáticos.
+  const proMonthly = isLegal ? 89900 : 59900;
+  const proAnnual = isLegal ? 899000 : 599000;
+  const ultraMonthly = isLegal ? 169900 : 129900;
+  const ultraAnnual = isLegal ? 1699000 : 1299000;
+  const entMonthly = isLegal ? 399900 : 299900;
+  const entAnnual = isLegal ? 3999000 : 2999000;
 
   // TODO: confirmar con el dueño si los 200 créditos del plan Gratis son únicos o mensuales.
   const freePlan = {
@@ -322,14 +331,14 @@ export function getPlansForProfile(profileId, billingCycle) {
       : isDev
         ? 'Para desarrolladores independientes y consultores técnicos.'
         : 'Para abogados independientes y consultores jurídicos.',
-    priceMonthly: 59900,
-    priceAnnual: 599000,
-    displayPrice: isAnnual ? formatCop(599000) : formatCop(59900),
-    numericPrice: isAnnual ? 599000 : 59900,
+    priceMonthly: proMonthly,
+    priceAnnual: proAnnual,
+    displayPrice: isAnnual ? formatCop(proAnnual) : formatCop(proMonthly),
+    numericPrice: isAnnual ? proAnnual : proMonthly,
     unitLabel: isAnnual ? '/año' : '/mes',
     subtext: isAnnual
-      ? 'COP, equivale a $49.917/mes (ahorras 2 meses)'
-      : 'COP o $599.000 al año',
+      ? `COP, equivale a ${formatCop(Math.round(proAnnual / 12))}/mes (ahorras 2 meses)`
+      : `COP o ${formatCop(proAnnual)} al año`,
     featured: true,
     ctaLabel: 'Consultar plan Pro',
     ctaVariant: 'primary',
@@ -344,14 +353,14 @@ export function getPlansForProfile(profileId, billingCycle) {
       : isDev
         ? 'Para alto volumen de entregas, repositorios y dependencias.'
         : 'Para alto volumen de expedientes extensos y anexos.',
-    priceMonthly: 129900,
-    priceAnnual: 1299000,
-    displayPrice: isAnnual ? formatCop(1299000) : formatCop(129900),
-    numericPrice: isAnnual ? 1299000 : 129900,
+    priceMonthly: ultraMonthly,
+    priceAnnual: ultraAnnual,
+    displayPrice: isAnnual ? formatCop(ultraAnnual) : formatCop(ultraMonthly),
+    numericPrice: isAnnual ? ultraAnnual : ultraMonthly,
     unitLabel: isAnnual ? '/año' : '/mes',
     subtext: isAnnual
-      ? 'COP, equivale a $108.250/mes (ahorras 2 meses)'
-      : 'COP o $1.299.000 al año',
+      ? `COP, equivale a ${formatCop(Math.round(ultraAnnual / 12))}/mes (ahorras 2 meses)`
+      : `COP o ${formatCop(ultraAnnual)} al año`,
     featured: false,
     ctaLabel: 'Consultar plan Ultra',
     ctaVariant: 'secondary',
@@ -364,13 +373,13 @@ export function getPlansForProfile(profileId, billingCycle) {
     tagline: isDev
       ? 'Para equipos de ingeniería con políticas y auditoría central.'
       : 'Para firmas legales y áreas jurídicas con varios abogados.',
-    priceMonthly: 299900,
-    priceAnnual: 2999000,
-    displayPrice: isAnnual ? formatCop(2999000) : formatCop(299900),
-    numericPrice: isAnnual ? 2999000 : 299900,
+    priceMonthly: entMonthly,
+    priceAnnual: entAnnual,
+    displayPrice: isAnnual ? formatCop(entAnnual) : formatCop(entMonthly),
+    numericPrice: isAnnual ? entAnnual : entMonthly,
     unitLabel: isAnnual ? '/año' : '/mes',
     subtext: isAnnual
-      ? 'COP, equivale a $249.917/mes (ahorras 2 meses)'
+      ? `COP, equivale a ${formatCop(Math.round(entAnnual / 12))}/mes (ahorras 2 meses)`
       : 'COP, facturación corporativa disponible',
     featured: false,
     ctaLabel: 'Consultar plan Enterprise',
