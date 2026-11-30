@@ -170,7 +170,7 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
 
     // Bloque 1: Hero con cabina interactiva por espacio (Fuente -> Evidencia -> Respaldo)
     assert.match(fullText, /Cada hallazgo,\s*con su prueba\./);
-    assert.match(fullText, /Sin señales con las reglas actuales/);
+    assert.match(fullText, /Sin señales detectadas/);
 
     const heroTabs = Array.from(container.querySelectorAll('#plataforma [role="tab"]'));
     assert.equal(heroTabs.length, 3);

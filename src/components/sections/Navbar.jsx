@@ -24,7 +24,7 @@ export function Navbar({ activeSection, onNavigateSection }) {
     <header
       data-condensed={condensed ? 'true' : 'false'}
       className={`fixed top-0 inset-x-0 z-40 px-4 sm:px-6 transition-[padding] duration-300 ${
-        condensed ? 'pt-3' : 'pt-4'
+        condensed ? 'pt-4' : 'pt-6'
       }`}
     >
       <nav

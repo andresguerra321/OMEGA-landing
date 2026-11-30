@@ -24,8 +24,8 @@ const HERO_SPACES = {
     label: 'Desarrollo',
     sourceTitle: 'Repositorio y librerías',
     sourceDetail: 'Código propio y terceros hasta 25 MiB',
-    evidenceTitle: 'Sin señales con las reglas actuales',
-    evidenceDetail: 'Audita código y dependencias con puntaje explicable antes de publicar.',
+    evidenceTitle: 'Sin señales detectadas',
+    evidenceDetail: 'Con las reglas actuales, audita código y dependencias con puntaje explicable antes de publicar.',
     verdictTitle: 'Listo para entregar',
     verdictDetail: 'Políticas claras y sello digital',
   },
@@ -84,7 +84,7 @@ export function HeroKeynote({ lenis, onViewSample }) {
       id="plataforma"
       ref={heroRef}
       style={{ '--p': 0 }}
-      className="relative overflow-hidden bg-[#05070B] text-[#F8FAFC] pt-28 sm:pt-32 pb-8 px-6"
+      className="relative overflow-hidden bg-[#05070B] text-[#F8FAFC] pt-32 sm:pt-40 pb-8 px-6"
     >
       {/* Orbe Three.js sólido alineado con el titular en plano de fondo (z-0) */}
       {mountOrb && (
@@ -114,9 +114,20 @@ export function HeroKeynote({ lenis, onViewSample }) {
           {HERO_CONTENT.headline}
         </h1>
 
-        <p className="mx-auto mt-5 max-w-[54ch] text-[17px] sm:text-[18px] text-[#94A3B8] leading-[1.6]">
-          {HERO_CONTENT.subtitle}
-        </p>
+        <div className="relative mx-auto mt-5 max-w-[54ch]">
+          {/* Velo radial oscuro detrás del subtítulo para nitidez sobre el resplandor del orbe */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-10 -inset-y-5 -z-10 rounded-full"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(5,7,11,0.88) 0%, rgba(5,7,11,0.6) 55%, rgba(5,7,11,0) 100%)',
+            }}
+          />
+          <p className="text-[17px] sm:text-[18px] text-[#E2E8F0] leading-[1.6]">
+            {HERO_CONTENT.subtitle}
+          </p>
+        </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <a

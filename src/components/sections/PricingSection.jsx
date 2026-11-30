@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { Check, ChevronDown, X } from 'lucide-react';
 import {
   EDITORIAL_SPACES,
@@ -71,6 +71,8 @@ export function PricingSection({ pricingProfile, onChangeProfile }) {
   const [billingCycle, setBillingCycle] = useState('monthly');
   const [openFaq, setOpenFaq] = useState(0);
   const reducedMotion = Boolean(useReducedMotion());
+  const gridRef = useRef(null);
+  const gridInView = useInView(gridRef, { once: true, amount: 0.15 });
 
   const plans = getPlansForProfile(pricingProfile, billingCycle);
   const recommendedPlanId = 'PRO';
@@ -172,8 +174,12 @@ export function PricingSection({ pricingProfile, onChangeProfile }) {
         </div>
 
         {/* 3 tarjetas idénticas en radio, borde base y padding */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          {plans.map((plan) => {
+        <div
+          ref={gridRef}
+          key={pricingProfile}
+          className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch"
+        >
+          {plans.map((plan, planIndex) => {
             const isPro = plan.id === 'PRO';
             const isPreselected = plan.id === recommendedPlanId;
 
@@ -181,10 +187,15 @@ export function PricingSection({ pricingProfile, onChangeProfile }) {
               <article
                 key={plan.id}
                 data-preselected={isPreselected ? 'true' : 'false'}
-                className={`relative rounded-3xl p-6 sm:p-7 flex flex-col bg-[#0B101B] border shadow-[0_24px_64px_-16px_rgba(0,0,0,0.75)] ${
+                style={{ animationDelay: `${planIndex * 70}ms` }}
+                className={`relative rounded-3xl p-6 sm:p-7 flex flex-col bg-[#0B101B] border shadow-[0_24px_64px_-16px_rgba(0,0,0,0.75)] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 ${
+                  gridInView
+                    ? 'motion-safe:animate-[fadeIn_480ms_cubic-bezier(0.22,1,0.36,1)_both]'
+                    : 'motion-safe:opacity-0'
+                } ${
                   isPreselected && !isPro
                     ? 'border-[#2F6FED]/60'
-                    : 'border-white/[0.08]'
+                    : 'border-white/[0.08] hover:border-[#2F6FED]/40'
                 }`}
               >
                 {/* Único uso de conic-gradient animado (6 s) en el borde del plan Pro */}
@@ -234,12 +245,15 @@ export function PricingSection({ pricingProfile, onChangeProfile }) {
                   </div>
 
                   <ul className="mt-4 space-y-2.5 flex-1">
-                    {plan.features.map((feature) => (
+                    {plan.features.map((feature, featureIndex) => (
                       <li
                         key={feature.text}
+                        style={{ animationDelay: `${planIndex * 70 + 140 + featureIndex * 60}ms` }}
                         className={`flex items-start gap-3 text-[15px] ${
-                          feature.included ? 'text-[#F8FAFC]' : 'text-[#94A3B8]'
-                        }`}
+                          gridInView
+                            ? 'motion-safe:animate-[fadeIn_420ms_cubic-bezier(0.22,1,0.36,1)_both]'
+                            : 'motion-safe:opacity-0'
+                        } ${feature.included ? 'text-[#F8FAFC]' : 'text-[#94A3B8]'}`}
                       >
                         {feature.included ? (
                           <Check
