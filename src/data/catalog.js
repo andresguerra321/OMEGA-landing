@@ -243,7 +243,7 @@ export function getPlansForProfile(profileId, billingCycle) {
   const isGeneral = profileId === 'GENERAL';
   const isDev = profileId === 'DEVELOPER';
 
-  // TODO: confirmar con el dueño qué se ofrece sin costo en el plan Gratis de General.
+  // TODO: confirmar con el dueño si los 200 créditos del plan Gratis son únicos o mensuales.
   const freePlan = {
     id: 'FREE',
     name: 'Gratis',
@@ -252,15 +252,15 @@ export function getPlansForProfile(profileId, billingCycle) {
     priceAnnual: null,
     displayPrice: '$0',
     numericPrice: 0,
-    unitLabel: '/mes',
-    subtext: 'COP, alcance sujeto a validación por WhatsApp',
+    unitLabel: '',
+    subtext: 'COP, sin costo para empezar',
     featured: false,
     ctaLabel: 'Consultar plan Gratis',
     ctaVariant: 'secondary',
     features: [
-      { text: '1 usuario y 1 dispositivo vinculado', included: true },
-      { text: 'Revisión pasiva de computador y enlaces sospechosos', included: true },
-      { text: 'Sin análisis de celular por cable ni espacios Desarrollo o Legal', included: false },
+      { text: '200 créditos incluidos y 1 dispositivo vinculado', included: true },
+      { text: 'Revisión de computador, celulares por cable y enlaces', included: true },
+      { text: 'Sin espacios Desarrollo ni Legal', included: false },
     ],
   };
 

@@ -166,7 +166,7 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     assert.ok(navCta);
     assert.equal(navCta.getAttribute('target'), '_blank');
     assert.equal(navCta.getAttribute('rel'), 'noopener noreferrer');
-    assert.match(navCta.textContent || '', /Hablar por WhatsApp/);
+    assert.match(navCta.textContent || '', /Contactar/);
 
     // Bloque 1: Hero con cabina interactiva por espacio (Fuente -> Evidencia -> Respaldo)
     assert.match(fullText, /Cada hallazgo,\s*con su prueba\./);
