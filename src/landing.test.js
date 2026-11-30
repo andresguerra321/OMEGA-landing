@@ -44,11 +44,16 @@ test('catalog mantiene datos reales en COP, vocabulario único y cero palabras p
   assert.equal(monthly[1].displayPrice, '$59.900');
   assert.equal(monthly[2].displayPrice, '$129.900');
 
-  const annual = getPlansForProfile('LEGAL', 'annual');
-  assert.equal(annual.map((p) => p.id).join(','), 'PRO,ULTRA,ENTERPRISE');
-  assert.equal(annual[0].displayPrice, '$599.000');
-  assert.equal(annual[1].displayPrice, '$1.299.000');
-  assert.equal(annual[2].displayPrice, '$2.999.000');
+  const annualLegal = getPlansForProfile('LEGAL', 'annual');
+  assert.equal(annualLegal.map((p) => p.id).join(','), 'PRO,ULTRA,ENTERPRISE');
+  assert.equal(annualLegal[0].displayPrice, '$899.000');
+  assert.equal(annualLegal[1].displayPrice, '$1.699.000');
+  assert.equal(annualLegal[2].displayPrice, '$3.999.000');
+
+  const monthlyLegal = getPlansForProfile('LEGAL', 'monthly');
+  assert.equal(monthlyLegal[0].displayPrice, '$89.900');
+  assert.equal(monthlyLegal[1].displayPrice, '$169.900');
+  assert.equal(monthlyLegal[2].displayPrice, '$399.900');
 
   assert.equal(WHATSAPP_NUMBER, '573185602203');
   assert.equal(
@@ -298,7 +303,7 @@ test('OmegaLandingPage renderiza Bloques 1-3 (Hero, Declaración, Espacios), Spa
     await act(async () => {
       annualBtn.click();
     });
-    assert.match(container.textContent || '', /\$599\.000/);
+    assert.match(container.textContent || '', /\$899\.000/);
 
     // Bloque 7: Cierre sin microtexto
     assert.match(container.textContent || '', /Omega,\s*la confianza vale\./);
